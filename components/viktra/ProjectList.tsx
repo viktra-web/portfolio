@@ -1,8 +1,16 @@
-import { BONEE_APP_STORE, BONEE_GOOGLE_PLAY, BONEE_SHOTS, VIKTRA_SHOT, v4Work } from "@/lib/v4";
+import {
+  BONEE_APP_STORE,
+  BONEE_GOOGLE_PLAY,
+  BONEE_SHOTS,
+  ORNELAY_SHOT,
+  ORNELAY_URL,
+  VIKTRA_SHOT,
+  v4Work,
+} from "@/lib/v4";
 import Picture from "./Picture";
 
 /**
- * "Projets choisis": Bonee, Viktra, Kunagi, then the other work in text.
+ * "Projets choisis": Bonee, Viktra, the Ornelay demo, Kunagi, then the other work in text.
  * Home: under an h2 (projects in h3). /realisations: under the h1 (projects in h2).
  */
 export default function ProjectList({ level = 3 }: { level?: 2 | 3 }) {
@@ -40,6 +48,22 @@ export default function ProjectList({ level = 3 }: { level?: 2 | 3 }) {
         <div className="v4-project-text">
           <Title className="v4-h3">{v4Work.viktra.name}</Title>
           <p>{v4Work.viktra.text}</p>
+        </div>
+      </article>
+
+      <article className="v4-project">
+        <div className="v4-frame">
+          <Picture image={ORNELAY_SHOT} />
+        </div>
+        <div className="v4-project-text">
+          <Title className="v4-h3">{v4Work.ornelay.name}</Title>
+          <p className="v4-type">{v4Work.ornelay.type}</p>
+          <p>{v4Work.ornelay.text}</p>
+          <p className="v4-links">
+            <a className="v4-link" href={ORNELAY_URL} target="_blank" rel="noopener noreferrer">
+              {v4Work.ornelay.link}
+            </a>
+          </p>
         </div>
       </article>
 

@@ -29,6 +29,16 @@ export const VIKTRA_SHOT: ProductImage = {
   alt: "Accueil du site Viktra : « Bonjour, je suis Adel, développeur web et mobile. », bouton WhatsApp et ordinateur au logo Viktra.",
 };
 
+export const ORNELAY_SHOT: ProductImage = {
+  src: "/viktra/ornelay-site.jpg",
+  webp: "/viktra/ornelay-site.webp",
+  width: 1200,
+  height: 750,
+  alt: "Accueil du site de démonstration de l'office notarial d'Ornelay : « Trois notaires à Ornelay, au pied du Jura », bouton Prendre rendez-vous et photo d'un champ enneigé.",
+};
+
+export const ORNELAY_URL = "https://notaires-demo.vercel.app";
+
 export { BONEE_SHOTS };
 
 export const BONEE_APP_STORE =
@@ -46,6 +56,13 @@ export const v4Work = {
   viktra: {
     name: "Viktra",
     text: "Le site de mon agence, conçu et développé par moi.",
+  },
+  /** Fictional office built as a case study (26/11/2026): always labelled as an example. */
+  ornelay: {
+    name: "Office notarial d'Ornelay",
+    type: "Exemple fictif.",
+    text: "Le site complet d'un office notarial imaginaire du Pays de Gex : une vingtaine de pages, un calcul des frais de notaire et une demande de rendez-vous.",
+    link: "Voir le site",
   },
   /** Store links [à demander]: nothing shown until Adel gives them. */
   kunagi: {
