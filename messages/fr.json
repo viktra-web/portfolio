@@ -101,6 +101,12 @@
   "OtherProjects": {
     "items": [
       {
+        "name": "Office notarial d'Ornelay (démo)",
+        "description": "Site vitrine d'un office notarial fictif du Pays de Gex, réalisé comme étude de cas : une vingtaine de pages, un simulateur de frais de notaire selon le tarif réglementé et les taux de l'Ain en 2026, et une demande de rendez-vous. Next.js, hébergé sur Vercel.",
+        "href": "https://notaires-demo.vercel.app",
+        "linkLabel": "Voir la démo"
+      },
+      {
         "name": "StriveMatch",
         "description": "Application façon « Tinder du sport » : un système de match par swipe, une carte des propositions de sessions géolocalisées par ville, la possibilité de rejoindre celles des autres membres et des échanges entre membres. Projet de master.",
         "href": "https://github.com/StriveMatch/strive",

@@ -101,6 +101,12 @@
   "OtherProjects": {
     "items": [
       {
+        "name": "Ornelay notary office (demo)",
+        "description": "Website for a fictional notary office in the Pays de Gex, built as a case study: around twenty pages, a notary fees calculator based on the regulated tariff and the 2026 rates of the Ain department, and an appointment request form. Next.js, hosted on Vercel.",
+        "href": "https://notaires-demo.vercel.app",
+        "linkLabel": "View the demo"
+      },
+      {
         "name": "StriveMatch",
         "description": "A \"sports Tinder\" app: a swipe-based matching system, a map of session proposals geolocated by city, the option to join other members' sessions, and member-to-member messaging. Master's project.",
         "href": "https://github.com/StriveMatch/strive",
