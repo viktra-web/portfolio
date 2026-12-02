@@ -1,6 +1,5 @@
 // Content of the developer portfolio (adeldjahnit.com), French at / and English at /en.
-// Rule: facts only, nothing invented. Values marked [à confirmer] / [to confirm] stay visible
-// on purpose until Adel gives them. Sources: the previous portfolio texts (FR and EN), the CV
+// Rule: facts only, nothing invented. Sources: the previous portfolio texts (FR and EN), the CV
 // (public/cv-Adel-Djahnit.pdf), lib/v4.ts.
 import { BONEE_SHOTS, KUNAGI_QUOTE, type ProductImage } from "@/lib/product";
 import {
@@ -140,7 +139,7 @@ const fr: Folio = {
     facts: [
       { label: "Lieu", value: "Divonne-les-Bains, à 20 minutes de Genève" },
       { label: "Permis", value: "Permis G frontalier" },
-      { label: "Disponibilité", value: "[à confirmer]" },
+      { label: "Disponibilité", value: "Immédiatement" },
       { label: "Langues", value: "Français, anglais B2, espagnol A2" },
     ],
   },
@@ -196,7 +195,7 @@ const fr: Folio = {
         "Le site complet d'un office notarial imaginaire du Pays de Gex, réalisé comme étude de cas.",
       built: "Une vingtaine de pages, un calcul des frais de notaire et une demande de rendez-vous.",
       result: "En ligne, en démonstration.",
-      stack: ["[à confirmer]"],
+      stack: ["Next.js", "React", "TypeScript", "CSS", "Playwright", "axe-core", "Lighthouse"],
       links: [{ href: ORNELAY_URL, label: "Voir le site de démonstration" }],
       note: "Exemple fictif.",
       images: [ORNELAY_SHOT],
@@ -319,7 +318,7 @@ const en: Folio = {
     facts: [
       { label: "Location", value: "Divonne-les-Bains, 20 minutes from Geneva" },
       { label: "Permit", value: "G cross-border permit" },
-      { label: "Availability", value: "[to confirm]" },
+      { label: "Availability", value: "Immediately" },
       { label: "Languages", value: "French (native), English B2, Spanish A2" },
     ],
   },
@@ -374,7 +373,7 @@ const en: Folio = {
       problem: "The full website of an imaginary notary's office in the Pays de Gex, built as a case study.",
       built: "About twenty pages, a notary fee calculator and an appointment request form.",
       result: "Online, as a demo.",
-      stack: ["[to confirm]"],
+      stack: ["Next.js", "React", "TypeScript", "CSS", "Playwright", "axe-core", "Lighthouse"],
       links: [{ href: ORNELAY_URL, label: "See the demo site (French)" }],
       note: "Fictional example.",
       images: [ORNELAY_SHOT],
