@@ -233,8 +233,8 @@ function Frame() {
   return (
     <group
       ref={ref}
-      position={[1.05, 0, -0.85]}
-      rotation={[0, -0.35, 0]}
+      position={[2.45, 0, -0.55]}
+      rotation={[0, -0.5, 0]}
       onClick={() => goTo("profil")}
       {...hover}
     >
