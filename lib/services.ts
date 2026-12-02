@@ -62,7 +62,7 @@ export type ContactState = {
   mailto?: string;
 };
 
-export const SERVICES_EMAIL = "adel.djahnit.pro@gmail.com";
+export const SERVICES_EMAIL = "contact@viktra.fr";
 export const SERVICES_MAILTO = `mailto:${SERVICES_EMAIL}?subject=${encodeURIComponent(
   "Demande de devis — site internet"
 )}`;
