@@ -5,7 +5,13 @@
 // Built from primitives only (no downloaded model); the screens show the real captures.
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
-import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type MutableRefObject,
+} from "react";
 import * as THREE from "three";
 
 type Props = {
@@ -30,11 +36,16 @@ function lampLevel(t: number) {
 const ease = (x: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
 
 function goTo(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  document
+    .getElementById(id)
+    ?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 /** Hover state + pointer cursor for a clickable object. */
-function useHover(): [boolean, { onPointerOver: () => void; onPointerOut: () => void }] {
+function useHover(): [
+  boolean,
+  { onPointerOver: () => void; onPointerOut: () => void },
+] {
   const [hovered, setHovered] = useState(false);
   useEffect(() => {
     document.body.style.cursor = hovered ? "pointer" : "";
@@ -52,11 +63,20 @@ function useHover(): [boolean, { onPointerOver: () => void; onPointerOut: () => 
 }
 
 /** Lifts an object a little while hovered. */
-function useLift(ref: MutableRefObject<THREE.Group | null>, hovered: boolean, baseY: number) {
+function useLift(
+  ref: MutableRefObject<THREE.Group | null>,
+  hovered: boolean,
+  baseY: number,
+) {
   useFrame((_, delta) => {
     if (!ref.current) return;
     const target = baseY + (hovered ? 0.08 : 0);
-    ref.current.position.y = THREE.MathUtils.damp(ref.current.position.y, target, 8, delta);
+    ref.current.position.y = THREE.MathUtils.damp(
+      ref.current.position.y,
+      target,
+      8,
+      delta,
+    );
   });
 }
 
@@ -77,7 +97,11 @@ function Laptop() {
     >
       <mesh castShadow receiveShadow position={[0, 0.03, 0]}>
         <boxGeometry args={[1.7, 0.06, 1.12]} />
-        <meshStandardMaterial color="#9aa1a8" metalness={0.6} roughness={0.35} />
+        <meshStandardMaterial
+          color="#9aa1a8"
+          metalness={0.6}
+          roughness={0.35}
+        />
       </mesh>
       {/* keyboard area */}
       <mesh position={[0, 0.061, 0.12]} rotation={[-Math.PI / 2, 0, 0]}>
@@ -88,7 +112,11 @@ function Laptop() {
       <group position={[0, 0.06, -0.56]} rotation={[-0.32, 0, 0]}>
         <mesh castShadow position={[0, 0.53, -0.015]}>
           <boxGeometry args={[1.7, 1.06, 0.03]} />
-          <meshStandardMaterial color="#9aa1a8" metalness={0.6} roughness={0.35} />
+          <meshStandardMaterial
+            color="#9aa1a8"
+            metalness={0.6}
+            roughness={0.35}
+          />
         </mesh>
         <mesh position={[0, 0.53, 0.001]}>
           <planeGeometry args={[1.58, 0.99]} />
@@ -117,7 +145,11 @@ function Phone() {
       <group position={[0, 0.42, 0]} rotation={[-0.28, 0, 0]}>
         <mesh castShadow>
           <boxGeometry args={[0.4, 0.84, 0.045]} />
-          <meshStandardMaterial color="#1c1f23" metalness={0.4} roughness={0.4} />
+          <meshStandardMaterial
+            color="#1c1f23"
+            metalness={0.4}
+            roughness={0.4}
+          />
         </mesh>
         <mesh position={[0, 0, 0.024]}>
           <planeGeometry args={[0.37, 0.8]} />
@@ -157,7 +189,8 @@ function useBallTexture() {
       for (const center of [0, 256]) {
         ctx.beginPath();
         for (let x = 0; x <= 256; x += 4) {
-          const y = 128 + Math.sin((x / 256) * Math.PI) * 90 * (center === 0 ? 1 : -1);
+          const y =
+            128 + Math.sin((x / 256) * Math.PI) * 90 * (center === 0 ? 1 : -1);
           if (x === 0) ctx.moveTo(center + x, y);
           else ctx.lineTo(center + x, y);
         }
@@ -176,7 +209,12 @@ function Ball() {
   const [hovered, hover] = useHover();
   useLift(ref, hovered, 0);
   return (
-    <group ref={ref} position={[-1.75, 0, 0.35]} onClick={() => goTo("fiba")} {...hover}>
+    <group
+      ref={ref}
+      position={[-1.75, 0, 0.35]}
+      onClick={() => goTo("fiba")}
+      {...hover}
+    >
       <mesh castShadow position={[0, 0.3, 0]} rotation={[0.4, 0.8, 0.2]}>
         <sphereGeometry args={[0.3, 48, 48]} />
         <meshStandardMaterial map={map} roughness={0.85} />
@@ -214,61 +252,163 @@ function Frame() {
   );
 }
 
+/** Where the light lands when the visitor is not pointing anywhere. */
+const REST = new THREE.Vector3(0.1, 0, 0.1);
+/** The light stays on the desk. */
+const BOUNDS = { minX: -2.6, maxX: 2.6, minZ: -1.1, maxZ: 1.7 };
+
+/**
+ * The desk lamp. After the intro, its head and its light follow the pointer across the
+ * desk; with no pointer movement for a few seconds, the light drifts slowly on its own.
+ */
 function Lamp({ level }: { level: MutableRefObject<number> }) {
   const spot = useRef<THREE.SpotLight>(null);
   const bulb = useRef<THREE.MeshStandardMaterial>(null);
   const glow = useRef<THREE.PointLight>(null);
+  const head = useRef<THREE.Group>(null);
   const target = useMemo(() => {
     const object = new THREE.Object3D();
-    object.position.set(0.1, 0, 0.1);
+    object.position.copy(REST);
     return object;
   }, []);
-  useFrame(() => {
-    if (spot.current) spot.current.intensity = 38 * level.current;
-    if (bulb.current) bulb.current.emissiveIntensity = 4 * level.current;
-    if (glow.current) glow.current.intensity = 1.6 * level.current;
+  const aim = useMemo(() => REST.clone(), []);
+  const desk = useMemo(
+    () => new THREE.Plane(new THREE.Vector3(0, 1, 0), 0),
+    [],
+  );
+  const ray = useMemo(() => new THREE.Raycaster(), []);
+  const hit = useMemo(() => new THREE.Vector3(), []);
+  const lastPointer = useRef({ x: 0, y: 0, at: -10 });
+
+  useFrame((state, delta) => {
+    const on = level.current;
+    if (spot.current) spot.current.intensity = 38 * on;
+    if (bulb.current) bulb.current.emissiveIntensity = 4 * on;
+    if (glow.current) glow.current.intensity = 1.6 * on;
+
+    const { pointer, camera, clock } = state;
+    const now = clock.elapsedTime;
+    if (
+      pointer.x !== lastPointer.current.x ||
+      pointer.y !== lastPointer.current.y
+    ) {
+      lastPointer.current = { x: pointer.x, y: pointer.y, at: now };
+    }
+    const idle = now - lastPointer.current.at > 3;
+
+    if (on >= 1 && !idle) {
+      // Point on the desk under the pointer.
+      ray.setFromCamera(pointer, camera);
+      if (ray.ray.intersectPlane(desk, hit)) {
+        aim.set(
+          THREE.MathUtils.clamp(hit.x, BOUNDS.minX, BOUNDS.maxX),
+          0,
+          THREE.MathUtils.clamp(hit.z, BOUNDS.minZ, BOUNDS.maxZ),
+        );
+      }
+    } else if (on >= 1) {
+      // Slow drift around the laptop.
+      aim.set(
+        REST.x + Math.sin(now * 0.35) * 0.9,
+        0,
+        REST.z + Math.sin(now * 0.5) * 0.35,
+      );
+    } else {
+      aim.copy(REST);
+    }
+    target.position.x = THREE.MathUtils.damp(
+      target.position.x,
+      aim.x,
+      3.5,
+      delta,
+    );
+    target.position.z = THREE.MathUtils.damp(
+      target.position.z,
+      aim.z,
+      3.5,
+      delta,
+    );
+
+    // The lamp head turns toward the light spot: its opening (-Y of the cone) faces the target.
+    if (head.current) {
+      head.current.lookAt(target.position);
+      head.current.rotateX(-Math.PI / 2);
+    }
   });
+
   return (
-    <group position={[-1.05, 0, -0.85]}>
-      <mesh castShadow position={[0, 0.03, 0]}>
-        <cylinderGeometry args={[0.22, 0.25, 0.06, 32]} />
-        <meshStandardMaterial color="#4a5058" metalness={0.7} roughness={0.3} />
-      </mesh>
-      <mesh castShadow position={[0, 0.65, 0]} rotation={[0, 0, -0.12]}>
-        <cylinderGeometry args={[0.025, 0.025, 1.25, 12]} />
-        <meshStandardMaterial color="#4a5058" metalness={0.7} roughness={0.3} />
-      </mesh>
-      <group position={[0.16, 1.28, 0.05]} rotation={[0.3, 0, -1.05]}>
-        <mesh castShadow>
-          <coneGeometry args={[0.2, 0.32, 32, 1, true]} />
-          <meshStandardMaterial color="#4a5058" metalness={0.7} roughness={0.3} side={THREE.DoubleSide} />
+    <>
+      {/* the target lives in world space, at the scene root: its position is a desk point */}
+      <primitive object={target} />
+      <group position={[-1.05, 0, -0.85]}>
+        <mesh castShadow position={[0, 0.03, 0]}>
+          <cylinderGeometry args={[0.22, 0.25, 0.06, 32]} />
+          <meshStandardMaterial
+            color="#4a5058"
+            metalness={0.7}
+            roughness={0.3}
+          />
         </mesh>
-        <mesh position={[0, -0.08, 0]}>
-          <sphereGeometry args={[0.07, 16, 16]} />
-          <meshStandardMaterial ref={bulb} color="#fff3e0" emissive={LAMP_COLOR} emissiveIntensity={0} />
+        <mesh castShadow position={[0, 0.65, 0]} rotation={[0, 0, -0.12]}>
+          <cylinderGeometry args={[0.025, 0.025, 1.25, 12]} />
+          <meshStandardMaterial
+            color="#4a5058"
+            metalness={0.7}
+            roughness={0.3}
+          />
         </mesh>
-        <pointLight ref={glow} position={[0, -0.12, 0]} color={LAMP_COLOR} intensity={0} distance={1.6} decay={2} />
+        <group ref={head} position={[0.16, 1.28, 0.05]}>
+          <mesh castShadow>
+            <coneGeometry args={[0.2, 0.32, 32, 1, true]} />
+            <meshStandardMaterial
+              color="#4a5058"
+              metalness={0.7}
+              roughness={0.3}
+              side={THREE.DoubleSide}
+            />
+          </mesh>
+          <mesh position={[0, -0.08, 0]}>
+            <sphereGeometry args={[0.07, 16, 16]} />
+            <meshStandardMaterial
+              ref={bulb}
+              color="#fff3e0"
+              emissive={LAMP_COLOR}
+              emissiveIntensity={0}
+            />
+          </mesh>
+          <pointLight
+            ref={glow}
+            position={[0, -0.12, 0]}
+            color={LAMP_COLOR}
+            intensity={0}
+            distance={1.6}
+            decay={2}
+          />
+        </group>
+        <spotLight
+          ref={spot}
+          position={[0.16, 1.2, 0.05]}
+          target={target}
+          angle={0.7}
+          penumbra={0.8}
+          distance={8}
+          decay={1.5}
+          color={LAMP_COLOR}
+          intensity={0}
+          castShadow
+          shadow-mapSize={[1024, 1024]}
+          shadow-bias={-0.0004}
+        />
       </group>
-      <primitive object={target} position={[1.3, 0, 0.85]} />
-      <spotLight
-        ref={spot}
-        position={[0.3, 1.2, 0.1]}
-        target={target}
-        angle={0.95}
-        penumbra={0.75}
-        distance={7}
-        decay={1.6}
-        color={LAMP_COLOR}
-        intensity={0}
-        castShadow
-        shadow-mapSize={[1024, 1024]}
-        shadow-bias={-0.0004}
-      />
-    </group>
+    </>
   );
 }
 
-function Rig({ level, skipIntro, onIntroDone }: Props & { level: MutableRefObject<number> }) {
+function Rig({
+  level,
+  skipIntro,
+  onIntroDone,
+}: Props & { level: MutableRefObject<number> }) {
   const { camera, size, pointer } = useThree();
   const start = useRef<number | null>(null);
   const done = useRef(false);
@@ -279,24 +419,50 @@ function Rig({ level, skipIntro, onIntroDone }: Props & { level: MutableRefObjec
     perspective.updateProjectionMatrix();
   }, [camera, narrow]);
   const end = useMemo(
-    () => (narrow ? new THREE.Vector3(0.1, 3.9, 7.9) : new THREE.Vector3(0.2, 2.5, 5.6)),
-    [narrow]
+    () =>
+      narrow
+        ? new THREE.Vector3(0.1, 3.9, 7.9)
+        : new THREE.Vector3(0.2, 2.5, 5.6),
+    [narrow],
   );
-  const from = useMemo(() => end.clone().add(new THREE.Vector3(0, 0.9, 2.4)), [end]);
-  const look = useMemo(() => new THREE.Vector3(0, narrow ? 0.2 : 0.55, -0.1), [narrow]);
+  const from = useMemo(
+    () => end.clone().add(new THREE.Vector3(0, 0.9, 2.4)),
+    [end],
+  );
+  const look = useMemo(
+    () => new THREE.Vector3(0, narrow ? 0.2 : 0.55, -0.1),
+    [narrow],
+  );
 
   useFrame((state, delta) => {
     if (start.current === null) start.current = state.clock.elapsedTime;
-    const t = skipIntro ? 1 : (state.clock.elapsedTime - start.current) / INTRO_SECONDS;
+    const t = skipIntro
+      ? 1
+      : (state.clock.elapsedTime - start.current) / INTRO_SECONDS;
     level.current = skipIntro ? 1 : lampLevel(t);
     const k = ease(t);
     const base = from.clone().lerp(end, k);
     // small parallax with the pointer, after the intro
     const px = k >= 1 && !narrow ? pointer.x * 0.35 : 0;
     const py = k >= 1 && !narrow ? pointer.y * 0.15 : 0;
-    camera.position.x = THREE.MathUtils.damp(camera.position.x, base.x + px, 4, delta);
-    camera.position.y = THREE.MathUtils.damp(camera.position.y, base.y + py, 4, delta);
-    camera.position.z = THREE.MathUtils.damp(camera.position.z, base.z, 4, delta);
+    camera.position.x = THREE.MathUtils.damp(
+      camera.position.x,
+      base.x + px,
+      4,
+      delta,
+    );
+    camera.position.y = THREE.MathUtils.damp(
+      camera.position.y,
+      base.y + py,
+      4,
+      delta,
+    );
+    camera.position.z = THREE.MathUtils.damp(
+      camera.position.z,
+      base.z,
+      4,
+      delta,
+    );
     camera.lookAt(look);
     if (t >= 1 && !done.current) {
       done.current = true;
@@ -310,7 +476,9 @@ export default function DeskScene({ skipIntro, onIntroDone }: Props) {
   const level = useRef(skipIntro ? 1 : 0);
   const [mobile, setMobile] = useState(false);
   useEffect(() => {
-    setMobile(window.matchMedia("(max-width: 760px), (pointer: coarse)").matches);
+    setMobile(
+      window.matchMedia("(max-width: 760px), (pointer: coarse)").matches,
+    );
   }, []);
 
   return (
