@@ -141,20 +141,30 @@ export default function FolioPage({ locale }: { locale: Locale }) {
       <main>
         <DeskHero name={profile.name} title={profile.title} hero={ui.hero} />
 
-        <section className="intro" aria-label={ui.introLabel}>
+        <section className="intro" id="profil" aria-label={ui.introLabel}>
           <div className="intro-lead">
             {profile.lead.map((line) => (
               <p key={line}>{line}</p>
             ))}
           </div>
-          <dl className="intro-facts">
-            {profile.facts.map((fact) => (
-              <div key={fact.label}>
-                <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="intro-side">
+            <Image
+              className="intro-portrait"
+              src="/adel/portrait.jpg"
+              alt={profile.portraitAlt}
+              width={800}
+              height={1000}
+              sizes="(max-width: 760px) 60vw, 300px"
+            />
+            <dl className="intro-facts">
+              {profile.facts.map((fact) => (
+                <div key={fact.label}>
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </section>
 
         <section className="block" id="projets" aria-labelledby="projets-title">

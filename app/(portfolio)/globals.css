@@ -255,9 +255,19 @@ img {
   margin-top: 0.6em;
 }
 
-.intro-facts {
+.intro-side {
   grid-column: 9 / -1;
-  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.intro-portrait {
+  width: 100%;
+  max-width: 20rem;
+}
+
+.intro-facts {
   border-top: 1px solid var(--rule);
 }
 
@@ -544,7 +554,7 @@ img {
   .intro-lead {
     grid-column: 1 / span 8;
   }
-  .intro-facts {
+  .intro-side {
     grid-column: 1 / span 8;
   }
   .project-head {
@@ -587,7 +597,7 @@ img {
   }
   .desk h1,
   .intro-lead,
-  .intro-facts,
+  .intro-side,
   .project-head,
   .project-body,
   .project-side,

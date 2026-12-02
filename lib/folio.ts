@@ -82,6 +82,7 @@ export type Folio = {
   profile: {
     name: string;
     title: string;
+    portraitAlt: string;
     lead: string[];
     facts: { label: string; value: string }[];
   };
@@ -109,6 +110,7 @@ const fr: Folio = {
         { id: "viktra", thing: "L'ordinateur", project: "Viktra" },
         { id: "bonee", thing: "Le téléphone", project: "Bonee" },
         { id: "fiba", thing: "Le ballon", project: "FIBA" },
+        { id: "profil", thing: "Le cadre", project: "moi, au lac d'Oeschinen" },
       ],
     },
     skip: "Aller aux projets",
@@ -143,6 +145,7 @@ const fr: Folio = {
   profile: {
     name: "Adel Djahnit",
     title: "développeur fullstack React et .NET",
+    portraitAlt: "Adel Djahnit, assis sur un rocher au bord d'une rivière, en t-shirt noir.",
     lead: [
       "Six mois de stage à la FIBA, à Mies, sur une application métier en React et ASP.NET Core, sur Azure.",
       "Avant, deux ans d'alternance chez Kunagi sur une application mobile en production.",
@@ -296,6 +299,7 @@ const en: Folio = {
         { id: "viktra", thing: "The laptop", project: "Viktra" },
         { id: "bonee", thing: "The phone", project: "Bonee" },
         { id: "fiba", thing: "The ball", project: "FIBA" },
+        { id: "profil", thing: "The frame", project: "me, at Lake Oeschinen" },
       ],
     },
     skip: "Skip to projects",
@@ -330,6 +334,7 @@ const en: Folio = {
   profile: {
     name: "Adel Djahnit",
     title: "fullstack developer, React and .NET",
+    portraitAlt: "Adel Djahnit, sitting on a rock by a river, in a black T-shirt.",
     lead: [
       "Six months as an intern at FIBA in Mies, on a business application built with React and ASP.NET Core on Azure.",
       "Before that, two years as a work-study developer at Kunagi, on a mobile app in production.",

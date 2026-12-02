@@ -185,6 +185,35 @@ function Ball() {
   );
 }
 
+/** A photo frame at the back of the desk: Adel at Lake Oeschinen, in Switzerland. */
+function Frame() {
+  const photo = useTexture("/adel/oeschinen.jpg");
+  photo.colorSpace = THREE.SRGBColorSpace;
+  const ref = useRef<THREE.Group>(null);
+  const [hovered, hover] = useHover();
+  useLift(ref, hovered, 0);
+  return (
+    <group
+      ref={ref}
+      position={[1.05, 0, -0.85]}
+      rotation={[0, -0.35, 0]}
+      onClick={() => goTo("profil")}
+      {...hover}
+    >
+      <group position={[0, 0.36, 0]} rotation={[-0.12, 0, 0]}>
+        <mesh castShadow>
+          <boxGeometry args={[0.5, 0.62, 0.04]} />
+          <meshStandardMaterial color="#2a211b" roughness={0.6} />
+        </mesh>
+        <mesh position={[0, 0, 0.021]}>
+          <planeGeometry args={[0.42, 0.525]} />
+          <meshStandardMaterial map={photo} roughness={0.5} />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
 function Lamp({ level }: { level: MutableRefObject<number> }) {
   const spot = useRef<THREE.SpotLight>(null);
   const bulb = useRef<THREE.MeshStandardMaterial>(null);
@@ -317,6 +346,7 @@ export default function DeskScene({ skipIntro, onIntroDone }: Props) {
       <Laptop />
       <Phone />
       <Ball />
+      <Frame />
     </Canvas>
   );
 }
