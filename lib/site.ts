@@ -1,9 +1,15 @@
-// Where the Viktra site lives. Today: adeldjahnit.com/services. When viktra.fr is ready,
-// change BASE to "" and SITE_URL to "https://viktra.fr": every link follows.
-export const SITE_URL = "https://www.adeldjahnit.com";
-export const BASE = "/services";
+// The Viktra site is served at the root of viktra.fr. The pages still live in
+// app/(viktra)/services/ : middleware.ts rewrites viktra.fr/x to /services/x and sends
+// adeldjahnit.com/services/x to viktra.fr/x (301). Links are written without the prefix.
+export const SITE_URL = "https://viktra.fr";
+export const BASE = "";
 
-/** Internal link: path("/tarifs") → "/services/tarifs", path("/") → "/services". */
+/** Hosts that serve the Viktra site (preview.viktra.fr = test domain tied to a branch). */
+export const VIKTRA_HOSTS = ["viktra.fr", "www.viktra.fr", "preview.viktra.fr"];
+export const isViktraHost = (host: string | null) =>
+  VIKTRA_HOSTS.includes((host ?? "").split(":")[0].toLowerCase());
+
+/** Internal link: path("/tarifs") → "/tarifs", path("/") → "/" (BASE is empty on viktra.fr). */
 export function path(p: string) {
   if (p === "/" || p === "") return BASE || "/";
   return `${BASE}${p}`;
