@@ -110,6 +110,13 @@ export type Folio = {
     skillsTech: string;
     skillsWhere: string;
     contact: string;
+    contactLead: string;
+    writeMail: string;
+    copyMail: string;
+    copied: string;
+    phone: string;
+    cardTitle: string;
+    cardPlace: string;
     quoteSource: string;
     viewProject: string;
     role: string;
@@ -131,7 +138,6 @@ export type Folio = {
     name: string;
     title: string;
     portraitAlt: string;
-    secondAlt: string;
     hello: string;
     about: string[];
     facts: { label: string; value: string }[];
@@ -184,6 +190,14 @@ const fr: Folio = {
     skillsTech: "Technologies",
     skillsWhere: "Projets",
     contact: "Contact",
+    contactLead:
+      "Un poste à pourvoir, une question sur un projet : le plus simple est de m'écrire ou de m'appeler. Je suis disponible immédiatement, en Suisse romande.",
+    writeMail: "Écrire un mail",
+    copyMail: "Copier l'adresse",
+    copied: "Adresse copiée",
+    phone: "Téléphone",
+    cardTitle: "Développeur fullstack",
+    cardPlace: "Divonne-les-Bains, près de Genève",
     quoteSource: "dans sa lettre de recommandation.",
     viewProject: "Voir le projet",
     role: "Mon rôle",
@@ -222,8 +236,6 @@ const fr: Folio = {
     title: "développeur fullstack React et .NET",
     portraitAlt:
       "Adel Djahnit, assis sur un rocher au bord d'une rivière, en t-shirt noir.",
-    secondAlt:
-      "Adel Djahnit au lac d'Oeschinen, en Suisse, devant les montagnes enneigées.",
     hello: "Bonjour, je suis Adel.",
     about: [
       "J'ai 26 ans et je suis développeur fullstack, côté web comme côté mobile.",
@@ -482,6 +494,14 @@ const en: Folio = {
     skillsTech: "Technologies",
     skillsWhere: "Projects",
     contact: "Contact",
+    contactLead:
+      "A role to fill, a question about a project: the easiest is to email or call me. I can start right away, in French-speaking Switzerland.",
+    writeMail: "Write an email",
+    copyMail: "Copy the address",
+    copied: "Address copied",
+    phone: "Phone",
+    cardTitle: "Fullstack developer",
+    cardPlace: "Divonne-les-Bains, near Geneva",
     quoteSource: "in her recommendation letter, translated from French.",
     viewProject: "See the project",
     role: "My role",
@@ -520,8 +540,6 @@ const en: Folio = {
     title: "fullstack developer, React and .NET",
     portraitAlt:
       "Adel Djahnit, sitting on a rock by a river, in a black T-shirt.",
-    secondAlt:
-      "Adel Djahnit at Lake Oeschinen, in Switzerland, in front of snowy mountains.",
     hello: "Hi, I'm Adel.",
     about: [
       "I'm 26 and a fullstack developer, on the web and on mobile.",

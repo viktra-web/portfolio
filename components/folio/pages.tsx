@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import DeskHero from "@/components/folio/DeskHero";
+import { BusinessCard, ContactActions } from "@/components/folio/Contact";
 import { CONTACT, FOLIO, PATHS, type Locale, type Project } from "@/lib/folio";
 
 const SITE = "https://www.adeldjahnit.com";
@@ -244,14 +245,6 @@ export function HomePage({ locale }: { locale: Locale }) {
               width={800}
               height={1000}
               sizes="(max-width: 760px) 80vw, 460px"
-            />
-            <Image
-              className="about-second"
-              src="/adel/oeschinen.jpg"
-              alt={profile.secondAlt}
-              width={640}
-              height={800}
-              sizes="(max-width: 760px) 40vw, 220px"
             />
           </div>
           <div className="about-text">
@@ -501,35 +494,44 @@ export function ContactPage({ locale }: { locale: Locale }) {
           className="block block--first contact"
           aria-labelledby="contact-title"
         >
-          <h1 id="contact-title">{ui.contact}</h1>
-          <p className="contact-mail">
-            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-          </p>
-          <ul className="contact-links">
-            <li>
-              <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
-            </li>
-            <li>
-              <a
-                href={CONTACT.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                LinkedIn
-              </a>
-            </li>
-            <li>
-              <a href={CONTACT.cv}>{ui.nav.cv}</a>
-            </li>
-          </ul>
-          <dl className="intro-facts contact-facts">
-            {profile.facts.map((fact) => (
-              <div key={fact.label}>
-                <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="contact-text">
+            <h1 id="contact-title">{ui.contact}</h1>
+            <p className="contact-lead">{ui.contactLead}</p>
+            <ContactActions
+              email={CONTACT.email}
+              write={ui.writeMail}
+              copy={ui.copyMail}
+              copied={ui.copied}
+            />
+            <ul className="contact-links">
+              <li>
+                <span>{ui.phone}</span>
+                <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
+              </li>
+              <li>
+                <span>LinkedIn</span>
+                <a
+                  href={CONTACT.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {profile.name}
+                </a>
+              </li>
+              <li>
+                <span>CV</span>
+                <a href={CONTACT.cv}>{ui.nav.cv}</a>
+              </li>
+            </ul>
+          </div>
+          <BusinessCard
+            name={profile.name}
+            title={ui.cardTitle}
+            place={ui.cardPlace}
+            phone={CONTACT.phone}
+            phoneHref={CONTACT.phoneHref}
+            email={CONTACT.email}
+          />
         </section>
       </main>
     </Shell>
