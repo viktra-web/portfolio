@@ -5,9 +5,10 @@ import { INDEXABLE, isViktraHost, mainNav, offerNav, url } from "@/lib/site";
 
 // One sitemap per domain. viktra.fr: the Viktra pages, once indexable (lib/site.ts
 // INDEXABLE); /confidentialite and /mentions-legales stay out (noindex).
-// adeldjahnit.com: the portfolio home only.
+// adeldjahnit.com: the portfolio, in French (/) and English (/en).
 export default function sitemap(): MetadataRoute.Sitemap {
-  if (!isViktraHost(headers().get("host"))) return [{ url: `${PORTFOLIO_URL}/` }];
+  if (!isViktraHost(headers().get("host")))
+    return [{ url: `${PORTFOLIO_URL}/` }, { url: `${PORTFOLIO_URL}/en` }];
   if (!INDEXABLE) return [];
   return [
     { url: url("/") },

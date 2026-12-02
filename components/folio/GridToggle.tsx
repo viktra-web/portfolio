@@ -3,7 +3,7 @@
 // Shows the 12-column grid the page is built on, over the content. Key "g" or the button.
 import { useEffect, useState } from "react";
 
-export default function GridToggle() {
+export default function GridToggle({ show, hide }: { show: string; hide: string }) {
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
@@ -30,7 +30,7 @@ export default function GridToggle() {
         aria-pressed={shown}
         onClick={() => setShown((value) => !value)}
       >
-        {shown ? "Masquer la grille" : "Afficher la grille"}
+        {shown ? hide : show}
         <kbd>G</kbd>
       </button>
       <div className="grid-overlay" aria-hidden="true">

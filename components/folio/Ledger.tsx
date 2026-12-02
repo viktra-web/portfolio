@@ -4,8 +4,11 @@
 // environment variables (read on the server, passed as props); the weight and the time in
 // Geneva are measured in the browser.
 import { useEffect, useState } from "react";
+import type { Folio, Locale } from "@/lib/folio";
 
 type Props = {
+  labels: Folio["ui"]["backstage"];
+  locale: Locale;
   sha: string | null;
   message: string | null;
   branch: string | null;
@@ -14,8 +17,10 @@ type Props = {
   repoUrl: string;
 };
 
-const timeInGeneva = () =>
-  new Intl.DateTimeFormat("fr-CH", {
+const intl = (locale: Locale) => (locale === "fr" ? "fr-CH" : "en-GB");
+
+const timeInGeneva = (locale: Locale) =>
+  new Intl.DateTimeFormat(intl(locale), {
     timeZone: "Europe/Zurich",
     hour: "2-digit",
     minute: "2-digit",
@@ -32,16 +37,18 @@ function pageWeight(): number | null {
   return total > 0 ? total : null;
 }
 
-const kilobytes = (bytes: number) =>
-  `${new Intl.NumberFormat("fr-CH", { maximumFractionDigits: 0 }).format(bytes / 1024)} Ko`;
+const kilobytes = (bytes: number, locale: Locale) =>
+  `${new Intl.NumberFormat(intl(locale), { maximumFractionDigits: 0 }).format(bytes / 1024)} ${
+    locale === "fr" ? "Ko" : "KB"
+  }`;
 
-export default function Ledger({ sha, message, branch, builtAt, region, repoUrl }: Props) {
+export default function Ledger({ labels, locale, sha, message, branch, builtAt, region, repoUrl }: Props) {
   const [time, setTime] = useState<string | null>(null);
   const [weight, setWeight] = useState<number | null>(null);
 
   useEffect(() => {
-    setTime(timeInGeneva());
-    const clock = window.setInterval(() => setTime(timeInGeneva()), 15_000);
+    setTime(timeInGeneva(locale));
+    const clock = window.setInterval(() => setTime(timeInGeneva(locale)), 15_000);
     // Measured once the page has finished loading (images included).
     const measure = () => setWeight(pageWeight());
     if (document.readyState === "complete") measure();
@@ -50,14 +57,14 @@ export default function Ledger({ sha, message, branch, builtAt, region, repoUrl 
       window.clearInterval(clock);
       window.removeEventListener("load", measure);
     };
-  }, []);
+  }, [locale]);
 
   const short = sha ? sha.slice(0, 7) : null;
 
   return (
     <dl className="ledger">
       <div>
-        <dt>Dernière modification</dt>
+        <dt>{labels.lastChange}</dt>
         <dd>
           {short ? (
             <>
@@ -67,39 +74,41 @@ export default function Ledger({ sha, message, branch, builtAt, region, repoUrl 
               {message ? <span className="ledger-message">{message}</span> : null}
             </>
           ) : (
-            <span className="value">version locale</span>
+            <span className="value">{labels.local}</span>
           )}
         </dd>
       </div>
       <div>
-        <dt>Mis en ligne le</dt>
+        <dt>{labels.online}</dt>
         <dd>
           <span className="value">{builtAt}</span>
-          {branch ? <span className="ledger-message">depuis la branche {branch}</span> : null}
+          {branch ? <span className="ledger-message">
+              {labels.fromBranch} {branch}
+            </span> : null}
         </dd>
       </div>
       <div>
-        <dt>Serveur</dt>
+        <dt>{labels.server}</dt>
         <dd>
           <span className="value">{region}</span>
-          <span className="ledger-message">Vercel, Francfort</span>
+          <span className="ledger-message">{labels.serverPlace}</span>
         </dd>
       </div>
       <div>
-        <dt>Poids de cette page</dt>
+        <dt>{labels.weight}</dt>
         <dd>
-          <span className="value">{weight ? kilobytes(weight) : "mesure en cours"}</span>
-          <span className="ledger-message">mesuré par votre navigateur</span>
+          <span className="value">{weight ? kilobytes(weight, locale) : labels.weightPending}</span>
+          <span className="ledger-message">{labels.weightBy}</span>
         </dd>
       </div>
       <div>
-        <dt>Heure à Genève</dt>
+        <dt>{labels.time}</dt>
         <dd>
           <span className="value">{time ?? "…"}</span>
         </dd>
       </div>
       <div>
-        <dt>Code source</dt>
+        <dt>{labels.source}</dt>
         <dd>
           <a className="value" href={repoUrl}>
             github.com/viktra-web/portfolio
