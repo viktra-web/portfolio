@@ -252,6 +252,42 @@ function Frame() {
   );
 }
 
+const METAL = { color: "#5b626b", metalness: 0.75, roughness: 0.28 } as const;
+const LAMP_HUB: [number, number, number] = [0, 0.07, 0];
+const LAMP_ELBOW: [number, number, number] = [0.1, 0.78, -0.08];
+const LAMP_HEAD: [number, number, number] = [0.52, 1.18, 0.06];
+
+/** A metal rod between two points. */
+function Segment({
+  from,
+  to,
+  radius,
+}: {
+  from: [number, number, number];
+  to: [number, number, number];
+  radius: number;
+}) {
+  const { position, quaternion, length } = useMemo(() => {
+    const a = new THREE.Vector3(...from);
+    const b = new THREE.Vector3(...to);
+    const direction = b.clone().sub(a);
+    return {
+      position: a.clone().add(b).multiplyScalar(0.5),
+      quaternion: new THREE.Quaternion().setFromUnitVectors(
+        new THREE.Vector3(0, 1, 0),
+        direction.clone().normalize(),
+      ),
+      length: direction.length(),
+    };
+  }, [from, to]);
+  return (
+    <mesh castShadow position={position} quaternion={quaternion}>
+      <cylinderGeometry args={[radius, radius, length, 16]} />
+      <meshStandardMaterial {...METAL} />
+    </mesh>
+  );
+}
+
 /** Where the light lands when the visitor is not pointing anywhere. */
 const REST = new THREE.Vector3(0.1, 0, 0.1);
 /** The light stays on the desk. */
@@ -283,7 +319,7 @@ function Lamp({ level }: { level: MutableRefObject<number> }) {
   useFrame((state, delta) => {
     const on = level.current;
     if (spot.current) spot.current.intensity = 38 * on;
-    if (bulb.current) bulb.current.emissiveIntensity = 4 * on;
+    if (bulb.current) bulb.current.emissiveIntensity = 2.2 * on;
     if (glow.current) glow.current.intensity = 1.6 * on;
 
     const { pointer, camera, clock } = state;
@@ -341,34 +377,47 @@ function Lamp({ level }: { level: MutableRefObject<number> }) {
       {/* the target lives in world space, at the scene root: its position is a desk point */}
       <primitive object={target} />
       <group position={[-1.05, 0, -0.85]}>
-        <mesh castShadow position={[0, 0.03, 0]}>
-          <cylinderGeometry args={[0.22, 0.25, 0.06, 32]} />
-          <meshStandardMaterial
-            color="#4a5058"
-            metalness={0.7}
-            roughness={0.3}
-          />
+        {/* base and hub */}
+        <mesh castShadow receiveShadow position={[0, 0.025, 0]}>
+          <cylinderGeometry args={[0.24, 0.26, 0.05, 40]} />
+          <meshStandardMaterial {...METAL} />
         </mesh>
-        <mesh castShadow position={[0, 0.65, 0]} rotation={[0, 0, -0.12]}>
-          <cylinderGeometry args={[0.025, 0.025, 1.25, 12]} />
-          <meshStandardMaterial
-            color="#4a5058"
-            metalness={0.7}
-            roughness={0.3}
-          />
+        <mesh castShadow position={LAMP_HUB}>
+          <sphereGeometry args={[0.05, 20, 20]} />
+          <meshStandardMaterial {...METAL} />
         </mesh>
-        <group ref={head} position={[0.16, 1.28, 0.05]}>
-          <mesh castShadow>
-            <coneGeometry args={[0.2, 0.32, 32, 1, true]} />
+        {/* two arms with an elbow joint */}
+        <Segment from={LAMP_HUB} to={LAMP_ELBOW} radius={0.022} />
+        <mesh castShadow position={LAMP_ELBOW}>
+          <sphereGeometry args={[0.042, 20, 20]} />
+          <meshStandardMaterial {...METAL} />
+        </mesh>
+        <Segment from={LAMP_ELBOW} to={LAMP_HEAD} radius={0.02} />
+        <mesh castShadow position={LAMP_HEAD}>
+          <sphereGeometry args={[0.036, 20, 20]} />
+          <meshStandardMaterial {...METAL} />
+        </mesh>
+        {/* the head hangs from its joint; its opening points along -Y */}
+        <group ref={head} position={LAMP_HEAD}>
+          <mesh castShadow position={[0, -0.04, 0]}>
+            <cylinderGeometry args={[0.035, 0.035, 0.08, 20]} />
+            <meshStandardMaterial {...METAL} />
+          </mesh>
+          <mesh castShadow position={[0, -0.2, 0]}>
+            <cylinderGeometry args={[0.06, 0.2, 0.24, 40, 1, true]} />
+            <meshStandardMaterial {...METAL} side={THREE.FrontSide} />
+          </mesh>
+          {/* inside of the shade: pale, so it glows when the lamp is on */}
+          <mesh position={[0, -0.2, 0]}>
+            <cylinderGeometry args={[0.058, 0.196, 0.238, 40, 1, true]} />
             <meshStandardMaterial
-              color="#4a5058"
-              metalness={0.7}
-              roughness={0.3}
-              side={THREE.DoubleSide}
+              color="#e9e2d6"
+              roughness={0.6}
+              side={THREE.BackSide}
             />
           </mesh>
-          <mesh position={[0, -0.08, 0]}>
-            <sphereGeometry args={[0.07, 16, 16]} />
+          <mesh position={[0, -0.2, 0]}>
+            <sphereGeometry args={[0.055, 20, 20]} />
             <meshStandardMaterial
               ref={bulb}
               color="#fff3e0"
@@ -378,7 +427,7 @@ function Lamp({ level }: { level: MutableRefObject<number> }) {
           </mesh>
           <pointLight
             ref={glow}
-            position={[0, -0.12, 0]}
+            position={[0, -0.3, 0]}
             color={LAMP_COLOR}
             intensity={0}
             distance={1.6}
@@ -387,7 +436,7 @@ function Lamp({ level }: { level: MutableRefObject<number> }) {
         </group>
         <spotLight
           ref={spot}
-          position={[0.16, 1.2, 0.05]}
+          position={LAMP_HEAD}
           target={target}
           angle={0.7}
           penumbra={0.8}
