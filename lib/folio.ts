@@ -22,12 +22,43 @@ export const CONTACT = {
 
 export const REPO_URL = "https://github.com/viktra-web/portfolio";
 
+/** Two screenshots of Kunagi from its App Store page (taken on 02/12/2026). */
+const KUNAGI_SHOTS: ProductImage[] = [
+  {
+    src: "/product/kunagi-1.jpg",
+    webp: "/product/kunagi-1.webp",
+    width: 600,
+    height: 1300,
+    alt: "Kunagi sur l'App Store : « Organisez des évènements », liste des évènements de la résidence.",
+  },
+  {
+    src: "/product/kunagi-2.jpg",
+    webp: "/product/kunagi-2.webp",
+    width: 600,
+    height: 1300,
+    alt: "Kunagi sur l'App Store : « Réservez des services », réservation d'une salle de la résidence.",
+  },
+];
+
+const EN_ALT: Record<string, string> = {
+  "/product/bonee-1.jpg": "Bonee, home screen: main goal, income, expenses and savings for the month.",
+  "/product/bonee-2.jpg": "Bonee, My budget screen: June spending breakdown and list of transactions.",
+  "/product/kunagi-1.jpg": "Kunagi on the App Store: \u201cOrganise events\u201d, the residence's event list.",
+  "/product/kunagi-2.jpg": "Kunagi on the App Store: \u201cBook services\u201d, booking a room in the residence.",
+  "/viktra/viktra-site.jpg": "Home page of the Viktra site: \u201cBonjour, je suis Adel, développeur web et mobile.\u201d and a laptop with the Viktra logo.",
+  "/viktra/ornelay-site.jpg": "Home page of the Ornelay notary demo site: \u201cTrois notaires à Ornelay, au pied du Jura\u201d and a photo of a snowy field.",
+};
+const inEnglish = (images: ProductImage[]) =>
+  images.map((image) => ({ ...image, alt: EN_ALT[image.src] ?? image.alt }));
+
 const BONEE_APP_STORE = "https://apps.apple.com/fr/app/bonee-budget-%C3%A9pargne/id6762883127";
 const KUNAGI_LETTER = "/recommendation-letter.pdf";
 
 export type Project = {
   id: string;
   name: string;
+  /** One line for the list on the home page. */
+  summary: string;
   when: string;
   role: string;
   problem: string;
@@ -63,6 +94,14 @@ export type Folio = {
     skillsWhere: string;
     contact: string;
     quoteSource: string;
+    viewProject: string;
+    backToProjects: string;
+    nextProject: string;
+    stack: string;
+    links: string;
+    documents: string;
+    letter: { title: string; alt: string; download: string };
+    diploma: { title: string; alt: string; download: string };
     backstage: {
       title: string;
       text: string;
@@ -108,7 +147,8 @@ const fr: Folio = {
       objectsLabel: "Les objets du bureau, et le projet que chacun représente",
       objects: [
         { id: "viktra", thing: "L'ordinateur", project: "Viktra" },
-        { id: "bonee", thing: "Le téléphone", project: "Bonee" },
+        { id: "bonee", thing: "Le téléphone bleu", project: "Bonee" },
+        { id: "kunagi", thing: "Le téléphone blanc", project: "Kunagi" },
         { id: "fiba", thing: "Le ballon", project: "FIBA" },
         { id: "profil", thing: "Le cadre", project: "moi, au lac d'Oeschinen" },
       ],
@@ -126,6 +166,22 @@ const fr: Folio = {
     skillsWhere: "Projets",
     contact: "Contact",
     quoteSource: "dans sa lettre de recommandation.",
+    viewProject: "Voir le projet",
+    backToProjects: "Tous les projets",
+    nextProject: "Projet suivant",
+    stack: "Technologies",
+    links: "Liens",
+    documents: "Recommandation et diplôme",
+    letter: {
+      title: "Lettre de recommandation",
+      alt: "Première page de la lettre de recommandation d'Hélène Cayla, fondatrice de Kunagi",
+      download: "Télécharger la lettre (PDF)",
+    },
+    diploma: {
+      title: "Diplôme",
+      alt: "Attestation de réussite du Mastère Expert Développement Web, YNOV Bordeaux",
+      download: "Télécharger l'attestation (PDF)",
+    },
     backstage: {
       title: "Ce site, en direct",
       text: "Les données réelles de cette page : la dernière modification de son code, sa mise en ligne, et ce que votre navigateur mesure en l'ouvrant.",
@@ -161,6 +217,7 @@ const fr: Folio = {
   projects: [
     {
       id: "fiba",
+      summary: "Le formulaire qui remplace le circuit papier d'accès à l'API de la fédération.",
       name: "FIBA",
       when: "Juin à novembre 2026",
       role: "Développeur fullstack, stage",
@@ -176,6 +233,7 @@ const fr: Folio = {
     },
     {
       id: "bonee",
+      summary: "Une application de budget en Flutter, publiée sur l'App Store et Google Play.",
       name: "Bonee",
       when: "Depuis 2025",
       role: "Développeur mobile, projet personnel",
@@ -190,6 +248,7 @@ const fr: Folio = {
     },
     {
       id: "viktra",
+      summary: "Le site de mon agence web, un seul projet Next.js pour deux domaines.",
       name: "Viktra",
       when: "2026",
       role: "Conception et développement",
@@ -203,6 +262,7 @@ const fr: Folio = {
     },
     {
       id: "ornelay",
+      summary: "Le site complet d'un office notarial imaginaire, réalisé comme étude de cas.",
       name: "Office notarial d'Ornelay",
       when: "Novembre 2026",
       role: "Conception et développement",
@@ -217,6 +277,7 @@ const fr: Folio = {
     },
     {
       id: "kunagi",
+      summary: "Deux ans sur une application mobile en production, React Native et Laravel.",
       name: "Kunagi",
       when: "Juillet 2023 à octobre 2025",
       role: "Développeur fullstack, alternance",
@@ -231,7 +292,7 @@ const fr: Folio = {
         { href: KUNAGI_GOOGLE_PLAY, label: "Kunagi sur Google Play" },
         { href: KUNAGI_LETTER, label: "Lettre de recommandation" },
       ],
-      images: [],
+      images: KUNAGI_SHOTS,
     },
   ],
   quoteAuthor: "Hélène Cayla, fondatrice de Kunagi",
@@ -297,7 +358,8 @@ const en: Folio = {
       objectsLabel: "The objects on the desk, and the project each one stands for",
       objects: [
         { id: "viktra", thing: "The laptop", project: "Viktra" },
-        { id: "bonee", thing: "The phone", project: "Bonee" },
+        { id: "bonee", thing: "The blue phone", project: "Bonee" },
+        { id: "kunagi", thing: "The white phone", project: "Kunagi" },
         { id: "fiba", thing: "The ball", project: "FIBA" },
         { id: "profil", thing: "The frame", project: "me, at Lake Oeschinen" },
       ],
@@ -315,6 +377,22 @@ const en: Folio = {
     skillsWhere: "Projects",
     contact: "Contact",
     quoteSource: "in her recommendation letter, translated from French.",
+    viewProject: "See the project",
+    backToProjects: "All projects",
+    nextProject: "Next project",
+    stack: "Technologies",
+    links: "Links",
+    documents: "Recommendation and diploma",
+    letter: {
+      title: "Recommendation letter (French)",
+      alt: "First page of the recommendation letter from Hélène Cayla, founder of Kunagi",
+      download: "Download the letter (PDF)",
+    },
+    diploma: {
+      title: "Diploma (French)",
+      alt: "Certificate of the Mastère Expert Développement Web, YNOV Bordeaux",
+      download: "Download the certificate (PDF)",
+    },
     backstage: {
       title: "This site, live",
       text: "Real data about this page: the last change to its code, when it went online, and what your browser measures as it opens it.",
@@ -350,6 +428,7 @@ const en: Folio = {
   projects: [
     {
       id: "fiba",
+      summary: "The form that replaces the paper process for access to the federation's API.",
       name: "FIBA",
       when: "June to November 2026",
       role: "Fullstack developer, internship",
@@ -365,6 +444,7 @@ const en: Folio = {
     },
     {
       id: "bonee",
+      summary: "A budgeting app in Flutter, published on the App Store and Google Play.",
       name: "Bonee",
       when: "Since 2025",
       role: "Mobile developer, personal project",
@@ -375,10 +455,11 @@ const en: Folio = {
       result: "Published on the App Store and Google Play.",
       stack: ["Flutter", "Dart", "RevenueCat", "iOS", "Android"],
       links: [{ href: BONEE_APP_STORE, label: "Bonee on the App Store" }],
-      images: BONEE_SHOTS,
+      images: inEnglish(BONEE_SHOTS),
     },
     {
       id: "viktra",
+      summary: "The website of my web agency, one Next.js project for two domains.",
       name: "Viktra",
       when: "2026",
       role: "Design and development",
@@ -388,10 +469,11 @@ const en: Folio = {
       result: "Online since 2 December 2026.",
       stack: ["Next.js", "React", "TypeScript", "Vercel", "Resend", "GSAP"],
       links: [{ href: "https://www.viktra.fr", label: "www.viktra.fr (French)" }],
-      images: [VIKTRA_SHOT],
+      images: inEnglish([VIKTRA_SHOT]),
     },
     {
       id: "ornelay",
+      summary: "The full website of an imaginary notary's office, built as a case study.",
       name: "Office notarial d'Ornelay",
       when: "November 2026",
       role: "Design and development",
@@ -401,10 +483,11 @@ const en: Folio = {
       stack: ["Next.js", "React", "TypeScript", "CSS", "Playwright", "axe-core", "Lighthouse"],
       links: [{ href: ORNELAY_URL, label: "See the demo site (French)" }],
       note: "Fictional example.",
-      images: [ORNELAY_SHOT],
+      images: inEnglish([ORNELAY_SHOT]),
     },
     {
       id: "kunagi",
+      summary: "Two years on a mobile app in production, React Native and Laravel.",
       name: "Kunagi",
       when: "July 2023 to October 2025",
       role: "Fullstack developer, work-study",
@@ -420,7 +503,7 @@ const en: Folio = {
         { href: KUNAGI_GOOGLE_PLAY, label: "Kunagi on Google Play" },
         { href: KUNAGI_LETTER, label: "Recommendation letter (French)" },
       ],
-      images: [],
+      images: inEnglish(KUNAGI_SHOTS),
     },
   ],
   quoteAuthor: "Hélène Cayla, founder of Kunagi",
@@ -473,3 +556,13 @@ const en: Folio = {
 };
 
 export const FOLIO: Record<Locale, Folio> = { fr, en };
+
+/** Addresses of the portfolio pages; English pages live under /en. */
+export const PATHS = {
+  home: (locale: Locale) => (locale === "fr" ? "/" : "/en"),
+  project: (locale: Locale, id: string) => `${locale === "fr" ? "" : "/en"}/projets/${id}`,
+  path: (locale: Locale) => `${locale === "fr" ? "" : "/en"}/parcours`,
+  contact: (locale: Locale) => `${locale === "fr" ? "" : "/en"}/contact`,
+};
+
+export const PROJECT_IDS = FOLIO.fr.projects.map((project) => project.id);

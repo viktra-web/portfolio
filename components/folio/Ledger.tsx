@@ -28,12 +28,16 @@ const timeInGeneva = (locale: Locale) =>
 
 /** Bytes transferred for this page: the document plus every resource loaded so far. */
 function pageWeight(): number | null {
-  if (typeof performance === "undefined" || !performance.getEntriesByType) return null;
+  if (typeof performance === "undefined" || !performance.getEntriesByType)
+    return null;
   const entries = [
     ...performance.getEntriesByType("navigation"),
     ...performance.getEntriesByType("resource"),
   ] as PerformanceResourceTiming[];
-  const total = entries.reduce((sum, entry) => sum + (entry.transferSize || 0), 0);
+  const total = entries.reduce(
+    (sum, entry) => sum + (entry.transferSize || 0),
+    0,
+  );
   return total > 0 ? total : null;
 }
 
@@ -42,13 +46,25 @@ const kilobytes = (bytes: number, locale: Locale) =>
     locale === "fr" ? "Ko" : "KB"
   }`;
 
-export default function Ledger({ labels, locale, sha, message, branch, builtAt, region, repoUrl }: Props) {
+export default function Ledger({
+  labels,
+  locale,
+  sha,
+  message,
+  branch,
+  builtAt,
+  region,
+  repoUrl,
+}: Props) {
   const [time, setTime] = useState<string | null>(null);
   const [weight, setWeight] = useState<number | null>(null);
 
   useEffect(() => {
     setTime(timeInGeneva(locale));
-    const clock = window.setInterval(() => setTime(timeInGeneva(locale)), 15_000);
+    const clock = window.setInterval(
+      () => setTime(timeInGeneva(locale)),
+      15_000,
+    );
     // Measured once the page has finished loading (images included).
     const measure = () => setWeight(pageWeight());
     if (document.readyState === "complete") measure();
@@ -71,7 +87,9 @@ export default function Ledger({ labels, locale, sha, message, branch, builtAt, 
               <a className="value" href={`${repoUrl}/commit/${sha}`}>
                 {short}
               </a>
-              {message ? <span className="ledger-message">{message}</span> : null}
+              {message ? (
+                <span className="ledger-message">{message}</span>
+              ) : null}
             </>
           ) : (
             <span className="value">{labels.local}</span>
@@ -82,9 +100,11 @@ export default function Ledger({ labels, locale, sha, message, branch, builtAt, 
         <dt>{labels.online}</dt>
         <dd>
           <span className="value">{builtAt}</span>
-          {branch ? <span className="ledger-message">
+          {branch ? (
+            <span className="ledger-message">
               {labels.fromBranch} {branch}
-            </span> : null}
+            </span>
+          ) : null}
         </dd>
       </div>
       <div>
@@ -97,7 +117,9 @@ export default function Ledger({ labels, locale, sha, message, branch, builtAt, 
       <div>
         <dt>{labels.weight}</dt>
         <dd>
-          <span className="value">{weight ? kilobytes(weight, locale) : labels.weightPending}</span>
+          <span className="value">
+            {weight ? kilobytes(weight, locale) : labels.weightPending}
+          </span>
           <span className="ledger-message">{labels.weightBy}</span>
         </dd>
       </div>

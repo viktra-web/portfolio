@@ -15,6 +15,8 @@ import {
 import * as THREE from "three";
 
 type Props = {
+  /** Called with the object's id: a project id, or "profil" for the photo frame. */
+  onSelect: (id: string) => void;
   /** Skip the switch-on sequence (reduced motion, or the visitor pressed "Passer"). */
   skipIntro: boolean;
   onIntroDone: () => void;
@@ -35,11 +37,9 @@ function lampLevel(t: number) {
 
 const ease = (x: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
 
-function goTo(id: string) {
-  document
-    .getElementById(id)
-    ?.scrollIntoView({ behavior: "smooth", block: "start" });
-}
+/** Set by DeskScene: what to do when an object is clicked (open a project, or scroll). */
+let selectObject: (id: string) => void = () => {};
+const goTo = (id: string) => selectObject(id);
 
 /** Hover state + pointer cursor for a clickable object. */
 function useHover(): [
@@ -127,8 +127,23 @@ function Laptop() {
   );
 }
 
-function Phone() {
-  const screen = useTexture("/product/bonee-1.jpg");
+type PhoneProps = {
+  id: string;
+  screen: string;
+  body: string;
+  position: [number, number, number];
+  rotation: number;
+};
+
+/** A phone leaning on a small stand, showing a real screenshot. */
+function Phone({
+  id,
+  screen: screenSrc,
+  body,
+  position,
+  rotation,
+}: PhoneProps) {
+  const screen = useTexture(screenSrc);
   screen.colorSpace = THREE.SRGBColorSpace;
   const ref = useRef<THREE.Group>(null);
   const [hovered, hover] = useHover();
@@ -136,20 +151,15 @@ function Phone() {
   return (
     <group
       ref={ref}
-      position={[1.65, 0, 0.3]}
-      rotation={[0, -0.5, 0]}
-      onClick={() => goTo("bonee")}
+      position={position}
+      rotation={[0, rotation, 0]}
+      onClick={() => goTo(id)}
       {...hover}
     >
-      {/* leaning on a small stand */}
       <group position={[0, 0.42, 0]} rotation={[-0.28, 0, 0]}>
         <mesh castShadow>
           <boxGeometry args={[0.4, 0.84, 0.045]} />
-          <meshStandardMaterial
-            color="#1c1f23"
-            metalness={0.4}
-            roughness={0.4}
-          />
+          <meshStandardMaterial color={body} metalness={0.4} roughness={0.4} />
         </mesh>
         <mesh position={[0, 0, 0.024]}>
           <planeGeometry args={[0.37, 0.8]} />
@@ -457,7 +467,7 @@ function Rig({
   level,
   skipIntro,
   onIntroDone,
-}: Props & { level: MutableRefObject<number> }) {
+}: Omit<Props, "onSelect"> & { level: MutableRefObject<number> }) {
   const { camera, size, pointer } = useThree();
   const start = useRef<number | null>(null);
   const done = useRef(false);
@@ -521,8 +531,9 @@ function Rig({
   return null;
 }
 
-export default function DeskScene({ skipIntro, onIntroDone }: Props) {
+export default function DeskScene({ skipIntro, onIntroDone, onSelect }: Props) {
   const level = useRef(skipIntro ? 1 : 0);
+  selectObject = onSelect;
   const [mobile, setMobile] = useState(false);
   useEffect(() => {
     setMobile(
@@ -561,7 +572,20 @@ export default function DeskScene({ skipIntro, onIntroDone }: Props) {
       </mesh>
 
       <Laptop />
-      <Phone />
+      <Phone
+        id="bonee"
+        screen="/product/bonee-1.jpg"
+        body="#1c1f23"
+        position={[1.65, 0, 0.3]}
+        rotation={-0.5}
+      />
+      <Phone
+        id="kunagi"
+        screen="/product/kunagi-1.jpg"
+        body="#d9dcdf"
+        position={[-0.75, 0, 0.8]}
+        rotation={0.35}
+      />
       <Ball />
       <Frame />
     </Canvas>

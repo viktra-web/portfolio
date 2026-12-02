@@ -117,13 +117,19 @@ img {
   padding-inline: var(--margin);
 }
 
-/* Top bar, over the desk */
+/* Top bar: over the desk on the home page, in the flow elsewhere */
 .top {
-  position: absolute;
+  position: relative;
   z-index: 20;
-  inset: 0 0 auto 0;
   align-items: baseline;
   padding-block: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.top--overlay {
+  position: absolute;
+  inset: 0 0 auto 0;
+  border-bottom: 0;
 }
 
 .top-name {
@@ -306,8 +312,216 @@ img {
   line-height: 1.05;
 }
 
-.block > h2 {
+.block > h2,
+.block > h1 {
   grid-column: 1 / -1;
+}
+
+.block > h1,
+.block > div > h1 {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 600;
+  font-stretch: 85%;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.block--first {
+  border-top: 0;
+}
+
+/* Home: the list of projects, one line each, every line opens its page */
+.project-list {
+  grid-column: 1 / -1;
+}
+
+.project-list li {
+  border-top: 1px solid var(--rule);
+}
+
+.project-list li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.project-line {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: baseline;
+  padding-block: 1.35rem;
+  text-decoration: none;
+}
+
+.project-line-name {
+  grid-column: 1 / span 4;
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  font-weight: 600;
+  font-stretch: 90%;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.project-line-note {
+  margin-top: 0.3rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  font-stretch: 100%;
+  letter-spacing: 0;
+  color: var(--red);
+}
+
+.project-line-summary {
+  grid-column: 5 / span 6;
+  color: var(--muted);
+}
+
+.project-line-when {
+  grid-column: 11 / -1;
+  justify-self: end;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.project-line:hover .project-line-name {
+  color: var(--red);
+}
+
+.project-line:hover .project-line-summary {
+  color: var(--ink);
+}
+
+/* One project page */
+.case {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: 2.5rem;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: clamp(2.5rem, 6vw, 4.5rem) var(--margin) clamp(3rem, 7vw, 5rem);
+}
+
+.case-head {
+  grid-column: 1 / -1;
+}
+
+.case-back {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.case-head h1 {
+  font-size: clamp(2.6rem, 7vw, 6rem);
+  font-weight: 600;
+  font-stretch: 85%;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.case-meta {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+.case-shots {
+  grid-column: 1 / span 7;
+  grid-row: span 2;
+}
+
+.case-body {
+  grid-column: 8 / -1;
+  max-width: 34em;
+}
+
+.case-body p + p,
+.case-body p + blockquote {
+  margin-top: 0.9em;
+}
+
+.case-lead {
+  font-size: 1.2rem;
+  line-height: 1.45;
+}
+
+.case-facts {
+  grid-column: 8 / -1;
+  border-top: 1px solid var(--rule);
+}
+
+.case-facts > div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1rem;
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.case-facts dt {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.project-shots--large.project-shots--phones img {
+  max-width: 260px;
+}
+
+.case-next {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+
+.case-next span {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.case-next a {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 600;
+  font-stretch: 85%;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.case-next a:hover {
+  color: var(--red);
+}
+
+/* Path: the recommendation letter and the diploma */
+.documents {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.documents figure {
+  margin: 0;
+  width: min(100%, 21rem);
+}
+
+.documents img {
+  border: 1px solid var(--rule);
+}
+
+.documents figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: 0.75rem;
+}
+
+.contact-facts {
+  grid-column: 1 / span 6;
+  margin-top: 1rem;
 }
 
 /* Projects: rows on the grid, never cards */
@@ -625,6 +839,24 @@ img {
   }
   .ledger {
     grid-template-columns: 1fr;
+  }
+  .project-line-name,
+  .project-line-summary,
+  .project-line-when,
+  .case-shots,
+  .case-body,
+  .case-facts,
+  .contact-facts {
+    grid-column: 1 / -1;
+  }
+  .project-line {
+    row-gap: 0.35rem;
+  }
+  .project-line-when {
+    justify-self: start;
+  }
+  .case-shots {
+    grid-row: auto;
   }
   .skills tbody th {
     width: 50%;
