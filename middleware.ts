@@ -3,7 +3,7 @@ import { isViktraHost } from "@/lib/site";
 
 // One Vercel project, two sites:
 // - viktra.fr: /x is served by the pages of app/(viktra)/services/x (rewrite, URL unchanged).
-// - adeldjahnit.com: the portfolio; its old /services pages move to viktra.fr (301).
+// - adeldjahnit.com: the portfolio; its old /services pages move to www.viktra.fr (301).
 const PORTFOLIO_HOSTS = ["adeldjahnit.com", "www.adeldjahnit.com"];
 
 export function middleware(req: NextRequest) {
@@ -24,7 +24,7 @@ export function middleware(req: NextRequest) {
 
   if (PORTFOLIO_HOSTS.includes(host) && isServices) {
     const rest = pathname.slice("/services".length) || "/";
-    return NextResponse.redirect(`https://viktra.fr${rest}${search}`, 301);
+    return NextResponse.redirect(`https://www.viktra.fr${rest}${search}`, 301);
   }
 
   return NextResponse.next();

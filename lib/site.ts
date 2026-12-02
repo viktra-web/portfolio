@@ -1,7 +1,7 @@
-// The Viktra site is served at the root of viktra.fr. The pages still live in
+// The Viktra site is served at the root of www.viktra.fr (viktra.fr redirects there in Vercel). The pages still live in
 // app/(viktra)/services/ : middleware.ts rewrites viktra.fr/x to /services/x and sends
 // adeldjahnit.com/services/x to viktra.fr/x (301). Links are written without the prefix.
-export const SITE_URL = "https://viktra.fr";
+export const SITE_URL = "https://www.viktra.fr";
 export const BASE = "";
 
 /** Hosts that serve the Viktra site (preview.viktra.fr = test domain tied to a branch). */
