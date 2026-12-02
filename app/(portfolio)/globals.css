@@ -262,20 +262,62 @@ img {
   75% { content: "..."; }
 }
 
-.desk-loader-bar {
-  position: relative;
-  width: min(14rem, 60vw);
-  height: 2px;
-  background: var(--rule);
-  overflow: hidden;
+.desk-wifi {
+  width: 4rem;
+  height: auto;
+  overflow: visible;
 }
 
-.desk-loader-bar span {
-  position: absolute;
-  inset: 0;
-  background: var(--red);
-  transform-origin: left center;
-  transition: transform 0.35s ease;
+.desk-wifi-dot {
+  fill: var(--rule);
+  transition: fill 0.3s ease;
+}
+
+.desk-wifi-wave {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke 0.3s ease;
+}
+
+/* While connecting, waves not reached yet pulse one after the other, like a search. */
+.desk-loader:not(.desk-loader--done) .desk-wifi-wave:not(.is-on) {
+  animation: desk-wifi-search 1.2s ease-in-out infinite;
+}
+
+@keyframes desk-wifi-search {
+  0%,
+  100% {
+    stroke: var(--rule);
+  }
+  50% {
+    stroke: #4a5056;
+  }
+}
+
+.desk-wifi-dot.is-on,
+.desk-wifi-wave.is-on {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+
+.desk-wifi-dot.is-on {
+  stroke: none;
+}
+
+.desk-loader--done .desk-wifi-dot,
+.desk-loader--done .desk-wifi-wave {
+  fill: var(--red);
+  stroke: var(--red);
+}
+
+.desk-loader--done .desk-wifi-wave {
+  fill: none;
+}
+
+.desk-loader--done .desk-wifi-dot {
+  stroke: none;
 }
 
 .desk-loader-percent {
@@ -291,10 +333,12 @@ img {
 @media (prefers-reduced-motion: reduce) {
   .desk-text,
   .desk-loader,
-  .desk-loader-bar span {
+  .desk-wifi-dot,
+  .desk-wifi-wave {
     transition: none;
   }
-  .desk-loader-text::after {
+  .desk-loader-text::after,
+  .desk-wifi-wave {
     animation: none !important;
   }
 }

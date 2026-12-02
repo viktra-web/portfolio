@@ -132,15 +132,29 @@ export default function DeskHero({
         role="status"
         aria-live="polite"
       >
+        {/* Wi-Fi symbol: the dot, then three waves that light up with the loading */}
+        <svg className="desk-wifi" viewBox="0 0 64 52" aria-hidden="true">
+          <circle
+            className={`desk-wifi-dot${shown > 0 ? " is-on" : ""}`}
+            cx="32"
+            cy="44"
+            r="4.5"
+          />
+          {[
+            { d: "M21 33.5a15 15 0 0 1 22 0", at: 34 },
+            { d: "M13 25a26 26 0 0 1 38 0", at: 67 },
+            { d: "M5 16.5a37 37 0 0 1 54 0", at: 100 },
+          ].map((wave, index) => (
+            <path
+              key={wave.d}
+              className={`desk-wifi-wave${shown >= wave.at ? " is-on" : ""}`}
+              style={{ animationDelay: `${index * 0.25}s` }}
+              d={wave.d}
+            />
+          ))}
+        </svg>
         <span className="desk-loader-text">
           {connected ? hero.connected : hero.connecting}
-        </span>
-        <span className="desk-loader-bar" aria-hidden="true">
-          <span
-            style={{
-              transform: `scaleX(${Math.max(0.02, shown / 100)})`,
-            }}
-          />
         </span>
         <span className="desk-loader-percent" aria-hidden="true">
           {Math.round(shown)} %
