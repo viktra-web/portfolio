@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import GridToggle from "@/components/folio/GridToggle";
+import DeskHero from "@/components/folio/DeskHero";
 import Ledger from "@/components/folio/Ledger";
 import { CONTACT, FOLIO, REPO_URL, type Locale, type Project } from "@/lib/folio";
 
@@ -116,6 +116,9 @@ export default function FolioPage({ locale }: { locale: Locale }) {
 
   return (
     <div lang={locale}>
+      <noscript>
+        <style>{".desk-text{opacity:1!important;transform:none!important}"}</style>
+      </noscript>
       <a className="skip" href="#projets">
         {ui.skip}
       </a>
@@ -136,10 +139,9 @@ export default function FolioPage({ locale }: { locale: Locale }) {
       </header>
 
       <main>
-        <section className="intro" aria-labelledby="intro-title">
-          <h1 id="intro-title">
-            {profile.name}, {profile.title}.
-          </h1>
+        <DeskHero name={profile.name} title={profile.title} hero={ui.hero} />
+
+        <section className="intro" aria-label={ui.introLabel}>
           <div className="intro-lead">
             {profile.lead.map((line) => (
               <p key={line}>{line}</p>
@@ -256,7 +258,6 @@ export default function FolioPage({ locale }: { locale: Locale }) {
         <div className="backstage-head">
           <h2 id="backstage-title">{ui.backstage.title}</h2>
           <p>{ui.backstage.text}</p>
-          <GridToggle show={ui.backstage.showGrid} hide={ui.backstage.hideGrid} />
         </div>
         <Ledger
           labels={ui.backstage}

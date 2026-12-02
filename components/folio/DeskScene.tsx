@@ -1,0 +1,322 @@
+"use client";
+
+// "Le bureau": a dark room, a lamp switches on, and each object on the desk is a project.
+// Laptop = Viktra, phone = Bonee, basketball = FIBA. Click an object to jump to its project.
+// Built from primitives only (no downloaded model); the screens show the real captures.
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { useTexture } from "@react-three/drei";
+import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
+import * as THREE from "three";
+
+type Props = {
+  /** Skip the switch-on sequence (reduced motion, or the visitor pressed "Passer"). */
+  skipIntro: boolean;
+  onIntroDone: () => void;
+};
+
+const INTRO_SECONDS = 2.4;
+const LAMP_COLOR = "#ffd7a0";
+
+/** 0 → 1 over the intro, with two short flickers when the lamp switches on. */
+function lampLevel(t: number) {
+  if (t < 0.35) return 0;
+  if (t < 0.45) return 0.6;
+  if (t < 0.55) return 0.05;
+  if (t < 0.62) return 0.8;
+  if (t < 0.7) return 0.2;
+  return Math.min(1, 0.2 + (t - 0.7) * 1.6);
+}
+
+const ease = (x: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+
+function goTo(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/** Hover state + pointer cursor for a clickable object. */
+function useHover(): [boolean, { onPointerOver: () => void; onPointerOut: () => void }] {
+  const [hovered, setHovered] = useState(false);
+  useEffect(() => {
+    document.body.style.cursor = hovered ? "pointer" : "";
+    return () => {
+      document.body.style.cursor = "";
+    };
+  }, [hovered]);
+  return [
+    hovered,
+    {
+      onPointerOver: () => setHovered(true),
+      onPointerOut: () => setHovered(false),
+    },
+  ];
+}
+
+/** Lifts an object a little while hovered. */
+function useLift(ref: MutableRefObject<THREE.Group | null>, hovered: boolean, baseY: number) {
+  useFrame((_, delta) => {
+    if (!ref.current) return;
+    const target = baseY + (hovered ? 0.08 : 0);
+    ref.current.position.y = THREE.MathUtils.damp(ref.current.position.y, target, 8, delta);
+  });
+}
+
+function Laptop() {
+  const screen = useTexture("/viktra/viktra-site.jpg");
+  screen.colorSpace = THREE.SRGBColorSpace;
+  const ref = useRef<THREE.Group>(null);
+  const [hovered, hover] = useHover();
+  useLift(ref, hovered, 0);
+  return (
+    <group
+      ref={ref}
+      position={[0.2, 0, -0.15]}
+      rotation={[0, -0.18, 0]}
+      scale={0.82}
+      onClick={() => goTo("viktra")}
+      {...hover}
+    >
+      <mesh castShadow receiveShadow position={[0, 0.03, 0]}>
+        <boxGeometry args={[1.7, 0.06, 1.12]} />
+        <meshStandardMaterial color="#9aa1a8" metalness={0.6} roughness={0.35} />
+      </mesh>
+      {/* keyboard area */}
+      <mesh position={[0, 0.061, 0.12]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[1.45, 0.55]} />
+        <meshStandardMaterial color="#2c3035" roughness={0.8} />
+      </mesh>
+      {/* lid, hinged at the back edge */}
+      <group position={[0, 0.06, -0.56]} rotation={[-0.32, 0, 0]}>
+        <mesh castShadow position={[0, 0.53, -0.015]}>
+          <boxGeometry args={[1.7, 1.06, 0.03]} />
+          <meshStandardMaterial color="#9aa1a8" metalness={0.6} roughness={0.35} />
+        </mesh>
+        <mesh position={[0, 0.53, 0.001]}>
+          <planeGeometry args={[1.58, 0.99]} />
+          <meshBasicMaterial map={screen} toneMapped={false} />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
+function Phone() {
+  const screen = useTexture("/product/bonee-1.jpg");
+  screen.colorSpace = THREE.SRGBColorSpace;
+  const ref = useRef<THREE.Group>(null);
+  const [hovered, hover] = useHover();
+  useLift(ref, hovered, 0);
+  return (
+    <group
+      ref={ref}
+      position={[1.65, 0, 0.3]}
+      rotation={[0, -0.5, 0]}
+      onClick={() => goTo("bonee")}
+      {...hover}
+    >
+      {/* leaning on a small stand */}
+      <group position={[0, 0.42, 0]} rotation={[-0.28, 0, 0]}>
+        <mesh castShadow>
+          <boxGeometry args={[0.4, 0.84, 0.045]} />
+          <meshStandardMaterial color="#1c1f23" metalness={0.4} roughness={0.4} />
+        </mesh>
+        <mesh position={[0, 0, 0.024]}>
+          <planeGeometry args={[0.37, 0.8]} />
+          <meshBasicMaterial map={screen} toneMapped={false} />
+        </mesh>
+      </group>
+      <mesh castShadow position={[0, 0.03, -0.12]}>
+        <boxGeometry args={[0.36, 0.06, 0.3]} />
+        <meshStandardMaterial color="#3a3f45" roughness={0.6} />
+      </mesh>
+    </group>
+  );
+}
+
+/** Orange ball with black seams, drawn on a canvas once. */
+function useBallTexture() {
+  return useMemo(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 512;
+    canvas.height = 256;
+    const ctx = canvas.getContext("2d");
+    if (ctx) {
+      ctx.fillStyle = "#c8662b";
+      ctx.fillRect(0, 0, 512, 256);
+      ctx.strokeStyle = "#1a1210";
+      ctx.lineWidth = 6;
+      // equator and the vertical seam
+      ctx.beginPath();
+      ctx.moveTo(0, 128);
+      ctx.lineTo(512, 128);
+      ctx.moveTo(128, 0);
+      ctx.lineTo(128, 256);
+      ctx.moveTo(384, 0);
+      ctx.lineTo(384, 256);
+      ctx.stroke();
+      // the two curved seams
+      for (const center of [0, 256]) {
+        ctx.beginPath();
+        for (let x = 0; x <= 256; x += 4) {
+          const y = 128 + Math.sin((x / 256) * Math.PI) * 90 * (center === 0 ? 1 : -1);
+          if (x === 0) ctx.moveTo(center + x, y);
+          else ctx.lineTo(center + x, y);
+        }
+        ctx.stroke();
+      }
+    }
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    return texture;
+  }, []);
+}
+
+function Ball() {
+  const map = useBallTexture();
+  const ref = useRef<THREE.Group>(null);
+  const [hovered, hover] = useHover();
+  useLift(ref, hovered, 0);
+  return (
+    <group ref={ref} position={[-1.75, 0, 0.35]} onClick={() => goTo("fiba")} {...hover}>
+      <mesh castShadow position={[0, 0.3, 0]} rotation={[0.4, 0.8, 0.2]}>
+        <sphereGeometry args={[0.3, 48, 48]} />
+        <meshStandardMaterial map={map} roughness={0.85} />
+      </mesh>
+    </group>
+  );
+}
+
+function Lamp({ level }: { level: MutableRefObject<number> }) {
+  const spot = useRef<THREE.SpotLight>(null);
+  const bulb = useRef<THREE.MeshStandardMaterial>(null);
+  const glow = useRef<THREE.PointLight>(null);
+  const target = useMemo(() => {
+    const object = new THREE.Object3D();
+    object.position.set(0.1, 0, 0.1);
+    return object;
+  }, []);
+  useFrame(() => {
+    if (spot.current) spot.current.intensity = 38 * level.current;
+    if (bulb.current) bulb.current.emissiveIntensity = 4 * level.current;
+    if (glow.current) glow.current.intensity = 1.6 * level.current;
+  });
+  return (
+    <group position={[-1.05, 0, -0.85]}>
+      <mesh castShadow position={[0, 0.03, 0]}>
+        <cylinderGeometry args={[0.22, 0.25, 0.06, 32]} />
+        <meshStandardMaterial color="#4a5058" metalness={0.7} roughness={0.3} />
+      </mesh>
+      <mesh castShadow position={[0, 0.65, 0]} rotation={[0, 0, -0.12]}>
+        <cylinderGeometry args={[0.025, 0.025, 1.25, 12]} />
+        <meshStandardMaterial color="#4a5058" metalness={0.7} roughness={0.3} />
+      </mesh>
+      <group position={[0.16, 1.28, 0.05]} rotation={[0.3, 0, -1.05]}>
+        <mesh castShadow>
+          <coneGeometry args={[0.2, 0.32, 32, 1, true]} />
+          <meshStandardMaterial color="#4a5058" metalness={0.7} roughness={0.3} side={THREE.DoubleSide} />
+        </mesh>
+        <mesh position={[0, -0.08, 0]}>
+          <sphereGeometry args={[0.07, 16, 16]} />
+          <meshStandardMaterial ref={bulb} color="#fff3e0" emissive={LAMP_COLOR} emissiveIntensity={0} />
+        </mesh>
+        <pointLight ref={glow} position={[0, -0.12, 0]} color={LAMP_COLOR} intensity={0} distance={1.6} decay={2} />
+      </group>
+      <primitive object={target} position={[1.3, 0, 0.85]} />
+      <spotLight
+        ref={spot}
+        position={[0.3, 1.2, 0.1]}
+        target={target}
+        angle={0.95}
+        penumbra={0.75}
+        distance={7}
+        decay={1.6}
+        color={LAMP_COLOR}
+        intensity={0}
+        castShadow
+        shadow-mapSize={[1024, 1024]}
+        shadow-bias={-0.0004}
+      />
+    </group>
+  );
+}
+
+function Rig({ level, skipIntro, onIntroDone }: Props & { level: MutableRefObject<number> }) {
+  const { camera, size, pointer } = useThree();
+  const start = useRef<number | null>(null);
+  const done = useRef(false);
+  const narrow = size.width < 700;
+  useEffect(() => {
+    const perspective = camera as THREE.PerspectiveCamera;
+    perspective.fov = narrow ? 52 : 38;
+    perspective.updateProjectionMatrix();
+  }, [camera, narrow]);
+  const end = useMemo(
+    () => (narrow ? new THREE.Vector3(0.1, 3.9, 7.9) : new THREE.Vector3(0.2, 2.5, 5.6)),
+    [narrow]
+  );
+  const from = useMemo(() => end.clone().add(new THREE.Vector3(0, 0.9, 2.4)), [end]);
+  const look = useMemo(() => new THREE.Vector3(0, narrow ? 0.2 : 0.55, -0.1), [narrow]);
+
+  useFrame((state, delta) => {
+    if (start.current === null) start.current = state.clock.elapsedTime;
+    const t = skipIntro ? 1 : (state.clock.elapsedTime - start.current) / INTRO_SECONDS;
+    level.current = skipIntro ? 1 : lampLevel(t);
+    const k = ease(t);
+    const base = from.clone().lerp(end, k);
+    // small parallax with the pointer, after the intro
+    const px = k >= 1 && !narrow ? pointer.x * 0.35 : 0;
+    const py = k >= 1 && !narrow ? pointer.y * 0.15 : 0;
+    camera.position.x = THREE.MathUtils.damp(camera.position.x, base.x + px, 4, delta);
+    camera.position.y = THREE.MathUtils.damp(camera.position.y, base.y + py, 4, delta);
+    camera.position.z = THREE.MathUtils.damp(camera.position.z, base.z, 4, delta);
+    camera.lookAt(look);
+    if (t >= 1 && !done.current) {
+      done.current = true;
+      onIntroDone();
+    }
+  });
+  return null;
+}
+
+export default function DeskScene({ skipIntro, onIntroDone }: Props) {
+  const level = useRef(skipIntro ? 1 : 0);
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => {
+    setMobile(window.matchMedia("(max-width: 760px), (pointer: coarse)").matches);
+  }, []);
+
+  return (
+    <Canvas
+      shadows={!mobile}
+      dpr={mobile ? [1, 1.5] : [1, 2]}
+      camera={{ fov: 38, position: [0, 3.2, 6.8], near: 0.1, far: 40 }}
+      gl={{ antialias: true, powerPreference: "high-performance" }}
+      onCreated={({ gl }) => {
+        gl.toneMapping = THREE.ACESFilmicToneMapping;
+      }}
+    >
+      <color attach="background" args={["#0b0d10"]} />
+      <fog attach="fog" args={["#0b0d10", 8, 18]} />
+      <ambientLight intensity={0.08} />
+      {/* cool light from a window on the right, so the room is never fully black */}
+      <directionalLight position={[4, 3, 2]} intensity={0.25} color="#7f9bc4" />
+
+      <Rig level={level} skipIntro={skipIntro} onIntroDone={onIntroDone} />
+      <Lamp level={level} />
+
+      {/* the desk */}
+      <mesh receiveShadow position={[0, -0.04, 3]}>
+        <boxGeometry args={[12, 0.08, 9.2]} />
+        <meshStandardMaterial color="#3b2f27" roughness={0.75} />
+      </mesh>
+      {/* the wall behind */}
+      <mesh receiveShadow position={[0, 1.5, -1.6]}>
+        <planeGeometry args={[12, 5]} />
+        <meshStandardMaterial color="#15181c" roughness={1} />
+      </mesh>
+
+      <Laptop />
+      <Phone />
+      <Ball />
+    </Canvas>
+  );
+}

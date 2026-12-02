@@ -22,7 +22,7 @@ const mono = Red_Hat_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#ECEEEC",
+  themeColor: "#0b0d10",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

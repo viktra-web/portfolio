@@ -1,15 +1,15 @@
-/* Portfolio adeldjahnit.com — "coulisses" on a Swiss grid (02/12/2026).
-   Tokens: cool paper, ink, one red used for links and the grid only. */
+/* Portfolio adeldjahnit.com — "Le bureau" (02/12/2026): a dark room lit by one desk lamp.
+   Tokens: night, chalk text, and the lamp's warm light as the only accent. */
 :root {
-  --paper: #eceeec;
-  --paper-deep: #e1e4e2;
-  --ink: #1b1f23;
-  --muted: #565d64;
-  --rule: #b9bfbd;
-  --red: #b8102b;
+  color-scheme: dark;
+  --paper: #0e1013;
+  --paper-deep: #15181c;
+  --ink: #ebe7e0;
+  --muted: #a2a7ad;
+  --rule: #2d3237;
+  --red: #f0b46a; /* the lamp */
 
-  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Red Hat Mono", ui-monospace, "SFMono-Regular", monospace;
+  /* --font-sans and --font-mono are set by next/font on <html> (app/(portfolio)/layout.tsx). */
 
   --max: 80rem;
   --margin: clamp(1.25rem, 4vw, 3rem);
@@ -38,7 +38,7 @@ html {
 body {
   margin: 0;
   color: var(--ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -92,6 +92,7 @@ img {
 
 .skip {
   position: absolute;
+  z-index: 30;
   left: var(--margin);
   top: -4rem;
   background: var(--ink);
@@ -116,11 +117,13 @@ img {
   padding-inline: var(--margin);
 }
 
-/* Top bar */
+/* Top bar, over the desk */
 .top {
+  position: absolute;
+  z-index: 20;
+  inset: 0 0 auto 0;
   align-items: baseline;
   padding-block: 1rem;
-  border-bottom: 1px solid var(--rule);
 }
 
 .top-name {
@@ -145,24 +148,104 @@ img {
   text-decoration-line: underline;
 }
 
-/* Intro: the one loud element of the page */
-.intro {
-  padding-block: clamp(3rem, 10vw, 7.5rem) clamp(3rem, 7vw, 5rem);
-  row-gap: 2.5rem;
+/* The desk: the one loud element of the page */
+.desk {
+  position: relative;
+  height: 100svh;
+  min-height: 34rem;
+  max-height: 64rem;
+  overflow: hidden;
+  background: #0b0d10;
 }
 
-.intro h1 {
-  grid-column: 1 / span 11;
-  font-size: clamp(2.6rem, 8.2vw, 7.4rem);
+.desk-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.desk-text {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: 1.25rem;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: 0 var(--margin) clamp(1.5rem, 5vh, 3rem);
+  pointer-events: none;
+  transition: opacity 0.9s ease 0.1s, transform 0.9s ease 0.1s;
+}
+
+.desk:not(.desk--on) .desk-text {
+  opacity: 0;
+  transform: translateY(0.75rem);
+}
+
+.desk-text a {
+  pointer-events: auto;
+}
+
+.desk h1 {
+  grid-column: 1 / span 8;
+  font-size: clamp(2.2rem, 5.6vw, 5.2rem);
   font-weight: 600;
   font-stretch: 85%;
-  line-height: 0.94;
-  letter-spacing: -0.035em;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
   text-wrap: balance;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6);
+}
+
+.desk-objects {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.75rem;
+  font-size: 0.9375rem;
+}
+
+.desk-objects a {
+  text-decoration: none;
+}
+
+.desk-objects a:hover {
+  text-decoration-line: underline;
+}
+
+.desk-object-thing {
+  color: var(--muted);
+}
+
+.desk-skip {
+  position: absolute;
+  z-index: 20;
+  right: var(--margin);
+  bottom: clamp(1.5rem, 5vh, 3rem);
+  padding: 0.45rem 0.8rem;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  background: rgba(14, 16, 19, 0.6);
+  border: 1px solid var(--rule);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desk-text {
+    transition: none;
+  }
+}
+
+/* Intro: lead and facts, under the desk */
+.intro {
+  padding-block: clamp(3rem, 8vw, 5.5rem) clamp(3rem, 7vw, 5rem);
+  row-gap: 2.5rem;
 }
 
 .intro-lead {
   grid-column: 1 / span 7;
+  align-self: start;
   font-size: clamp(1.15rem, 1.7vw, 1.4rem);
   line-height: 1.45;
   max-width: 38em;
@@ -174,8 +257,8 @@ img {
 
 .intro-facts {
   grid-column: 9 / -1;
-  align-self: end;
-  border-top: 1px solid var(--ink);
+  align-self: start;
+  border-top: 1px solid var(--rule);
 }
 
 .intro-facts div {
@@ -200,7 +283,7 @@ img {
 /* Blocks */
 .block {
   padding-block: clamp(3rem, 7vw, 5rem);
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--rule);
   row-gap: 2rem;
 }
 
@@ -280,7 +363,7 @@ img {
 }
 
 .project-shots--screen img {
-  border: 1px solid var(--ink);
+  border: 1px solid var(--rule);
 }
 
 .project-shots--phones {
@@ -372,7 +455,7 @@ img {
   color: var(--muted);
   font-weight: 400;
   font-size: 0.9375rem;
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--muted);
 }
 
 .skills tbody th {
@@ -405,7 +488,7 @@ img {
   max-width: none;
   padding-inline: max(var(--margin), calc((100vw - var(--max)) / 2 + var(--margin)));
   row-gap: 1.75rem;
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--rule);
 }
 
 .backstage-head {
@@ -446,7 +529,7 @@ img {
 }
 
 .ledger .value {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 1rem;
 }
 
@@ -454,55 +537,6 @@ img {
   color: var(--muted);
   font-size: 0.875rem;
   overflow-wrap: anywhere;
-}
-
-.grid-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.45rem 0.7rem;
-  font: inherit;
-  font-size: 0.9375rem;
-  color: var(--ink);
-  background: transparent;
-  border: 1px solid var(--ink);
-  border-radius: 0;
-  cursor: pointer;
-}
-
-.grid-toggle[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.grid-toggle kbd {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  padding: 0 0.3rem;
-  border: 1px solid currentColor;
-}
-
-/* The overlay: same 12 columns, same margins as the content */
-.grid-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  display: none;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--gutter);
-  max-width: var(--max);
-  margin-inline: auto;
-  padding-inline: var(--margin);
-  pointer-events: none;
-}
-
-.show-grid .grid-overlay {
-  display: grid;
-}
-
-.grid-overlay span {
-  background: rgba(184, 16, 43, 0.07);
-  border-inline: 1px solid rgba(184, 16, 43, 0.35);
 }
 
 /* Tablet */
@@ -535,6 +569,13 @@ img {
   body {
     font-size: 1rem;
   }
+  .desk {
+    min-height: 32rem;
+  }
+  .desk-skip {
+    top: 4.75rem;
+    bottom: auto;
+  }
   .top-name {
     grid-column: 1 / -1;
   }
@@ -544,7 +585,7 @@ img {
     gap: 0.25rem 1.1rem;
     margin-top: 0.35rem;
   }
-  .intro h1,
+  .desk h1,
   .intro-lead,
   .intro-facts,
   .project-head,

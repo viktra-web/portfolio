@@ -45,7 +45,13 @@ type Dated = { when: string; what: string; where: string; doc?: { href: string; 
 export type Folio = {
   meta: { title: string; description: string; ogAlt: string; locale: string };
   ui: {
+    hero: {
+      skip: string;
+      objectsLabel: string;
+      objects: { id: string; thing: string; project: string }[];
+    };
     skip: string;
+    introLabel: string;
     nav: { projects: string; path: string; contact: string; cv: string; otherLang: string };
     otherLangLabel: string;
     projects: string;
@@ -71,8 +77,6 @@ export type Folio = {
       weightBy: string;
       time: string;
       source: string;
-      showGrid: string;
-      hideGrid: string;
     };
   };
   profile: {
@@ -98,7 +102,17 @@ const fr: Folio = {
     locale: "fr_FR",
   },
   ui: {
+    hero: {
+      skip: "Passer l'intro",
+      objectsLabel: "Les objets du bureau, et le projet que chacun représente",
+      objects: [
+        { id: "viktra", thing: "L'ordinateur", project: "Viktra" },
+        { id: "bonee", thing: "Le téléphone", project: "Bonee" },
+        { id: "fiba", thing: "Le ballon", project: "FIBA" },
+      ],
+    },
     skip: "Aller aux projets",
+    introLabel: "En bref",
     nav: { projects: "Projets", path: "Parcours", contact: "Contact", cv: "CV en PDF", otherLang: "English" },
     otherLangLabel: "Read this page in English",
     projects: "Projets",
@@ -124,8 +138,6 @@ const fr: Folio = {
       weightBy: "mesuré par votre navigateur",
       time: "Heure à Genève",
       source: "Code source",
-      showGrid: "Afficher la grille",
-      hideGrid: "Masquer la grille",
     },
   },
   profile: {
@@ -277,7 +289,17 @@ const en: Folio = {
     locale: "en_GB",
   },
   ui: {
+    hero: {
+      skip: "Skip the intro",
+      objectsLabel: "The objects on the desk, and the project each one stands for",
+      objects: [
+        { id: "viktra", thing: "The laptop", project: "Viktra" },
+        { id: "bonee", thing: "The phone", project: "Bonee" },
+        { id: "fiba", thing: "The ball", project: "FIBA" },
+      ],
+    },
     skip: "Skip to projects",
+    introLabel: "In short",
     nav: { projects: "Projects", path: "Experience", contact: "Contact", cv: "CV (PDF, French)", otherLang: "Français" },
     otherLangLabel: "Lire cette page en français",
     projects: "Projects",
@@ -303,8 +325,6 @@ const en: Folio = {
       weightBy: "measured by your browser",
       time: "Time in Geneva",
       source: "Source code",
-      showGrid: "Show the grid",
-      hideGrid: "Hide the grid",
     },
   },
   profile: {
