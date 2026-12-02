@@ -2,6 +2,8 @@ import {
   BONEE_APP_STORE,
   BONEE_GOOGLE_PLAY,
   BONEE_SHOTS,
+  KUNAGI_APP_STORE,
+  KUNAGI_GOOGLE_PLAY,
   ORNELAY_SHOT,
   ORNELAY_URL,
   VIKTRA_SHOT,
@@ -72,6 +74,14 @@ export default function ProjectList({ level = 3 }: { level?: 2 | 3 }) {
           <Title className="v4-h3">{v4Work.kunagi.name}</Title>
           <p className="v4-type">{v4Work.kunagi.type}</p>
           <p>{v4Work.kunagi.text}</p>
+          <p className="v4-links">
+            <a className="v4-link" href={KUNAGI_APP_STORE} target="_blank" rel="noopener noreferrer">
+              Voir sur l&apos;App Store
+            </a>
+            <a className="v4-link" href={KUNAGI_GOOGLE_PLAY} target="_blank" rel="noopener noreferrer">
+              Voir sur Google Play
+            </a>
+          </p>
         </div>
       </article>
 
@@ -80,7 +90,17 @@ export default function ProjectList({ level = 3 }: { level?: 2 | 3 }) {
         {v4Work.others.map((item) => (
           <li key={item.name}>
             <strong>{item.name}</strong>
-            <span>{item.text}</span>
+            <span>
+              {item.text}
+              {"href" in item && item.href ? (
+                <>
+                  {" "}
+                  <a className="v4-link" href={item.href} target="_blank" rel="noopener noreferrer">
+                    {item.link}
+                  </a>
+                </>
+              ) : null}
+            </span>
           </li>
         ))}
       </ul>

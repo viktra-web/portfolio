@@ -46,6 +46,11 @@ export const BONEE_APP_STORE =
 /** [à demander] to Adel: the Google Play link. null = nothing shown. */
 export const BONEE_GOOGLE_PLAY: string | null = null;
 
+/** Given by Adel on 02/12/2026. */
+export const KUNAGI_APP_STORE = "https://apps.apple.com/fr/app/kunagi/id1626866830";
+export const KUNAGI_GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=fr.homemeethome.app&hl=fr";
+export const PORTFOLIO_URL = "https://www.adeldjahnit.com";
+
 export const v4Work = {
   title: "Projets choisis",
   intro: "Je démarre mon activité : voici ce que j'ai déjà construit, et comment je travaille.",
@@ -64,7 +69,7 @@ export const v4Work = {
     text: "Le site complet d'un office notarial imaginaire du Pays de Gex : une vingtaine de pages, un calcul des frais de notaire et une demande de rendez-vous.",
     link: "Voir le site",
   },
-  /** Store links [à demander]: nothing shown until Adel gives them. */
+  /** Store links: KUNAGI_APP_STORE and KUNAGI_GOOGLE_PLAY. */
   kunagi: {
     name: "Kunagi",
     type: "Application iPhone et Android.",
@@ -72,6 +77,12 @@ export const v4Work = {
   },
   othersTitle: "Autres travaux",
   others: [
+    {
+      name: "Mon portfolio",
+      text: "Mon site de développeur, conçu et développé par moi.",
+      href: PORTFOLIO_URL,
+      link: "Voir adeldjahnit.com",
+    },
     {
       name: "Globalpronet",
       text: "Visibilité Google : réécriture des textes du site pour être mieux trouvé.",
