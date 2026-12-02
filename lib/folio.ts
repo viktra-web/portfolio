@@ -39,23 +39,30 @@ const KUNAGI_SHOTS: ProductImage[] = [
 ];
 
 const EN_ALT: Record<string, string> = {
-  "/product/bonee-1.jpg": "Bonee, home screen: main goal, income, expenses and savings for the month.",
-  "/product/bonee-2.jpg": "Bonee, My budget screen: June spending breakdown and list of transactions.",
-  "/product/kunagi-1.jpg": "Kunagi on the App Store: \u201cOrganise events\u201d, the residence's event list.",
-  "/product/kunagi-2.jpg": "Kunagi on the App Store: \u201cBook services\u201d, booking a room in the residence.",
-  "/viktra/viktra-site.jpg": "Home page of the Viktra site: \u201cBonjour, je suis Adel, développeur web et mobile.\u201d and a laptop with the Viktra logo.",
-  "/viktra/ornelay-site.jpg": "Home page of the Ornelay notary demo site: \u201cTrois notaires à Ornelay, au pied du Jura\u201d and a photo of a snowy field.",
+  "/product/bonee-1.jpg":
+    "Bonee, home screen: main goal, income, expenses and savings for the month.",
+  "/product/bonee-2.jpg":
+    "Bonee, My budget screen: June spending breakdown and list of transactions.",
+  "/product/kunagi-1.jpg":
+    "Kunagi on the App Store: \u201cOrganise events\u201d, the residence's event list.",
+  "/product/kunagi-2.jpg":
+    "Kunagi on the App Store: \u201cBook services\u201d, booking a room in the residence.",
+  "/viktra/viktra-site.jpg":
+    "Home page of the Viktra site: \u201cBonjour, je suis Adel, développeur web et mobile.\u201d and a laptop with the Viktra logo.",
+  "/viktra/ornelay-site.jpg":
+    "Home page of the Ornelay notary demo site: \u201cTrois notaires à Ornelay, au pied du Jura\u201d and a photo of a snowy field.",
 };
 const inEnglish = (images: ProductImage[]) =>
   images.map((image) => ({ ...image, alt: EN_ALT[image.src] ?? image.alt }));
 
-const BONEE_APP_STORE = "https://apps.apple.com/fr/app/bonee-budget-%C3%A9pargne/id6762883127";
+const BONEE_APP_STORE =
+  "https://apps.apple.com/fr/app/bonee-budget-%C3%A9pargne/id6762883127";
 const KUNAGI_LETTER = "/recommendation-letter.pdf";
 
 export type Project = {
   id: string;
   name: string;
-  /** One line for the list on the home page. */
+  /** One plain sentence for the home page: what it is and for whom, no jargon. */
   summary: string;
   when: string;
   role: string;
@@ -69,7 +76,12 @@ export type Project = {
   images: ProductImage[];
 };
 
-type Dated = { when: string; what: string; where: string; doc?: { href: string; label: string } | null };
+type Dated = {
+  when: string;
+  what: string;
+  where: string;
+  doc?: { href: string; label: string } | null;
+};
 
 export type Folio = {
   meta: { title: string; description: string; ogAlt: string; locale: string };
@@ -82,7 +94,13 @@ export type Folio = {
     };
     skip: string;
     introLabel: string;
-    nav: { projects: string; path: string; contact: string; cv: string; otherLang: string };
+    nav: {
+      projects: string;
+      path: string;
+      contact: string;
+      cv: string;
+      otherLang: string;
+    };
     otherLangLabel: string;
     projects: string;
     sideProjects: string;
@@ -94,6 +112,12 @@ export type Folio = {
     contact: string;
     quoteSource: string;
     viewProject: string;
+    role: string;
+    tech: string;
+    before: string;
+    after: string;
+    fibaBefore: string[];
+    fibaAfter: string[];
     backToProjects: string;
     nextProject: string;
     stack: string;
@@ -107,7 +131,9 @@ export type Folio = {
     name: string;
     title: string;
     portraitAlt: string;
-    lead: string[];
+    secondAlt: string;
+    hello: string;
+    about: string[];
     facts: { label: string; value: string }[];
   };
   projects: Project[];
@@ -115,7 +141,7 @@ export type Folio = {
   sideProjects: { name: string; text: string; href: string }[];
   timeline: Dated[];
   education: Dated[];
-  skills: { tech: string; where: string }[];
+  skills: { tech: string; where: string; plain: string }[];
 };
 
 const fr: Folio = {
@@ -123,7 +149,8 @@ const fr: Folio = {
     title: "Adel Djahnit, développeur fullstack React et .NET | Genève",
     description:
       "Développeur fullstack (React, .NET, Azure) à Divonne-les-Bains, à 20 minutes de Genève, permis G frontalier. Projets : FIBA, Bonee, Viktra, Kunagi.",
-    ogAlt: "Adel Djahnit, développeur fullstack (React, .NET, Azure), près de Genève",
+    ogAlt:
+      "Adel Djahnit, développeur fullstack (React, .NET, Azure), près de Genève",
     locale: "fr_FR",
   },
   ui: {
@@ -141,18 +168,38 @@ const fr: Folio = {
     },
     skip: "Aller aux projets",
     introLabel: "En bref",
-    nav: { projects: "Projets", path: "Parcours", contact: "Contact", cv: "CV en PDF", otherLang: "English" },
+    nav: {
+      projects: "Projets",
+      path: "Parcours",
+      contact: "Contact",
+      cv: "CV en PDF",
+      otherLang: "English",
+    },
     otherLangLabel: "Read this page in English",
     projects: "Projets",
     sideProjects: "Projets d'études",
     path: "Parcours",
     education: "Formation",
-    skills: "Où j'ai utilisé quoi",
+    skills: "Technologies",
     skillsTech: "Technologies",
     skillsWhere: "Projets",
     contact: "Contact",
     quoteSource: "dans sa lettre de recommandation.",
     viewProject: "Voir le projet",
+    role: "Mon rôle",
+    tech: "Technologies",
+    before: "Avant",
+    after: "Après",
+    fibaBefore: [
+      "Formulaire papier",
+      "Échanges avec le staff",
+      "Accès créés à la main",
+    ],
+    fibaAfter: [
+      "Demande en ligne",
+      "Validation par le staff",
+      "Accès créés automatiquement",
+    ],
     backToProjects: "Tous les projets",
     nextProject: "Projet suivant",
     stack: "Technologies",
@@ -173,11 +220,17 @@ const fr: Folio = {
   profile: {
     name: "Adel Djahnit",
     title: "développeur fullstack React et .NET",
-    portraitAlt: "Adel Djahnit, assis sur un rocher au bord d'une rivière, en t-shirt noir.",
-    lead: [
-      "Six mois de stage à la FIBA, à Mies, sur une application métier en React et ASP.NET Core, sur Azure.",
-      "Avant, deux ans d'alternance chez Kunagi sur une application mobile en production.",
-      "Et Bonee, une application de budget que j'ai développée, publiée sur l'App Store et Google Play.",
+    portraitAlt:
+      "Adel Djahnit, assis sur un rocher au bord d'une rivière, en t-shirt noir.",
+    secondAlt:
+      "Adel Djahnit au lac d'Oeschinen, en Suisse, devant les montagnes enneigées.",
+    hello: "Bonjour, je suis Adel.",
+    about: [
+      "J'ai 26 ans et je suis développeur fullstack, côté web comme côté mobile.",
+      "Je viens de terminer six mois de stage à la FIBA, à Mies, où j'ai développé une application métier en React et ASP.NET Core sur l'infrastructure Azure de la fédération. Avant, j'ai passé deux ans en alternance chez Kunagi pendant mon Mastère à YNOV Bordeaux, souvent seul développeur sur une application mobile en production.",
+      "En parallèle, j'ai développé Bonee, une application de budget publiée sur l'App Store et Google Play.",
+      "Hors écran, je fais du judo depuis l'enfance : je suis troisième dan, et j'ai fait partie du bureau de mon club, où j'organisais la logistique des compétitions et les bénévoles. J'aime aussi la course à pied, le street workout et les voyages avec mes amis, dernièrement au Japon et au Vietnam.",
+      "Je cherche un poste de développeur en CDI en Suisse romande, et je suis disponible tout de suite.",
     ],
     facts: [
       { label: "Lieu", value: "Divonne-les-Bains, à 20 minutes de Genève" },
@@ -189,7 +242,8 @@ const fr: Folio = {
   projects: [
     {
       id: "fiba",
-      summary: "Le formulaire qui remplace le circuit papier d'accès à l'API de la fédération.",
+      summary:
+        "Pour la Fédération Internationale de Basketball : une demande en ligne remplace le formulaire papier que les organisations remplissaient pour accéder à ses données.",
       name: "FIBA",
       when: "Juin à novembre 2026",
       role: "Développeur fullstack, stage",
@@ -198,14 +252,22 @@ const fr: Folio = {
       built:
         "J'ai développé le formulaire de souscription qui remplace ce circuit : l'organisation renseigne ses informations, le staff valide la demande, puis les accès sont créés automatiquement. C# et ASP.NET Core côté serveur, Next.js et React côté interface, sur l'infrastructure Azure de la fédération.",
       result: "Le formulaire est opérationnel et remplace le circuit papier.",
-      stack: ["C#", "ASP.NET Core", "Next.js", "React", "Azure SQL", "Azure DevOps"],
+      stack: [
+        "C#",
+        "ASP.NET Core",
+        "Next.js",
+        "React",
+        "Azure SQL",
+        "Azure DevOps",
+      ],
       links: [],
       note: "Projet interne, non public.",
       images: [],
     },
     {
       id: "bonee",
-      summary: "Une application de budget en Flutter, publiée sur l'App Store et Google Play.",
+      summary:
+        "Une application pour gérer son budget et épargner, disponible sur iPhone et Android.",
       name: "Bonee",
       when: "Depuis 2025",
       role: "Développeur mobile, projet personnel",
@@ -220,7 +282,8 @@ const fr: Folio = {
     },
     {
       id: "viktra",
-      summary: "Le site de mon agence web, un seul projet Next.js pour deux domaines.",
+      summary:
+        "Le site de mon agence web : onze pages, un formulaire de contact et un ordinateur en 3D animé.",
       name: "Viktra",
       when: "2026",
       role: "Conception et développement",
@@ -234,22 +297,33 @@ const fr: Folio = {
     },
     {
       id: "ornelay",
-      summary: "Le site complet d'un office notarial imaginaire, réalisé comme étude de cas.",
+      summary:
+        "Le site d'un office notarial : une vingtaine de pages, un calcul des frais de notaire et une prise de rendez-vous.",
       name: "Office notarial d'Ornelay",
       when: "Novembre 2026",
       role: "Conception et développement",
       problem:
         "Le site complet d'un office notarial imaginaire du Pays de Gex, réalisé comme étude de cas.",
-      built: "Une vingtaine de pages, un calcul des frais de notaire et une demande de rendez-vous.",
+      built:
+        "Une vingtaine de pages, un calcul des frais de notaire et une demande de rendez-vous.",
       result: "En ligne, en démonstration.",
-      stack: ["Next.js", "React", "TypeScript", "CSS", "Playwright", "axe-core", "Lighthouse"],
+      stack: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "CSS",
+        "Playwright",
+        "axe-core",
+        "Lighthouse",
+      ],
       links: [{ href: ORNELAY_URL, label: "Voir le site de démonstration" }],
       note: "Exemple fictif.",
       images: [ORNELAY_SHOT],
     },
     {
       id: "kunagi",
-      summary: "Deux ans sur une application mobile en production, React Native et Laravel.",
+      summary:
+        "L'application d'une résidence : réservations, évènements et entraide entre voisins, sur iPhone et Android.",
       name: "Kunagi",
       when: "Juillet 2023 à octobre 2025",
       role: "Développeur fullstack, alternance",
@@ -281,14 +355,27 @@ const fr: Folio = {
     },
   ],
   timeline: [
-    { when: "Juin à nov. 2026", what: "Développeur fullstack, stage", where: "FIBA, Mies" },
-    { when: "Juil. 2023 à oct. 2025", what: "Développeur fullstack, alternance", where: "Kunagi" },
+    {
+      when: "Juin à nov. 2026",
+      what: "Développeur fullstack, stage",
+      where: "FIBA, Mies",
+    },
+    {
+      when: "Juil. 2023 à oct. 2025",
+      what: "Développeur fullstack, alternance",
+      where: "Kunagi",
+    },
     {
       when: "Mai à sept. 2022",
       what: "Développeur web",
-      where: "OsUp : prototype de rapprochement bancaire en Vue.js, site vitrine sur Wix",
+      where:
+        "OsUp : prototype de rapprochement bancaire en Vue.js, site vitrine sur Wix",
     },
-    { when: "Mars à juin 2021", what: "Développeur web", where: "JSL Judo : site associatif en Symfony" },
+    {
+      when: "Mars à juin 2021",
+      what: "Développeur web",
+      where: "JSL Judo : site associatif en Symfony",
+    },
   ],
   education: [
     {
@@ -305,14 +392,52 @@ const fr: Folio = {
     },
   ],
   skills: [
-    { tech: "React, Next.js", where: "FIBA, Viktra, ce portfolio" },
-    { tech: "C#, ASP.NET Core", where: "FIBA" },
-    { tech: "Azure SQL, Azure DevOps", where: "FIBA" },
-    { tech: "React Native, Expo, Laravel", where: "Kunagi" },
-    { tech: "Flutter, Dart, RevenueCat", where: "Bonee" },
-    { tech: "Vue.js", where: "OsUp" },
-    { tech: "Symfony", where: "JSL Judo" },
-    { tech: "Node.js, Terraform, Docker, Git", where: "Formation et projets d'études" },
+    {
+      tech: "React, Next.js",
+      where: "FIBA, Viktra, ce portfolio",
+      plain:
+        "Les pages et les écrans d'un site ou d'une application web, ce que l'on voit dans le navigateur.",
+    },
+    {
+      tech: "C#, ASP.NET Core",
+      where: "FIBA",
+      plain:
+        "La partie serveur : les règles, les calculs et l'accès aux données.",
+    },
+    {
+      tech: "Azure SQL, Azure DevOps",
+      where: "FIBA",
+      plain:
+        "La base de données et la mise en ligne automatique, dans le cloud de Microsoft.",
+    },
+    {
+      tech: "React Native, Expo, Laravel",
+      where: "Kunagi",
+      plain:
+        "Une application iPhone et Android, et le serveur qui la fait tourner.",
+    },
+    {
+      tech: "Flutter, Dart, RevenueCat",
+      where: "Bonee",
+      plain:
+        "Une application iPhone et Android écrite une seule fois, avec ses abonnements.",
+    },
+    {
+      tech: "Vue.js",
+      where: "OsUp",
+      plain: "Des interfaces web, comme React.",
+    },
+    {
+      tech: "Symfony",
+      where: "JSL Judo",
+      plain: "Un site en PHP avec son espace d'administration.",
+    },
+    {
+      tech: "Node.js, Terraform, Docker, Git",
+      where: "Formation et projets d'études",
+      plain:
+        "Des serveurs en JavaScript, l'infrastructure décrite en code, des conteneurs et le suivi des versions.",
+    },
   ],
 };
 
@@ -321,14 +446,16 @@ const en: Folio = {
     title: "Adel Djahnit, fullstack developer, React and .NET | Geneva",
     description:
       "Fullstack developer (React, .NET, Azure) based in Divonne-les-Bains, 20 minutes from Geneva, with a G cross-border permit. Projects: FIBA, Bonee, Viktra, Kunagi.",
-    ogAlt: "Adel Djahnit, fullstack developer (React, .NET, Azure), near Geneva",
+    ogAlt:
+      "Adel Djahnit, fullstack developer (React, .NET, Azure), near Geneva",
     locale: "en_GB",
   },
   ui: {
     hero: {
       connecting: "Connecting",
       connected: "Connected",
-      objectsLabel: "The objects on the desk, and the project each one stands for",
+      objectsLabel:
+        "The objects on the desk, and the project each one stands for",
       objects: [
         { id: "viktra", thing: "The laptop", project: "Viktra" },
         { id: "bonee", thing: "The blue phone", project: "Bonee" },
@@ -339,18 +466,38 @@ const en: Folio = {
     },
     skip: "Skip to projects",
     introLabel: "In short",
-    nav: { projects: "Projects", path: "Experience", contact: "Contact", cv: "CV (PDF, French)", otherLang: "Français" },
+    nav: {
+      projects: "Projects",
+      path: "Experience",
+      contact: "Contact",
+      cv: "CV (PDF, French)",
+      otherLang: "Français",
+    },
     otherLangLabel: "Lire cette page en français",
     projects: "Projects",
     sideProjects: "Student projects",
     path: "Experience",
     education: "Education",
-    skills: "What I used where",
+    skills: "Technologies",
     skillsTech: "Technologies",
     skillsWhere: "Projects",
     contact: "Contact",
     quoteSource: "in her recommendation letter, translated from French.",
     viewProject: "See the project",
+    role: "My role",
+    tech: "Technologies",
+    before: "Before",
+    after: "After",
+    fibaBefore: [
+      "Paper form",
+      "Exchanges with staff",
+      "Access created by hand",
+    ],
+    fibaAfter: [
+      "Online request",
+      "Approval by staff",
+      "Access created automatically",
+    ],
     backToProjects: "All projects",
     nextProject: "Next project",
     stack: "Technologies",
@@ -371,11 +518,17 @@ const en: Folio = {
   profile: {
     name: "Adel Djahnit",
     title: "fullstack developer, React and .NET",
-    portraitAlt: "Adel Djahnit, sitting on a rock by a river, in a black T-shirt.",
-    lead: [
-      "Six months as an intern at FIBA in Mies, on a business application built with React and ASP.NET Core on Azure.",
-      "Before that, two years as a work-study developer at Kunagi, on a mobile app in production.",
-      "And Bonee, a budgeting app I built, published on the App Store and Google Play.",
+    portraitAlt:
+      "Adel Djahnit, sitting on a rock by a river, in a black T-shirt.",
+    secondAlt:
+      "Adel Djahnit at Lake Oeschinen, in Switzerland, in front of snowy mountains.",
+    hello: "Hi, I'm Adel.",
+    about: [
+      "I'm 26 and a fullstack developer, on the web and on mobile.",
+      "I have just finished a six-month internship at FIBA in Mies, where I built a business application with React and ASP.NET Core on the federation's Azure infrastructure. Before that, I spent two years as a work-study developer at Kunagi during my master's at YNOV Bordeaux, often the only developer on a mobile app in production.",
+      "Alongside, I built Bonee, a budgeting app published on the App Store and Google Play.",
+      "Away from the screen, I have practised judo since childhood: I'm a third dan, and I sat on my club's committee, where I organised the logistics of competitions and the volunteers. I also enjoy running, street workout and travelling with my friends, most recently to Japan and Vietnam.",
+      "I'm looking for a permanent developer position in French-speaking Switzerland, and I can start right away.",
     ],
     facts: [
       { label: "Location", value: "Divonne-les-Bains, 20 minutes from Geneva" },
@@ -387,7 +540,8 @@ const en: Folio = {
   projects: [
     {
       id: "fiba",
-      summary: "The form that replaces the paper process for access to the federation's API.",
+      summary:
+        "For the International Basketball Federation: an online request replaces the paper form organisations filled in to access its data.",
       name: "FIBA",
       when: "June to November 2026",
       role: "Fullstack developer, internship",
@@ -396,14 +550,22 @@ const en: Folio = {
       built:
         "I built the subscription form that replaces this process: the organisation enters its details, staff approve the request, and access is then created automatically. C# and ASP.NET Core on the server, Next.js and React for the interface, on the federation's Azure infrastructure.",
       result: "The form is live and replaces the paper process.",
-      stack: ["C#", "ASP.NET Core", "Next.js", "React", "Azure SQL", "Azure DevOps"],
+      stack: [
+        "C#",
+        "ASP.NET Core",
+        "Next.js",
+        "React",
+        "Azure SQL",
+        "Azure DevOps",
+      ],
       links: [],
       note: "Internal project, not public.",
       images: [],
     },
     {
       id: "bonee",
-      summary: "A budgeting app in Flutter, published on the App Store and Google Play.",
+      summary:
+        "An app to manage your budget and save money, on iPhone and Android.",
       name: "Bonee",
       when: "Since 2025",
       role: "Mobile developer, personal project",
@@ -418,7 +580,8 @@ const en: Folio = {
     },
     {
       id: "viktra",
-      summary: "The website of my web agency, one Next.js project for two domains.",
+      summary:
+        "The website of my web agency: eleven pages, a contact form and an animated 3D laptop.",
       name: "Viktra",
       when: "2026",
       role: "Design and development",
@@ -427,26 +590,40 @@ const en: Folio = {
         "Next.js on Vercel. One project serves two domains: a middleware shows the agency site on viktra.fr and keeps this portfolio on adeldjahnit.com. Eleven pages, a contact form as a Server Action sending through Resend, structured data on every page, and a 3D laptop animated on scroll, for large screens only.",
       result: "Online since 2 December 2026.",
       stack: ["Next.js", "React", "TypeScript", "Vercel", "Resend", "GSAP"],
-      links: [{ href: "https://www.viktra.fr", label: "www.viktra.fr (French)" }],
+      links: [
+        { href: "https://www.viktra.fr", label: "www.viktra.fr (French)" },
+      ],
       images: inEnglish([VIKTRA_SHOT]),
     },
     {
       id: "ornelay",
-      summary: "The full website of an imaginary notary's office, built as a case study.",
+      summary:
+        "The website of a notary's office: about twenty pages, a notary fee calculator and appointment booking.",
       name: "Office notarial d'Ornelay",
       when: "November 2026",
       role: "Design and development",
-      problem: "The full website of an imaginary notary's office in the Pays de Gex, built as a case study.",
-      built: "About twenty pages, a notary fee calculator and an appointment request form.",
+      problem:
+        "The full website of an imaginary notary's office in the Pays de Gex, built as a case study.",
+      built:
+        "About twenty pages, a notary fee calculator and an appointment request form.",
       result: "Online, as a demo.",
-      stack: ["Next.js", "React", "TypeScript", "CSS", "Playwright", "axe-core", "Lighthouse"],
+      stack: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "CSS",
+        "Playwright",
+        "axe-core",
+        "Lighthouse",
+      ],
       links: [{ href: ORNELAY_URL, label: "See the demo site (French)" }],
       note: "Fictional example.",
       images: inEnglish([ORNELAY_SHOT]),
     },
     {
       id: "kunagi",
-      summary: "Two years on a mobile app in production, React Native and Laravel.",
+      summary:
+        "The app of a residence: bookings, events and help between neighbours, on iPhone and Android.",
       name: "Kunagi",
       when: "July 2023 to October 2025",
       role: "Fullstack developer, work-study",
@@ -479,14 +656,27 @@ const en: Folio = {
     },
   ],
   timeline: [
-    { when: "June to Nov. 2026", what: "Fullstack developer, internship", where: "FIBA, Mies" },
-    { when: "July 2023 to Oct. 2025", what: "Fullstack developer, work-study", where: "Kunagi" },
+    {
+      when: "June to Nov. 2026",
+      what: "Fullstack developer, internship",
+      where: "FIBA, Mies",
+    },
+    {
+      when: "July 2023 to Oct. 2025",
+      what: "Fullstack developer, work-study",
+      where: "Kunagi",
+    },
     {
       when: "May to Sept. 2022",
       what: "Web developer",
-      where: "OsUp: bank reconciliation prototype in Vue.js, showcase site on Wix",
+      where:
+        "OsUp: bank reconciliation prototype in Vue.js, showcase site on Wix",
     },
-    { when: "March to June 2021", what: "Web developer", where: "JSL Judo: club website in Symfony" },
+    {
+      when: "March to June 2021",
+      what: "Web developer",
+      where: "JSL Judo: club website in Symfony",
+    },
   ],
   education: [
     {
@@ -503,14 +693,44 @@ const en: Folio = {
     },
   ],
   skills: [
-    { tech: "React, Next.js", where: "FIBA, Viktra, this portfolio" },
-    { tech: "C#, ASP.NET Core", where: "FIBA" },
-    { tech: "Azure SQL, Azure DevOps", where: "FIBA" },
-    { tech: "React Native, Expo, Laravel", where: "Kunagi" },
-    { tech: "Flutter, Dart, RevenueCat", where: "Bonee" },
-    { tech: "Vue.js", where: "OsUp" },
-    { tech: "Symfony", where: "JSL Judo" },
-    { tech: "Node.js, Terraform, Docker, Git", where: "Studies and student projects" },
+    {
+      tech: "React, Next.js",
+      where: "FIBA, Viktra, this portfolio",
+      plain:
+        "The pages and screens of a website or web app, what you see in the browser.",
+    },
+    {
+      tech: "C#, ASP.NET Core",
+      where: "FIBA",
+      plain: "The server side: rules, calculations and access to data.",
+    },
+    {
+      tech: "Azure SQL, Azure DevOps",
+      where: "FIBA",
+      plain: "The database and automatic deployment, on Microsoft's cloud.",
+    },
+    {
+      tech: "React Native, Expo, Laravel",
+      where: "Kunagi",
+      plain: "An iPhone and Android app, and the server behind it.",
+    },
+    {
+      tech: "Flutter, Dart, RevenueCat",
+      where: "Bonee",
+      plain: "An iPhone and Android app written once, with its subscriptions.",
+    },
+    { tech: "Vue.js", where: "OsUp", plain: "Web interfaces, like React." },
+    {
+      tech: "Symfony",
+      where: "JSL Judo",
+      plain: "A PHP website with its admin area.",
+    },
+    {
+      tech: "Node.js, Terraform, Docker, Git",
+      where: "Studies and student projects",
+      plain:
+        "JavaScript servers, infrastructure written as code, containers and version control.",
+    },
   ],
 };
 
@@ -519,7 +739,8 @@ export const FOLIO: Record<Locale, Folio> = { fr, en };
 /** Addresses of the portfolio pages; English pages live under /en. */
 export const PATHS = {
   home: (locale: Locale) => (locale === "fr" ? "/" : "/en"),
-  project: (locale: Locale, id: string) => `${locale === "fr" ? "" : "/en"}/projets/${id}`,
+  project: (locale: Locale, id: string) =>
+    `${locale === "fr" ? "" : "/en"}/projets/${id}`,
   path: (locale: Locale) => `${locale === "fr" ? "" : "/en"}/parcours`,
   contact: (locale: Locale) => `${locale === "fr" ? "" : "/en"}/contact`,
 };

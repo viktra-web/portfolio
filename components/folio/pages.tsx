@@ -5,13 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import DeskHero from "@/components/folio/DeskHero";
-import {
-  CONTACT,
-  FOLIO,
-  PATHS,
-  type Locale,
-  type Project,
-} from "@/lib/folio";
+import { CONTACT, FOLIO, PATHS, type Locale, type Project } from "@/lib/folio";
 
 const SITE = "https://www.adeldjahnit.com";
 const other = (locale: Locale): Locale => (locale === "fr" ? "en" : "fr");
@@ -143,6 +137,88 @@ function Shots({
   );
 }
 
+/** FIBA has no public screen: its before/after process, drawn in HTML. */
+function FibaFlow({ locale }: { locale: Locale }) {
+  const { ui } = FOLIO[locale];
+  return (
+    <div
+      className="flow"
+      role="img"
+      aria-label={`${ui.before} : ${ui.fibaBefore.join(", ")}. ${ui.after} : ${ui.fibaAfter.join(", ")}.`}
+    >
+      {[
+        { title: ui.before, steps: ui.fibaBefore, after: false },
+        { title: ui.after, steps: ui.fibaAfter, after: true },
+      ].map((column) => (
+        <div
+          key={column.title}
+          className={`flow-col${column.after ? " flow-col--after" : ""}`}
+        >
+          <span className="flow-title">{column.title}</span>
+          <ol>
+            {column.steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** One project on the home page: a picture, one plain sentence, the role, then the tech. */
+function ProjectFeature({
+  project,
+  locale,
+  flip,
+}: {
+  project: Project;
+  locale: Locale;
+  flip: boolean;
+}) {
+  const { ui } = FOLIO[locale];
+  const href = PATHS.project(locale, project.id);
+  return (
+    <article className={`feature${flip ? " feature--flip" : ""}`}>
+      <Link
+        className="feature-visual"
+        href={href}
+        tabIndex={-1}
+        aria-hidden="true"
+      >
+        {project.id === "fiba" ? (
+          <FibaFlow locale={locale} />
+        ) : (
+          <Shots project={project} />
+        )}
+      </Link>
+      <div className="feature-text">
+        <h3>
+          <Link href={href}>{project.name}</Link>
+        </h3>
+        {project.note ? <p className="project-note">{project.note}</p> : null}
+        <p className="feature-summary">{project.summary}</p>
+        <dl className="feature-facts">
+          <div>
+            <dt>{ui.role}</dt>
+            <dd>
+              {project.role},{" "}
+              {project.when.charAt(0).toLowerCase() + project.when.slice(1)}
+            </dd>
+          </div>
+          <div>
+            <dt>{ui.tech}</dt>
+            <dd>{project.stack.join(", ")}</dd>
+          </div>
+        </dl>
+        <Link className="feature-more" href={href}>
+          {ui.viewProject}
+        </Link>
+      </div>
+    </article>
+  );
+}
+
 /* ---------- Home ---------- */
 
 export function HomePage({ locale }: { locale: Locale }) {
@@ -159,21 +235,30 @@ export function HomePage({ locale }: { locale: Locale }) {
           homePath={PATHS.home(locale)}
         />
 
-        <section className="intro" id="profil" aria-label={ui.introLabel}>
-          <div className="intro-lead">
-            {profile.lead.map((line) => (
-              <p key={line}>{line}</p>
-            ))}
-          </div>
-          <div className="intro-side">
+        <section className="about" id="profil" aria-labelledby="profil-title">
+          <div className="about-photos">
             <Image
-              className="intro-portrait"
+              className="about-portrait"
               src="/adel/portrait.jpg"
               alt={profile.portraitAlt}
               width={800}
               height={1000}
-              sizes="(max-width: 760px) 60vw, 300px"
+              sizes="(max-width: 760px) 80vw, 460px"
             />
+            <Image
+              className="about-second"
+              src="/adel/oeschinen.jpg"
+              alt={profile.secondAlt}
+              width={640}
+              height={800}
+              sizes="(max-width: 760px) 40vw, 220px"
+            />
+          </div>
+          <div className="about-text">
+            <h2 id="profil-title">{profile.hello}</h2>
+            {profile.about.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
             <dl className="intro-facts">
               {profile.facts.map((fact) => (
                 <div key={fact.label}>
@@ -187,27 +272,16 @@ export function HomePage({ locale }: { locale: Locale }) {
 
         <section className="block" id="projets" aria-labelledby="projets-title">
           <h2 id="projets-title">{ui.projects}</h2>
-          <ul className="project-list">
-            {folio.projects.map((project) => (
-              <li key={project.id}>
-                <Link
-                  className="project-line"
-                  href={PATHS.project(locale, project.id)}
-                >
-                  <span className="project-line-name">
-                    {project.name}
-                    {project.note ? (
-                      <span className="project-line-note">{project.note}</span>
-                    ) : null}
-                  </span>
-                  <span className="project-line-summary">
-                    {project.summary}
-                  </span>
-                  <span className="project-line-when">{project.when}</span>
-                </Link>
-              </li>
+          <div className="features">
+            {folio.projects.map((project, index) => (
+              <ProjectFeature
+                key={project.id}
+                project={project}
+                locale={locale}
+                flip={index % 2 === 1}
+              />
             ))}
-          </ul>
+          </div>
 
           <h3 className="side-title">{ui.sideProjects}</h3>
           <ul className="side-projects">
@@ -221,8 +295,34 @@ export function HomePage({ locale }: { locale: Locale }) {
             ))}
           </ul>
         </section>
+
+        <section
+          className="block"
+          id="competences"
+          aria-labelledby="competences-home-title"
+        >
+          <h2 id="competences-home-title">{ui.skills}</h2>
+          <SkillList locale={locale} />
+        </section>
       </main>
     </Shell>
+  );
+}
+
+/* One line per group of tools: the names, what they are for in plain words, where I used them. */
+function SkillList({ locale }: { locale: Locale }) {
+  const folio = FOLIO[locale];
+  return (
+    <ul className="side-projects skill-list">
+      {folio.skills.map((row) => (
+        <li key={row.tech}>
+          <strong>{row.tech}</strong>
+          <span>
+            {row.plain} <em>{row.where}.</em>
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -351,22 +451,7 @@ export function PathPage({ locale }: { locale: Locale }) {
 
         <section className="block" aria-labelledby="competences-title">
           <h2 id="competences-title">{ui.skills}</h2>
-          <table className="skills">
-            <thead>
-              <tr>
-                <th scope="col">{ui.skillsTech}</th>
-                <th scope="col">{ui.skillsWhere}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {folio.skills.map((row) => (
-                <tr key={row.tech}>
-                  <th scope="row">{row.tech}</th>
-                  <td>{row.where}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <SkillList locale={locale} />
         </section>
 
         <section className="block" aria-labelledby="documents-title">
