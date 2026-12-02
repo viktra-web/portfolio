@@ -20,8 +20,6 @@ export const CONTACT = {
   cv: "/cv-Adel-Djahnit.pdf",
 };
 
-export const REPO_URL = "https://github.com/viktra-web/portfolio";
-
 /** Two screenshots of Kunagi from its App Store page (taken on 02/12/2026). */
 const KUNAGI_SHOTS: ProductImage[] = [
   {
@@ -103,21 +101,7 @@ export type Folio = {
     documents: string;
     letter: { title: string; alt: string; download: string };
     diploma: { title: string; alt: string; download: string };
-    backstage: {
-      title: string;
-      text: string;
-      lastChange: string;
-      local: string;
-      online: string;
-      fromBranch: string;
-      server: string;
-      serverPlace: string;
-      weight: string;
-      weightPending: string;
-      weightBy: string;
-      time: string;
-      source: string;
-    };
+    footer: string;
   };
   profile: {
     name: string;
@@ -184,21 +168,7 @@ const fr: Folio = {
       alt: "Attestation de réussite du Mastère Expert Développement Web, YNOV Bordeaux",
       download: "Télécharger l'attestation (PDF)",
     },
-    backstage: {
-      title: "Ce site, en direct",
-      text: "Les données réelles de cette page : la dernière modification de son code, sa mise en ligne, et ce que votre navigateur mesure en l'ouvrant.",
-      lastChange: "Dernière modification",
-      local: "version locale",
-      online: "Mis en ligne le",
-      fromBranch: "depuis la branche",
-      server: "Serveur",
-      serverPlace: "Vercel, Francfort",
-      weight: "Poids de cette page",
-      weightPending: "mesure en cours",
-      weightBy: "mesuré par votre navigateur",
-      time: "Heure à Genève",
-      source: "Code source",
-    },
+    footer: "Conçu et développé par Adel Djahnit.",
   },
   profile: {
     name: "Adel Djahnit",
@@ -396,21 +366,7 @@ const en: Folio = {
       alt: "Certificate of the Mastère Expert Développement Web, YNOV Bordeaux",
       download: "Download the certificate (PDF)",
     },
-    backstage: {
-      title: "This site, live",
-      text: "Real data about this page: the last change to its code, when it went online, and what your browser measures as it opens it.",
-      lastChange: "Last change",
-      local: "local version",
-      online: "Online since",
-      fromBranch: "from the branch",
-      server: "Server",
-      serverPlace: "Vercel, Frankfurt",
-      weight: "Size of this page",
-      weightPending: "measuring",
-      weightBy: "measured by your browser",
-      time: "Time in Geneva",
-      source: "Source code",
-    },
+    footer: "Designed and built by Adel Djahnit.",
   },
   profile: {
     name: "Adel Djahnit",

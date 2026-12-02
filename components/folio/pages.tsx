@@ -5,12 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import DeskHero from "@/components/folio/DeskHero";
-import Ledger from "@/components/folio/Ledger";
 import {
   CONTACT,
   FOLIO,
   PATHS,
-  REPO_URL,
   type Locale,
   type Project,
 } from "@/lib/folio";
@@ -54,18 +52,6 @@ export function pageMetadata(
     },
     twitter: { card: "summary_large_image" },
   };
-}
-
-/** Build date, frozen at build time (the pages are static). */
-function builtAt(locale: Locale) {
-  return new Intl.DateTimeFormat(locale === "fr" ? "fr-CH" : "en-GB", {
-    timeZone: "Europe/Zurich",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(new Date());
 }
 
 function Shell({
@@ -114,23 +100,9 @@ function Shell({
 
       {children}
 
-      <footer className="backstage" aria-labelledby="backstage-title">
-        <div className="backstage-head">
-          <h2 id="backstage-title">{ui.backstage.title}</h2>
-          <p>{ui.backstage.text}</p>
-        </div>
-        <Ledger
-          labels={ui.backstage}
-          locale={locale}
-          sha={process.env.VERCEL_GIT_COMMIT_SHA ?? null}
-          message={
-            process.env.VERCEL_GIT_COMMIT_MESSAGE?.split("\n")[0] ?? null
-          }
-          branch={process.env.VERCEL_GIT_COMMIT_REF ?? null}
-          builtAt={builtAt(locale)}
-          region="fra1"
-          repoUrl={REPO_URL}
-        />
+      <footer className="foot">
+        <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        <p>{ui.footer}</p>
       </footer>
     </div>
   );
