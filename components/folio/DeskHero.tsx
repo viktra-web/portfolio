@@ -5,7 +5,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Folio } from "@/lib/folio";
 
 const DeskScene = dynamic(() => import("./DeskScene"), { ssr: false });
@@ -48,6 +48,42 @@ export default function DeskHero({
   const [ready, setReady] = useState(false);
   const [skip, setSkip] = useState(false);
   const [introDone, setIntroDone] = useState(false);
+  const [percent, setPercent] = useState(0);
+  const [loaded, setLoaded] = useState(false);
+  const [shown, setShown] = useState(0);
+  const began = useRef<number | null>(null);
+  const [connected, setConnected] = useState(false);
+  const [loaderGone, setLoaderGone] = useState(false);
+  const onProgress = useCallback((value: number) => setPercent(value), []);
+  const onLoaded = useCallback(() => setLoaded(true), []);
+
+  // The bar follows the real loading, but takes at least MIN_MS so the sequence can be read
+  // even when everything is cached. Then "Connecté", then the loader fades and the lamp starts.
+  useEffect(() => {
+    const MIN_MS = 1300;
+    if (began.current === null) began.current = performance.now();
+    const start = began.current;
+    let frame = 0;
+    const tick = () => {
+      const byTime = Math.min(1, (performance.now() - start) / MIN_MS) * 100;
+      const real = loaded ? 100 : percent;
+      setShown(Math.min(byTime, real === 0 ? 92 : real));
+      if (loaded && byTime >= 100) {
+        setShown(100);
+        setConnected(true);
+        return;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [loaded, percent]);
+
+  useEffect(() => {
+    if (!connected) return;
+    const timer = window.setTimeout(() => setLoaderGone(true), 600);
+    return () => window.clearTimeout(timer);
+  }, [connected]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -68,6 +104,9 @@ export default function DeskHero({
             skipIntro={skip}
             onIntroDone={() => setIntroDone(true)}
             onSelect={select}
+            onProgress={onProgress}
+            onLoaded={onLoaded}
+            run={loaderGone}
           />
         ) : null}
       </div>
@@ -88,18 +127,25 @@ export default function DeskHero({
         </ul>
       </div>
 
-      {!introDone ? (
-        <button
-          type="button"
-          className="desk-skip"
-          onClick={() => {
-            setSkip(true);
-            setIntroDone(true);
-          }}
-        >
-          {hero.skip}
-        </button>
-      ) : null}
+      <div
+        className={`desk-loader${connected ? " desk-loader--done" : ""}${loaderGone ? " desk-loader--gone" : ""}`}
+        role="status"
+        aria-live="polite"
+      >
+        <span className="desk-loader-text">
+          {connected ? hero.connected : hero.connecting}
+        </span>
+        <span className="desk-loader-bar" aria-hidden="true">
+          <span
+            style={{
+              transform: `scaleX(${Math.max(0.02, shown / 100)})`,
+            }}
+          />
+        </span>
+        <span className="desk-loader-percent" aria-hidden="true">
+          {Math.round(shown)} %
+        </span>
+      </div>
     </section>
   );
 }

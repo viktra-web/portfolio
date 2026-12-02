@@ -218,12 +218,19 @@ export function HomePage({ locale }: { locale: Locale }) {
           <ul className="project-list">
             {folio.projects.map((project) => (
               <li key={project.id}>
-                <Link className="project-line" href={PATHS.project(locale, project.id)}>
+                <Link
+                  className="project-line"
+                  href={PATHS.project(locale, project.id)}
+                >
                   <span className="project-line-name">
                     {project.name}
-                    {project.note ? <span className="project-line-note">{project.note}</span> : null}
+                    {project.note ? (
+                      <span className="project-line-note">{project.note}</span>
+                    ) : null}
                   </span>
-                  <span className="project-line-summary">{project.summary}</span>
+                  <span className="project-line-summary">
+                    {project.summary}
+                  </span>
                   <span className="project-line-when">{project.when}</span>
                 </Link>
               </li>

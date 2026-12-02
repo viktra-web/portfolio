@@ -4,8 +4,9 @@
 // Laptop = Viktra, phone = Bonee, basketball = FIBA. Click an object to jump to its project.
 // Built from primitives only (no downloaded model); the screens show the real captures.
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useTexture } from "@react-three/drei";
+import { useProgress, useTexture } from "@react-three/drei";
 import {
+  Suspense,
   useEffect,
   useMemo,
   useRef,
@@ -15,6 +16,12 @@ import {
 import * as THREE from "three";
 
 type Props = {
+  /** False while the "Connexion en cours" screen is up: the lamp waits for it. */
+  run: boolean;
+  /** Loading progress of the textures, 0 to 100, for the "Connexion en cours" screen. */
+  onProgress: (percent: number) => void;
+  /** Everything is loaded and on screen: the lamp sequence starts shortly after. */
+  onLoaded: () => void;
   /** Called with the object's id: a project id, or "profil" for the photo frame. */
   onSelect: (id: string) => void;
   /** Skip the switch-on sequence (reduced motion, or the visitor pressed "Passer"). */
@@ -298,6 +305,23 @@ function Segment({
   );
 }
 
+/** Sends the texture loading progress out of the canvas. */
+function ProgressReporter({
+  onProgress,
+}: {
+  onProgress: (percent: number) => void;
+}) {
+  const { progress } = useProgress();
+  useEffect(() => onProgress(progress), [progress, onProgress]);
+  return null;
+}
+
+/** Mounted only once the suspended content (textures) is ready. */
+function Loaded({ onLoaded }: { onLoaded: () => void }) {
+  useEffect(() => onLoaded(), [onLoaded]);
+  return null;
+}
+
 /** Where the light lands when the visitor is not pointing anywhere. */
 const REST = new THREE.Vector3(0.1, 0, 0.1);
 /** The light stays on the desk. */
@@ -467,7 +491,10 @@ function Rig({
   level,
   skipIntro,
   onIntroDone,
-}: Omit<Props, "onSelect"> & { level: MutableRefObject<number> }) {
+  run,
+}: Pick<Props, "skipIntro" | "onIntroDone" | "run"> & {
+  level: MutableRefObject<number>;
+}) {
   const { camera, size, pointer } = useThree();
   const start = useRef<number | null>(null);
   const done = useRef(false);
@@ -494,6 +521,10 @@ function Rig({
   );
 
   useFrame((state, delta) => {
+    if (!run && !skipIntro) {
+      level.current = 0;
+      return;
+    }
     if (start.current === null) start.current = state.clock.elapsedTime;
     const t = skipIntro
       ? 1
@@ -531,7 +562,14 @@ function Rig({
   return null;
 }
 
-export default function DeskScene({ skipIntro, onIntroDone, onSelect }: Props) {
+export default function DeskScene({
+  run,
+  skipIntro,
+  onIntroDone,
+  onSelect,
+  onProgress,
+  onLoaded,
+}: Props) {
   const level = useRef(skipIntro ? 1 : 0);
   selectObject = onSelect;
   const [mobile, setMobile] = useState(false);
@@ -557,37 +595,46 @@ export default function DeskScene({ skipIntro, onIntroDone, onSelect }: Props) {
       {/* cool light from a window on the right, so the room is never fully black */}
       <directionalLight position={[4, 3, 2]} intensity={0.25} color="#7f9bc4" />
 
-      <Rig level={level} skipIntro={skipIntro} onIntroDone={onIntroDone} />
-      <Lamp level={level} />
+      <ProgressReporter onProgress={onProgress} />
+      <Suspense fallback={null}>
+        <Loaded onLoaded={onLoaded} />
+        <Rig
+          level={level}
+          skipIntro={skipIntro}
+          onIntroDone={onIntroDone}
+          run={run}
+        />
+        <Lamp level={level} />
 
-      {/* the desk */}
-      <mesh receiveShadow position={[0, -0.04, 3]}>
-        <boxGeometry args={[12, 0.08, 9.2]} />
-        <meshStandardMaterial color="#3b2f27" roughness={0.75} />
-      </mesh>
-      {/* the wall behind */}
-      <mesh receiveShadow position={[0, 1.5, -1.6]}>
-        <planeGeometry args={[12, 5]} />
-        <meshStandardMaterial color="#15181c" roughness={1} />
-      </mesh>
+        {/* the desk */}
+        <mesh receiveShadow position={[0, -0.04, 3]}>
+          <boxGeometry args={[12, 0.08, 9.2]} />
+          <meshStandardMaterial color="#3b2f27" roughness={0.75} />
+        </mesh>
+        {/* the wall behind */}
+        <mesh receiveShadow position={[0, 1.5, -1.6]}>
+          <planeGeometry args={[12, 5]} />
+          <meshStandardMaterial color="#15181c" roughness={1} />
+        </mesh>
 
-      <Laptop />
-      <Phone
-        id="bonee"
-        screen="/product/bonee-1.jpg"
-        body="#1c1f23"
-        position={[1.65, 0, 0.3]}
-        rotation={-0.5}
-      />
-      <Phone
-        id="kunagi"
-        screen="/product/kunagi-1.jpg"
-        body="#d9dcdf"
-        position={[-0.75, 0, 0.8]}
-        rotation={0.35}
-      />
-      <Ball />
-      <Frame />
+        <Laptop />
+        <Phone
+          id="bonee"
+          screen="/product/bonee-1.jpg"
+          body="#1c1f23"
+          position={[1.65, 0, 0.3]}
+          rotation={-0.5}
+        />
+        <Phone
+          id="kunagi"
+          screen="/product/kunagi-1.jpg"
+          body="#d9dcdf"
+          position={[-0.75, 0, 0.8]}
+          rotation={0.35}
+        />
+        <Ball />
+        <Frame />
+      </Suspense>
     </Canvas>
   );
 }

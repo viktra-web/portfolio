@@ -77,7 +77,8 @@ export type Folio = {
   meta: { title: string; description: string; ogAlt: string; locale: string };
   ui: {
     hero: {
-      skip: string;
+      connecting: string;
+      connected: string;
       objectsLabel: string;
       objects: { id: string; thing: string; project: string }[];
     };
@@ -143,7 +144,8 @@ const fr: Folio = {
   },
   ui: {
     hero: {
-      skip: "Passer l'intro",
+      connecting: "Connexion en cours",
+      connected: "Connecté",
       objectsLabel: "Les objets du bureau, et le projet que chacun représente",
       objects: [
         { id: "viktra", thing: "L'ordinateur", project: "Viktra" },
@@ -354,7 +356,8 @@ const en: Folio = {
   },
   ui: {
     hero: {
-      skip: "Skip the intro",
+      connecting: "Connecting",
+      connected: "Connected",
       objectsLabel: "The objects on the desk, and the project each one stands for",
       objects: [
         { id: "viktra", thing: "The laptop", project: "Viktra" },
