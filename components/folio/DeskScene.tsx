@@ -411,7 +411,7 @@ function Lamp({ level }: { level: MutableRefObject<number> }) {
           <mesh position={[0, -0.2, 0]}>
             <cylinderGeometry args={[0.058, 0.196, 0.238, 40, 1, true]} />
             <meshStandardMaterial
-              color="#e9e2d6"
+              color="#bdb3a4"
               roughness={0.6}
               side={THREE.BackSide}
             />
