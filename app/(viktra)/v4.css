@@ -1,0 +1,1362 @@
+/*
+ * Viktra : feuille commune à toutes les pages du site (/services et ses pages), style v4.
+ * Importée par app/(viktra)/layout.tsx ; la classe .v4 est sur <body>.
+ * Aplats seulement : pas de dégradé, de halo ni d'ombre décorative.
+ * Une seule animation au défilement : l'ordinateur de l'accueil, sur ordinateur seulement
+ * (pointeur fin, survol, mouvement autorisé, JS), même requête que V4_MOTION_QUERY (lib/v4.ts).
+ * Pages intérieures : rien ne bouge au défilement.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: #fbfbf9;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.v4 {
+  --jour: #fbfbf9;
+  --encre: #13212b;
+  --calcaire: #e6e4de;
+  --calcaire-2: #d6d3cb;
+  --craie: #f3f1ec;
+  --soleil: #c4380f;
+  --soleil-2: #a32e0b;
+  --trait: rgba(19, 33, 43, 0.14);
+  --pad: clamp(1.25rem, 5vw, 3rem);
+  /* Used by the Logo component (dot of the i). */
+  --v-sun: var(--soleil);
+
+  background: var(--jour);
+  color: var(--encre);
+  font-family: var(--v-font), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+/* Resets in :where() so they never beat a component class (buttons keep their colour). */
+:where(.v4) :where(a) {
+  color: inherit;
+  text-underline-offset: 0.22em;
+}
+
+:where(.v4) :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote) {
+  margin: 0;
+}
+
+:where(.v4) :where(img) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.v4 ::selection {
+  background: var(--encre);
+  color: var(--craie);
+}
+
+.v4 :focus-visible {
+  outline: 3px solid var(--soleil);
+  outline-offset: 3px;
+}
+
+/* Tabular figures on prices only. */
+.v4-price {
+  font-variant-numeric: tabular-nums;
+}
+
+.v4-skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 30;
+  padding: 0.6rem 1rem;
+  background: var(--encre);
+  color: var(--craie);
+  border-radius: 0.5rem;
+}
+
+.v4-skip:focus {
+  top: 1rem;
+}
+
+.v4-wrap {
+  width: 100%;
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+.v4-narrow {
+  max-width: 52rem;
+}
+
+.v4-section {
+  padding: clamp(4rem, 10vw, 7rem) 0;
+  border-top: 1px solid var(--trait);
+}
+
+.v4-section--calcaire {
+  background: var(--calcaire);
+}
+
+.v4-section--dark {
+  background: var(--encre);
+  color: var(--craie);
+}
+
+.v4-split {
+  display: grid;
+  gap: 3rem;
+}
+
+@media (min-width: 940px) {
+  .v4-split {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+}
+
+/* ---------- Type ---------- */
+
+.v4-h1 {
+  font-size: clamp(2.4rem, 8vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  max-width: 15ch;
+}
+
+.v4-h2 {
+  font-size: clamp(1.9rem, 5.5vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  max-width: 24ch;
+}
+
+.v4-h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.v4-lead {
+  margin-top: 1.25rem;
+  font-size: clamp(1.125rem, 2.5vw, 1.3rem);
+  max-width: 36rem;
+}
+
+.v4-small {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  opacity: 0.8;
+  max-width: 44rem;
+}
+
+.v4-link {
+  font-weight: 700;
+}
+
+/* ---------- Buttons ---------- */
+
+.v4-actions {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+.v4-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.8rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, transform 0.12s ease-out;
+}
+
+.v4-btn:active {
+  transform: translateY(1px);
+}
+
+.v4-btn--sun {
+  background: var(--soleil);
+  color: #fff;
+}
+
+.v4-btn--sun:hover {
+  background: var(--soleil-2);
+}
+
+.v4-btn--line {
+  border-color: currentColor;
+}
+
+.v4-btn--light {
+  border-color: var(--craie);
+  color: var(--craie);
+}
+
+.v4-call {
+  margin-top: 1rem;
+}
+
+.v4-call a {
+  font-weight: 700;
+}
+
+/* ---------- Header ---------- */
+
+.v4-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.1rem;
+  padding-bottom: 1.1rem;
+}
+
+.v4-brand {
+  display: inline-flex;
+  flex-direction: column;
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+
+.v4-logo {
+  display: block;
+  width: 7rem;
+  height: auto;
+}
+
+.v4-nav {
+  display: none;
+  gap: 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.v4-nav a {
+  text-decoration: none;
+}
+
+.v4-nav a:hover {
+  text-decoration: underline;
+}
+
+.v4-burger {
+  position: relative;
+}
+
+.v4-burger summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.5rem 1.1rem;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.v4-burger summary::-webkit-details-marker {
+  display: none;
+}
+
+.v4-burger nav {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.6rem);
+  z-index: 20;
+  width: min(19rem, calc(100vw - 2.5rem));
+  padding: 0.5rem 1.25rem;
+  display: grid;
+  background: #fff;
+  color: var(--encre);
+  border: 1.5px solid var(--encre);
+  border-radius: 1rem;
+}
+
+.v4-burger nav a {
+  padding: 0.65rem 0;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--trait);
+}
+
+.v4-burger nav a:last-child {
+  border-bottom: 0;
+}
+
+@media (min-width: 1280px) {
+  .v4-nav {
+    display: flex;
+  }
+
+  .v4-burger {
+    display: none;
+  }
+}
+
+/* ---------- Entry: static version (default) ---------- */
+
+.v4-scene {
+  padding: clamp(1.5rem, 6vw, 4rem) 0 clamp(4rem, 9vw, 6rem);
+}
+
+.v4-stage-grid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 900px) {
+  .v4-stage-grid {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+}
+
+.v4-facts {
+  margin-top: 2rem;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--trait);
+  max-width: 34rem;
+}
+
+.v4-facts li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--trait);
+  font-weight: 600;
+}
+
+/* The phone: a plain ink frame around a real Bonee capture. */
+.v4-phone {
+  width: min(54vw, 13rem);
+  padding: 0.35rem;
+  border-radius: 1.6rem;
+  background: var(--encre);
+}
+
+.v4-phone img {
+  width: 100%;
+  border-radius: 1.3rem;
+}
+
+.v4-phone-fig figcaption {
+  max-width: 22rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .v4-phone-fig .v4-phone {
+    animation: v4-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
+  }
+}
+
+@keyframes v4-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+.v4-slot,
+.v4-cap {
+  display: none;
+}
+
+/* ---------- Entry: the laptop (computer with a mouse, motion allowed, JS) ----------
+ * A CSS 3D box, flat colours only. Units are fractions of --w so every size follows.
+ * Lid: screen (front), aluminium back with the logo, thin edges. Base: deck with keyboard
+ * and trackpad, front face, sides, back, hinge, and a very light contact shadow.
+ * Safari: no opacity, overflow or filter on .v4-tilt, .v4-laptop, .v4-lid, .v4-base or
+ * their faces (it would flatten the 3D). Colours with alpha are fine.
+ */
+
+.v4-slot {
+  --w: 30rem;
+  --h: calc(var(--w) * 0.66);
+  --d: calc(var(--w) * 0.68);
+  --T: calc(var(--w) * 0.03);
+  --t: calc(var(--w) * 0.012);
+  --alu-top: #d9dde1;
+  --alu-lid: #d2d6db;
+  --alu-front: #b8bec5;
+  --alu-side: #c6cbd1;
+  --alu-back: #aeb4bb;
+  --key: #23282e;
+  width: var(--w);
+  max-width: 100%;
+  justify-self: center;
+  padding-bottom: calc(var(--d) * 0.5);
+  perspective: 2200px;
+  perspective-origin: 50% 10%;
+  transform-origin: 50% 50%;
+}
+
+.v4-tilt,
+.v4-laptop,
+.v4-lid,
+.v4-base {
+  transform-style: preserve-3d;
+}
+
+.v4-tilt {
+  transform-origin: 50% 100%;
+  transform: rotateX(-30deg);
+}
+
+.v4-laptop {
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  transform-origin: 50% 100% calc(var(--d) / 2);
+  transform: rotateY(145deg);
+}
+
+.v4-lid {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  transform: rotateX(-12deg);
+}
+
+.v4-screen,
+.v4-back {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--w) * 0.028) calc(var(--w) * 0.028) calc(var(--w) * 0.01)
+    calc(var(--w) * 0.01);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* Front of the lid: thin black bezel, camera at the top. */
+.v4-screen {
+  padding: calc(var(--w) * 0.032) calc(var(--w) * 0.018) calc(var(--w) * 0.022);
+  background: #0f1114;
+}
+
+.v4-cam {
+  position: absolute;
+  top: calc(var(--w) * 0.012);
+  left: 50%;
+  width: calc(var(--w) * 0.008);
+  height: calc(var(--w) * 0.008);
+  margin-left: calc(var(--w) * -0.004);
+  border-radius: 50%;
+  background: #2c333b;
+}
+
+.v4-display {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--w) * 0.012) calc(var(--w) * 0.012) 2px 2px;
+  background: var(--calcaire);
+  overflow: hidden;
+}
+
+.v4-slide {
+  position: absolute;
+  inset: 0;
+}
+
+.v4-slide--bonee {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4%;
+  padding: 4% 0;
+}
+
+.v4-slide--bonee picture,
+.v4-slide--bonee img {
+  height: 100%;
+  width: auto;
+}
+
+.v4-slide--bonee img {
+  border-radius: 0.6rem;
+}
+
+.v4-slide--viktra {
+  opacity: 0;
+  background: var(--jour);
+}
+
+.v4-slide--viktra img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Back of the lid: aluminium, the Viktra logo in the middle. */
+.v4-back {
+  display: grid;
+  place-items: center;
+  transform: translateZ(calc(var(--t) * -1)) rotateY(180deg);
+  background: var(--alu-lid);
+  color: var(--encre);
+}
+
+.v4-back-logo {
+  width: 34%;
+  height: auto;
+}
+
+/* Edges of the lid (both sides painted: they are only a few pixels thick). */
+.v4-lid-edge {
+  position: absolute;
+  background: var(--alu-front);
+}
+
+.v4-lid-edge--top {
+  top: calc(var(--w) * 0.006);
+  left: calc(var(--w) * 0.012);
+  right: calc(var(--w) * 0.012);
+  height: var(--t);
+  transform-origin: 50% 0;
+  transform: rotateX(-90deg);
+}
+
+.v4-lid-edge--left,
+.v4-lid-edge--right {
+  top: calc(var(--w) * 0.014);
+  bottom: 0;
+  width: var(--t);
+}
+
+.v4-lid-edge--left {
+  left: 0;
+  transform-origin: 0 50%;
+  transform: rotateY(90deg);
+}
+
+.v4-lid-edge--right {
+  right: 0;
+  transform-origin: 100% 50%;
+  transform: rotateY(-90deg);
+}
+
+/* Base: a box. y = 0 is the top of the deck (hinge line), z from -t (back) to d - t (front). */
+.v4-base {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 0;
+}
+
+.v4-base > span {
+  position: absolute;
+  display: block;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.v4-deck {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--d);
+  transform-origin: 50% 0;
+  transform: translateZ(calc(var(--t) * -1)) rotateX(90deg);
+  border-radius: calc(var(--w) * 0.006) calc(var(--w) * 0.006) calc(var(--w) * 0.014)
+    calc(var(--w) * 0.014);
+  background: var(--alu-top);
+}
+
+.v4-face-front {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--T);
+  transform: translateZ(calc(var(--d) - var(--t)));
+  border-radius: 0 0 calc(var(--w) * 0.014) calc(var(--w) * 0.014);
+  background: var(--alu-front);
+}
+
+/* The notch to lift the lid. */
+.v4-face-front::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 43%;
+  width: 14%;
+  height: 38%;
+  border-radius: 0 0 0.4rem 0.4rem;
+  background: var(--alu-back);
+}
+
+.v4-face-back {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--T);
+  transform: translateZ(calc(var(--t) * -1)) rotateY(180deg);
+  background: var(--alu-back);
+}
+
+.v4-face-left,
+.v4-face-right {
+  top: 0;
+  width: var(--d);
+  height: var(--T);
+  background: var(--alu-side);
+}
+
+.v4-face-left {
+  left: 0;
+  transform-origin: 0 0;
+  transform: translateZ(calc(var(--t) * -1)) rotateY(-90deg);
+}
+
+.v4-face-right {
+  left: calc(100% - var(--d));
+  transform-origin: 100% 0;
+  transform: translateZ(calc(var(--t) * -1)) rotateY(90deg);
+}
+
+/* Hinge: a dark bar under the lid, seen from the back. */
+.v4-base > .v4-hinge {
+  top: calc(var(--T) * -0.7);
+  left: 18%;
+  width: 64%;
+  height: calc(var(--T) * 1.2);
+  transform: translateZ(calc(var(--t) * -1 - 1px)) rotateY(180deg);
+  border-radius: calc(var(--T) * 0.5);
+  background: #737a82;
+}
+
+/* Contact shadow: a flat, very light plane under the base. No blur. */
+.v4-base > .v4-shadow {
+  top: var(--T);
+  left: -1.5%;
+  width: 103%;
+  height: calc(var(--d) * 1.03);
+  transform-origin: 50% 0;
+  transform: translateZ(calc(var(--t) * -1 - var(--d) * 0.03)) rotateX(90deg);
+  border-radius: calc(var(--w) * 0.04);
+  background: rgba(19, 33, 43, 0.05);
+  -webkit-backface-visibility: visible;
+  backface-visibility: visible;
+}
+
+/* Keyboard: real rows of keys (function row, numbers, three letter rows, space bar). */
+.v4-kb {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 6%;
+  height: 46%;
+  display: grid;
+  grid-template-rows: 0.6fr repeat(5, 1fr);
+  gap: calc(var(--w) * 0.005);
+  padding: calc(var(--w) * 0.006);
+  border-radius: calc(var(--w) * 0.006);
+  background: #c3c8ce;
+}
+
+.v4-kb-row {
+  display: flex;
+  gap: calc(var(--w) * 0.005);
+}
+
+.v4-kb-row > i {
+  flex-basis: 0;
+  border-radius: calc(var(--w) * 0.003);
+  background: var(--key);
+}
+
+.v4-pad {
+  position: absolute;
+  left: 31%;
+  right: 31%;
+  top: 57%;
+  bottom: 6%;
+  border: 1px solid #bcc2c9;
+  border-radius: calc(var(--w) * 0.01);
+  background: #d1d5da;
+}
+
+.v4-cap {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: clamp(1rem, 4svh, 2.5rem);
+  margin: 0 auto;
+  max-width: 40rem;
+  text-align: center;
+  font-weight: 600;
+  visibility: hidden;
+}
+
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .v4-scene:not(.is-static) {
+    height: 300svh;
+    padding: 0;
+  }
+
+  .v4-scene:not(.is-static) .v4-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: flex;
+    align-items: center;
+    overflow: clip;
+  }
+
+  .v4-scene:not(.is-static) .v4-phone-fig {
+    display: none;
+  }
+
+  .v4-scene:not(.is-static) .v4-slot,
+  .v4-scene:not(.is-static) .v4-cap {
+    display: block;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1199px) {
+  .v4-slot {
+    --w: 24rem;
+  }
+}
+
+/* ---------- Projets choisis ---------- */
+
+.v4-project {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 2px solid var(--encre);
+  display: grid;
+  gap: 1.75rem;
+}
+
+.v4-project-text p {
+  margin-top: 0.5rem;
+  max-width: 34rem;
+}
+
+.v4-type {
+  font-weight: 600;
+}
+
+.v4-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.v4-project-shots {
+  display: flex;
+  gap: 1rem;
+}
+
+.v4-phone--small {
+  width: min(40vw, 11rem);
+}
+
+.v4-frame {
+  max-width: 40rem;
+  border: 1.5px solid var(--encre);
+  border-radius: 0.7rem;
+  overflow: hidden;
+  background: #fff;
+}
+
+@media (min-width: 900px) {
+  .v4-project {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .v4-project--text {
+    grid-template-columns: 1fr;
+  }
+}
+
+.v4-others-title {
+  margin-top: 3.5rem;
+}
+
+.v4-others {
+  margin-top: 1rem;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--trait);
+}
+
+.v4-others li {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--trait);
+}
+
+@media (min-width: 760px) {
+  .v4-others li {
+    grid-template-columns: 12rem 1fr;
+    gap: 2rem;
+  }
+}
+
+/* ---------- Offres ---------- */
+
+.v4-offers {
+  margin-top: 2.5rem;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--encre);
+}
+
+.v4-offers li {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--trait);
+}
+
+.v4-offers h3 a {
+  text-decoration: none;
+}
+
+.v4-offers h3 a:hover {
+  text-decoration: underline;
+}
+
+.v4-price {
+  font-weight: 700;
+  font-size: 1.125rem;
+  white-space: nowrap;
+}
+
+.v4-offer-text {
+  max-width: 40rem;
+}
+
+@media (min-width: 900px) {
+  .v4-offers li {
+    grid-template-columns: 16rem 11rem 1fr;
+    gap: 2rem;
+    align-items: baseline;
+  }
+}
+
+/* ---------- Steps ---------- */
+
+.v4-steps {
+  margin-top: 2.5rem;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2rem;
+  counter-reset: v4;
+}
+
+.v4-steps li {
+  counter-increment: v4;
+  padding-top: 1rem;
+  border-top: 2px solid var(--encre);
+}
+
+.v4-steps li::before {
+  content: counter(v4);
+  display: block;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 0.6rem;
+}
+
+.v4-steps p {
+  margin-top: 0.4rem;
+}
+
+@media (min-width: 760px) {
+  .v4-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .v4-steps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ---------- FAQ ---------- */
+
+.v4-faq {
+  margin-top: 2rem;
+  border-top: 2px solid var(--encre);
+}
+
+.v4-faq details {
+  border-bottom: 1px solid var(--trait);
+}
+
+.v4-faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 0;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.v4-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.v4-faq summary::after {
+  content: "+";
+  flex: none;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.v4-faq details[open] summary::after {
+  content: "–";
+}
+
+.v4-faq p {
+  padding-bottom: 1.3rem;
+  max-width: 44rem;
+}
+
+/* ---------- Quote ---------- */
+
+.v4-quote blockquote {
+  font-size: clamp(1.25rem, 3vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.v4-quote figcaption {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  opacity: 0.85;
+}
+
+/* ---------- Footer ---------- */
+
+.v4-foot {
+  padding: 3.5rem 0 2rem;
+  border-top: 1px solid var(--trait);
+}
+
+.v4-foot-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.v4-foot-grid nav,
+.v4-foot-grid > div:last-child {
+  display: grid;
+  align-content: start;
+}
+
+.v4-foot a {
+  display: inline-block;
+  padding: 0.35rem 0;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.v4-foot a:hover {
+  text-decoration: underline;
+}
+
+.v4-foot-line {
+  margin-top: 0.75rem;
+  font-weight: 700;
+}
+
+@media (min-width: 940px) {
+  .v4-foot-grid {
+    grid-template-columns: 1.6fr 1fr 1fr;
+  }
+}
+
+/* ---------- Mobile bar ---------- */
+
+.v4-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  padding: 0.75rem var(--pad) calc(0.75rem + env(safe-area-inset-bottom));
+  background: var(--encre);
+}
+
+@media (min-width: 940px) {
+  .v4-bar {
+    display: none;
+  }
+}
+
+@media (max-width: 939px) {
+  .v4-foot {
+    padding-bottom: 6rem;
+  }
+}
+
+/* ---------- Header: current page ---------- */
+
+.v4-nav a[aria-current="page"],
+.v4-burger nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- Inner pages ---------- */
+
+.v4-page-intro {
+  padding: clamp(2rem, 6vw, 4.5rem) 0 clamp(3rem, 7vw, 5rem);
+}
+
+.v4-h1--page {
+  font-size: clamp(2.2rem, 6.5vw, 4rem);
+  max-width: 20ch;
+}
+
+.v4-more {
+  display: inline-block;
+  margin-top: 1.75rem;
+  font-weight: 700;
+}
+
+.v4-dark-link {
+  color: var(--craie);
+}
+
+/* Plain list with hairlines (same as the facts of the home). */
+.v4-list {
+  margin-top: 1.75rem;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--trait);
+  max-width: 44rem;
+}
+
+.v4-list li {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--trait);
+}
+
+.v4-list--big li {
+  font-size: 1.125rem;
+}
+
+.v4-bullets {
+  margin: 0.75rem 0 0;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+.v4-bullets li {
+  padding: 0.15rem 0;
+}
+
+.v4-bullets li::marker {
+  color: var(--soleil);
+}
+
+/* Price of an offer: one framed box, the only frame of the page. */
+.v4-price-box {
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1.5px solid var(--encre);
+  border-radius: 1rem;
+  background: #fff;
+  align-self: start;
+}
+
+.v4-price-box .v4-price {
+  margin-top: 0.25rem;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: normal;
+}
+
+.v4-chips {
+  margin-top: 1.25rem;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.v4-chips a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.15rem;
+  border: 1.5px solid var(--encre);
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.v4-chips a:hover {
+  background: var(--encre);
+  color: var(--craie);
+}
+
+/* Rows: a name on the left, its text on the right (tarifs, engagements). */
+.v4-rows {
+  margin-top: 2.5rem;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--encre);
+}
+
+.v4-rows > li {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--trait);
+}
+
+.v4-rows > li > div > p + p {
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 900px) {
+  .v4-rows > li {
+    grid-template-columns: 16rem 1fr;
+    gap: 2rem;
+    align-items: baseline;
+  }
+}
+
+.v4-note {
+  margin-top: 2rem;
+  font-size: 0.9375rem;
+  max-width: 44rem;
+}
+
+/* Contact details and legal notice. */
+.v4-coords {
+  margin: 0;
+  border-top: 2px solid var(--encre);
+}
+
+.v4-coords > div {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--trait);
+}
+
+.v4-coords dt {
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+
+.v4-coords dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 760px) {
+  .v4-coords > div {
+    grid-template-columns: 14rem 1fr;
+    gap: 2rem;
+  }
+}
+
+.v4-legal {
+  display: grid;
+  gap: 1.75rem;
+  max-width: 44rem;
+}
+
+.v4-legal p {
+  margin-top: 0.4rem;
+}
+
+/* ---------- Contact form ---------- */
+
+.v4-form-title {
+  margin-bottom: 1rem;
+}
+
+.v4-form-card {
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1.5px solid var(--encre);
+  border-radius: 1rem;
+  background: #fff;
+  color: var(--encre);
+}
+
+.v4-form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.v4-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.v4-form-row {
+  display: grid;
+  gap: 1rem;
+}
+
+.v4-field {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.v4-label {
+  padding: 0;
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+.v4-form-hint {
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+
+.v4-input {
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--encre);
+  border-radius: 0.6rem;
+  background: #fff;
+  color: var(--encre);
+  font: inherit;
+  /* 16px minimum: iOS does not zoom on focus. */
+  font-size: 1rem;
+}
+
+select.v4-input {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2313212B' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+
+textarea.v4-input {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.v4-form-error {
+  display: flex;
+  gap: 0.4rem;
+  color: var(--soleil-2);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.v4-form-error-icon {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  margin-top: 0.2em;
+}
+
+.v4-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.v4-form-submit {
+  width: 100%;
+}
+
+.v4-form-notice {
+  font-size: 0.8125rem;
+  opacity: 0.8;
+}
+
+.v4-status {
+  margin-bottom: 1rem;
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: var(--calcaire);
+  color: var(--encre);
+}
+
+.v4-status--success {
+  background: #fff;
+}
+
+.v4-status-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+@media (min-width: 600px) {
+  .v4-form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.v4-section--flush {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.v4-section--flush > .v4-wrap > .v4-project:first-child {
+  margin-top: 0;
+}
+
+.v4-about-photo {
+  width: 100%;
+  max-width: 22rem;
+  margin-bottom: 2rem;
+  border-radius: 1rem;
+}
+
+/* The entry lead: one sentence per line when there is room. */
+.v4-lead-line {
+  display: block;
+}
