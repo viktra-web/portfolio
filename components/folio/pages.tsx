@@ -527,7 +527,6 @@ export function ContactPage({ locale }: { locale: Locale }) {
           <BusinessCard
             name={profile.name}
             title={ui.cardTitle}
-            place={ui.cardPlace}
             phone={CONTACT.phone}
             phoneHref={CONTACT.phoneHref}
             email={CONTACT.email}

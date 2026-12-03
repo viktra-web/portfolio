@@ -44,14 +44,12 @@ export function ContactActions({
 export function BusinessCard({
   name,
   title,
-  place,
   phone,
   phoneHref,
   email,
 }: {
   name: string;
   title: string;
-  place: string;
   phone: string;
   phoneHref: string;
   email: string;
@@ -93,7 +91,6 @@ export function BusinessCard({
         <div className="card-bottom">
           <a href={phoneHref}>{phone}</a>
           <a href={`mailto:${email}`}>{email}</a>
-          <span>{place}</span>
         </div>
       </div>
     </div>
