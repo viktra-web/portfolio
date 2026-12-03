@@ -114,30 +114,35 @@ export default function DeskHero({
   const shownRef = useRef(0);
   useEffect(() => {
     const MIN_MS = 1300;
+    // At most 150 % per second, and a long frame counts as 50 ms: after a pause of the
+    // page (the 3D objects being prepared) the number keeps climbing evenly, no jump.
+    const RATE = 150;
     if (began.current === null) began.current = performance.now();
     const start = began.current;
     let frame = 0;
     let last = performance.now();
     const tick = (now: number) => {
       const elapsed = now - start;
-      const dt = Math.min(0.1, (now - last) / 1000);
+      const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;
       const byTime = Math.min(1, elapsed / MIN_MS) * 100;
-      const creep = 95 * (1 - Math.exp(-elapsed / 2500));
-      const target = loaded
-        ? 100
-        : Math.min(95, Math.max(creep, percent * 0.95));
-      const goal = Math.min(byTime, target);
+      // Before the end: the real progress, or a slow creep when it is unknown, capped at 90 %.
+      const creep = 90 * (1 - Math.exp(-elapsed / 2500));
+      const goal =
+        loaded && byTime >= 100
+          ? 100
+          : Math.min(
+              byTime,
+              loaded ? 100 : Math.min(90, Math.max(creep, percent * 0.9)),
+            );
       const current = shownRef.current;
-      const next = Math.max(
-        current,
-        current + (goal - current) * Math.min(1, dt * 8),
-      );
-      shownRef.current = goal - next < 0.5 && loaded ? goal : next;
-      setShown(shownRef.current);
-      if (loaded && byTime >= 100 && shownRef.current >= 99.5) {
-        shownRef.current = 100;
-        setShown(100);
+      const next =
+        goal > current ? Math.min(goal, current + RATE * dt) : current;
+      if (next !== current) {
+        shownRef.current = next;
+        setShown(next);
+      }
+      if (next >= 100) {
         setConnected(true);
         return;
       }
@@ -211,9 +216,9 @@ export default function DeskHero({
             r="4"
           />
           {[
-            { d: "M23.51 38.51A12 12 0 0 1 40.49 38.51", at: 34 },
-            { d: "M16.44 31.44A22 22 0 0 1 47.56 31.44", at: 67 },
-            { d: "M9.37 24.37A32 32 0 0 1 54.63 24.37", at: 100 },
+            { d: "M23.51 38.51A12 12 0 0 1 40.49 38.51", at: 25 },
+            { d: "M16.44 31.44A22 22 0 0 1 47.56 31.44", at: 50 },
+            { d: "M9.37 24.37A32 32 0 0 1 54.63 24.37", at: 75 },
           ].map((wave, index) => (
             <path
               key={wave.d}
