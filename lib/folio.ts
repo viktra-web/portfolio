@@ -99,7 +99,6 @@ export type Folio = {
     copied: string;
     phone: string;
     cardTitle: string;
-    cardPlace: string;
     quoteSource: string;
     viewProject: string;
     role: string;
@@ -137,9 +136,9 @@ const fr: Folio = {
   meta: {
     title: "Adel Djahnit, développeur fullstack React et .NET | Genève",
     description:
-      "Développeur fullstack (React, .NET, Azure) à Divonne-les-Bains, à 20 minutes de Genève, permis G frontalier. Projets : FIBA, Bonee, Viktra, Kunagi.",
+      "Développeur fullstack (React, .NET, Azure), permis G. Projets : FIBA, Bonee, Viktra, Kunagi.",
     ogAlt:
-      "Adel Djahnit, développeur fullstack (React, .NET, Azure), près de Genève",
+      "Adel Djahnit, développeur fullstack (React, .NET, Azure)",
     locale: "fr_FR",
   },
   ui: {
@@ -180,7 +179,6 @@ const fr: Folio = {
     copied: "Adresse copiée",
     phone: "Téléphone",
     cardTitle: "Développeur fullstack",
-    cardPlace: "Divonne-les-Bains, près de Genève",
     quoteSource: "dans sa lettre de recommandation.",
     viewProject: "Voir le projet",
     role: "Mon rôle",
@@ -228,10 +226,8 @@ const fr: Folio = {
       "Je cherche un poste de développeur en CDI en Suisse romande, et je suis disponible tout de suite.",
     ],
     facts: [
-      { label: "Poste recherché", value: "Développeur fullstack, CDI, Genève ou Vaud" },
-      { label: "Permis", value: "G (frontalier)" },
+      { label: "Permis", value: "Permis G" },
       { label: "Disponibilité", value: "De suite" },
-      { label: "Domicile", value: "Divonne-les-Bains (France), à 20 minutes de Genève" },
       { label: "Langues", value: "Français (langue maternelle), anglais B2, espagnol A2" },
     ],
   },
@@ -441,9 +437,9 @@ const en: Folio = {
   meta: {
     title: "Adel Djahnit, fullstack developer, React and .NET | Geneva",
     description:
-      "Fullstack developer (React, .NET, Azure) based in Divonne-les-Bains, 20 minutes from Geneva, with a G cross-border permit. Projects: FIBA, Bonee, Viktra, Kunagi.",
+      "Fullstack developer (React, .NET, Azure), G permit. Projects: FIBA, Bonee, Viktra, Kunagi.",
     ogAlt:
-      "Adel Djahnit, fullstack developer (React, .NET, Azure), near Geneva",
+      "Adel Djahnit, fullstack developer (React, .NET, Azure)",
     locale: "en_GB",
   },
   ui: {
@@ -485,7 +481,6 @@ const en: Folio = {
     copied: "Address copied",
     phone: "Phone",
     cardTitle: "Fullstack developer",
-    cardPlace: "Divonne-les-Bains, near Geneva",
     quoteSource: "in her recommendation letter, translated from French.",
     viewProject: "See the project",
     role: "My role",
@@ -533,10 +528,8 @@ const en: Folio = {
       "I'm looking for a permanent developer position in French-speaking Switzerland, and I can start right away.",
     ],
     facts: [
-      { label: "Looking for", value: "Fullstack developer, permanent role, Geneva or Vaud" },
-      { label: "Work permit", value: "G (cross-border)" },
+      { label: "Work permit", value: "G permit" },
       { label: "Availability", value: "Immediately" },
-      { label: "Home", value: "Divonne-les-Bains (France), 20 minutes from Geneva" },
       { label: "Languages", value: "French (native), English B2, Spanish A2" },
     ],
   },
