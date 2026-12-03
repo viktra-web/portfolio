@@ -56,7 +56,7 @@ const LID_OPEN = -0.32; // same opening angle as before
 
 const ALU = "#b7bcc2";
 /** Full power of the desk lamp's spot (see Lamp.tsx), used to dim the reflections with it. */
-const LAMP_FULL = 38;
+const LAMP_FULL = 34;
 
 /** A rounded rectangle centred on (cx, cy). */
 function roundedRect<T extends THREE.Path>(
