@@ -228,10 +228,11 @@ const fr: Folio = {
       "Je cherche un poste de développeur en CDI en Suisse romande, et je suis disponible tout de suite.",
     ],
     facts: [
-      { label: "Lieu", value: "Divonne-les-Bains, à 20 minutes de Genève" },
-      { label: "Permis", value: "Permis G frontalier" },
-      { label: "Disponibilité", value: "Immédiatement" },
-      { label: "Langues", value: "Français, anglais B2, espagnol A2" },
+      { label: "Poste recherché", value: "Développeur fullstack, CDI, Genève ou Vaud" },
+      { label: "Permis", value: "G (frontalier)" },
+      { label: "Disponibilité", value: "De suite" },
+      { label: "Domicile", value: "Divonne-les-Bains (France), à 20 minutes de Genève" },
+      { label: "Langues", value: "Français (langue maternelle), anglais B2, espagnol A2" },
     ],
   },
   projects: [
@@ -532,9 +533,10 @@ const en: Folio = {
       "I'm looking for a permanent developer position in French-speaking Switzerland, and I can start right away.",
     ],
     facts: [
-      { label: "Location", value: "Divonne-les-Bains, 20 minutes from Geneva" },
-      { label: "Permit", value: "G cross-border permit" },
+      { label: "Looking for", value: "Fullstack developer, permanent role, Geneva or Vaud" },
+      { label: "Work permit", value: "G (cross-border)" },
       { label: "Availability", value: "Immediately" },
+      { label: "Home", value: "Divonne-les-Bains (France), 20 minutes from Geneva" },
       { label: "Languages", value: "French (native), English B2, Spanish A2" },
     ],
   },
