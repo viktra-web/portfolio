@@ -4,11 +4,9 @@
 // Everything is built here from code: rounded body, metal frame, glass front with the
 // capture, camera bump, side buttons, and a bent aluminium desk stand.
 import { useTexture } from "@react-three/drei";
-import { useThree } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { goTo, useHover, useLift } from "./shared";
+import { goTo, useHover, useLift, useRoomEnv } from "./shared";
 
 export type PhoneProps = {
   id: string;
@@ -148,22 +146,6 @@ function standGeometry(width: number, thickness: number) {
   return geometry;
 }
 
-/** A soft studio reflection, shared by both phones, so glass and metal catch light. */
-let envCache: { gl: THREE.WebGLRenderer; texture: THREE.Texture } | null = null;
-function usePhoneEnv() {
-  const gl = useThree((state) => state.gl);
-  return useMemo(() => {
-    if (envCache?.gl === gl) return envCache.texture;
-    const pmrem = new THREE.PMREMGenerator(gl);
-    const room = new RoomEnvironment();
-    const texture = pmrem.fromScene(room, 0.04).texture;
-    room.dispose();
-    pmrem.dispose();
-    envCache = { gl, texture };
-    return texture;
-  }, [gl]);
-}
-
 /** A soft diagonal light band, drawn once, for the glass over the screen. */
 let sheen: THREE.CanvasTexture | null = null;
 function sheenTexture() {
@@ -233,7 +215,7 @@ export default function Phone({
   const ref = useRef<THREE.Group>(null);
   const [hovered, hover] = useHover();
   useLift(ref, hovered, 0);
-  const env = usePhoneEnv();
+  const env = useRoomEnv();
   geometries ??= buildGeometries();
   const geo = geometries;
 

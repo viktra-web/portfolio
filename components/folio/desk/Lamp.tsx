@@ -2,11 +2,10 @@
 
 // The desk lamp: a balanced-arm architect lamp, built from code (no model file).
 // It switches on during the intro, then its arm and its head follow the pointer.
-import { useFrame, useThree } from "@react-three/fiber";
+import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { LAMP_COLOR } from "./shared";
+import { LAMP_COLOR, pointerOnObject, useRoomEnv } from "./shared";
 
 type Vec3 = [number, number, number];
 const v = (x: number, y: number, z = 0) => new THREE.Vector3(x, y, z);
@@ -209,11 +208,11 @@ const REST_AZIMUTH = Math.atan2(
   REST.x - BASE_POSITION[0],
 );
 /**
- * How far the arm may swivel on its base from its rest pose: a long way toward the
- * visitor (negative), less toward the wall, where the lamp would turn its back.
+ * How far the arm may swivel on its base from its rest pose. Kept small: swung further,
+ * the arm points at the visitor and the lamp reads as twisted. The head does the rest.
  */
-const YAW_MIN = -1.35;
-const YAW_MAX = 0.55;
+const YAW_MIN = -0.42;
+const YAW_MAX = 0.42;
 const wrap = (angle: number) => Math.atan2(Math.sin(angle), Math.cos(angle));
 const ACROSS: [number, number, number] = [Math.PI / 2, 0, 0];
 
@@ -223,7 +222,8 @@ const ACROSS: [number, number, number] = [Math.PI / 2, 0, 0];
  * seconds, the light drifts slowly on its own.
  */
 export default function Lamp({ level }: { level: MutableRefObject<number> }) {
-  const gl = useThree((state) => state.gl);
+  // A small studio reflection, so painted and bare metal read as metal in the dark room.
+  const env = useRoomEnv();
   const spot = useRef<THREE.SpotLight>(null);
   const glow = useRef<THREE.PointLight>(null);
   const head = useRef<THREE.Group>(null);
@@ -243,14 +243,14 @@ export default function Lamp({ level }: { level: MutableRefObject<number> }) {
   const ray = useMemo(() => new THREE.Raycaster(), []);
   const hit = useMemo(() => new THREE.Vector3(), []);
   const lastPointer = useRef({ x: 0, y: 0, at: -10 });
+  // With reduced motion, the light rests instead of sweeping the desk on its own.
+  const still = useMemo(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    [],
+  );
 
   // Materials and geometries, made once.
   const kit = useMemo(() => {
-    // A small studio reflection, so painted and bare metal read as metal in the dark room.
-    const pmrem = new THREE.PMREMGenerator(gl);
-    const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    pmrem.dispose();
-
     const paint = new THREE.MeshPhysicalMaterial({
       color: "#323c39",
       metalness: 0.45,
@@ -302,12 +302,11 @@ export default function Lamp({ level }: { level: MutableRefObject<number> }) {
       hook: new THREE.TorusGeometry(0.0085, 0.0021, 5, 14),
       cable: new THREE.TubeGeometry(CABLE, 40, 0.0055, 6, false),
     };
-    return { env, paint, steel, shadeInside, bulb, rubber, geometries };
-  }, [gl]);
+    return { paint, steel, shadeInside, bulb, rubber, geometries };
+  }, [env]);
 
   useEffect(
     () => () => {
-      kit.env.dispose();
       [kit.paint, kit.steel, kit.shadeInside, kit.bulb, kit.rubber].forEach(
         (material) => material.dispose(),
       );
@@ -358,7 +357,8 @@ export default function Lamp({ level }: { level: MutableRefObject<number> }) {
     ) {
       lastPointer.current = { x: pointer.x, y: pointer.y, at: now };
     }
-    const idle = now - lastPointer.current.at > 3;
+    // Idle: no pointer movement for 3 s, unless the pointer rests on an object.
+    const idle = now - lastPointer.current.at > 3 && pointerOnObject.current === 0;
 
     if (on >= 1 && !idle) {
       // Point on the desk under the pointer.
@@ -370,12 +370,12 @@ export default function Lamp({ level }: { level: MutableRefObject<number> }) {
           THREE.MathUtils.clamp(hit.z, BOUNDS.minZ, BOUNDS.maxZ),
         );
       }
-    } else if (on >= 1) {
-      // Slow drift around the laptop.
+    } else if (on >= 1 && !still) {
+      // Slow sweep across the desk, wide enough to reach every object in turn.
       aim.set(
-        REST.x + Math.sin(now * 0.35) * 0.9,
+        REST.x + Math.sin(now * 0.3) * 1.6,
         0,
-        REST.z + Math.sin(now * 0.5) * 0.35,
+        REST.z - 0.1 + Math.sin(now * 0.47) * 0.45,
       );
     } else {
       aim.copy(REST);
