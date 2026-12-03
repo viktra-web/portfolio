@@ -304,9 +304,13 @@ img {
   }
 }
 
-.desk-wifi-dot.is-on,
-.desk-wifi-wave.is-on {
+/* The dot is filled, the waves are only lines: never fill a wave, or it turns into a
+   solid slice that swallows the one below. */
+.desk-wifi-dot.is-on {
   fill: var(--ink);
+}
+
+.desk-wifi-wave.is-on {
   stroke: var(--ink);
 }
 
@@ -314,9 +318,11 @@ img {
   stroke: none;
 }
 
-.desk-loader--done .desk-wifi-dot,
-.desk-loader--done .desk-wifi-wave {
+.desk-loader--done .desk-wifi-dot {
   fill: var(--red);
+}
+
+.desk-loader--done .desk-wifi-wave {
   stroke: var(--red);
 }
 

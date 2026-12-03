@@ -350,6 +350,9 @@ export default function DeskScene({
 
   return (
     <Canvas
+      // While the loader is up, draw only when something changes: the page stays light
+      // and the loader stays fluid. The full loop starts with the lamp.
+      frameloop={run || skipIntro ? "always" : "demand"}
       shadows={!mobile}
       dpr={mobile ? [1, 1.5] : [1, 2]}
       camera={{ fov: 38, position: [0, 3.2, 6.8], near: 0.1, far: 40 }}
