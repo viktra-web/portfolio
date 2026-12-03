@@ -30,6 +30,24 @@ export const BONEE_SHOTS: ProductImage[] = [
   },
 ];
 
+/** Kunagi store screenshots, used on the portfolio and on the Viktra projects. */
+export const KUNAGI_SHOTS: ProductImage[] = [
+  {
+    src: "/product/kunagi-1.jpg",
+    webp: "/product/kunagi-1.webp",
+    width: 600,
+    height: 1300,
+    alt: "Kunagi sur l'App Store : « Organisez des évènements », liste des évènements de la résidence.",
+  },
+  {
+    src: "/product/kunagi-2.jpg",
+    webp: "/product/kunagi-2.webp",
+    width: 600,
+    height: 1300,
+    alt: "Kunagi sur l'App Store : « Réservez des services », réservation d'une salle de la résidence.",
+  },
+];
+
 /** Verbatim from the Kunagi recommendation letter (public/recommendation-letter.jpg). */
 export const KUNAGI_QUOTE = {
   text: "Un réel sens du service et une volonté constante de répondre aux besoins des utilisateurs et de l'équipe.",

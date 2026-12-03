@@ -1,7 +1,7 @@
 // Content of the developer portfolio (adeldjahnit.com), French at / and English at /en.
 // Rule: facts only, nothing invented. Sources: the previous portfolio texts (FR and EN), the CV
 // (public/cv-Adel-Djahnit.pdf), lib/v4.ts.
-import { BONEE_SHOTS, KUNAGI_QUOTE, type ProductImage } from "@/lib/product";
+import { BONEE_SHOTS, KUNAGI_QUOTE, KUNAGI_SHOTS, type ProductImage } from "@/lib/product";
 import {
   KUNAGI_APP_STORE,
   KUNAGI_GOOGLE_PLAY,
@@ -21,23 +21,6 @@ export const CONTACT = {
 };
 
 /** Two screenshots of Kunagi from its App Store page (taken on 02/12/2026). */
-const KUNAGI_SHOTS: ProductImage[] = [
-  {
-    src: "/product/kunagi-1.jpg",
-    webp: "/product/kunagi-1.webp",
-    width: 600,
-    height: 1300,
-    alt: "Kunagi sur l'App Store : « Organisez des évènements », liste des évènements de la résidence.",
-  },
-  {
-    src: "/product/kunagi-2.jpg",
-    webp: "/product/kunagi-2.webp",
-    width: 600,
-    height: 1300,
-    alt: "Kunagi sur l'App Store : « Réservez des services », réservation d'une salle de la résidence.",
-  },
-];
-
 const EN_ALT: Record<string, string> = {
   "/product/bonee-1.jpg":
     "Bonee, home screen: main goal, income, expenses and savings for the month.",

@@ -4,15 +4,18 @@ import {
   BONEE_SHOTS,
   KUNAGI_APP_STORE,
   KUNAGI_GOOGLE_PLAY,
+  KUNAGI_SHOTS,
   ORNELAY_SHOT,
   ORNELAY_URL,
+  PORTFOLIO_SHOT,
+  PORTFOLIO_URL,
   VIKTRA_SHOT,
   v4Work,
 } from "@/lib/v4";
 import Picture from "./Picture";
 
 /**
- * "Projets choisis": Bonee, Viktra, the Ornelay demo, Kunagi, then the other work in text.
+ * "Projets choisis": Bonee, Viktra, the Ornelay demo, Kunagi, the portfolio, then the other work in text.
  * Home: under an h2 (projects in h3). /realisations: under the h1 (projects in h2).
  */
 export default function ProjectList({ level = 3 }: { level?: 2 | 3 }) {
@@ -69,7 +72,14 @@ export default function ProjectList({ level = 3 }: { level?: 2 | 3 }) {
         </div>
       </article>
 
-      <article className="v4-project v4-project--text">
+      <article className="v4-project">
+        <div className="v4-project-shots">
+          {KUNAGI_SHOTS.map((image) => (
+            <div key={image.src} className="v4-phone v4-phone--small">
+              <Picture image={image} />
+            </div>
+          ))}
+        </div>
         <div className="v4-project-text">
           <Title className="v4-h3">{v4Work.kunagi.name}</Title>
           <p className="v4-type">{v4Work.kunagi.type}</p>
@@ -85,22 +95,27 @@ export default function ProjectList({ level = 3 }: { level?: 2 | 3 }) {
         </div>
       </article>
 
+      <article className="v4-project">
+        <div className="v4-frame">
+          <Picture image={PORTFOLIO_SHOT} />
+        </div>
+        <div className="v4-project-text">
+          <Title className="v4-h3">{v4Work.portfolio.name}</Title>
+          <p>{v4Work.portfolio.text}</p>
+          <p className="v4-links">
+            <a className="v4-link" href={PORTFOLIO_URL} target="_blank" rel="noopener noreferrer">
+              {v4Work.portfolio.link}
+            </a>
+          </p>
+        </div>
+      </article>
+
       <Title className="v4-h3 v4-others-title">{v4Work.othersTitle}</Title>
       <ul className="v4-others">
         {v4Work.others.map((item) => (
           <li key={item.name}>
             <strong>{item.name}</strong>
-            <span>
-              {item.text}
-              {"href" in item && item.href ? (
-                <>
-                  {" "}
-                  <a className="v4-link" href={item.href} target="_blank" rel="noopener noreferrer">
-                    {item.link}
-                  </a>
-                </>
-              ) : null}
-            </span>
+            <span>{item.text}</span>
           </li>
         ))}
       </ul>
