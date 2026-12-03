@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Folio } from "@/lib/folio";
+import type { TextArea } from "./DeskScene";
 
 const DeskScene = dynamic(() => import("./DeskScene"), { ssr: false });
 
@@ -55,6 +56,55 @@ export default function DeskHero({
   const [connected, setConnected] = useState(false);
   const [loaderGone, setLoaderGone] = useState(false);
   const onProgress = useCallback((value: number) => setPercent(value), []);
+
+  // Where the title and the links sit, so the 3D objects are framed above them.
+  const section = useRef<HTMLElement>(null);
+  const text = useRef<HTMLDivElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const links = useRef<HTMLUListElement>(null);
+  const [area, setArea] = useState<TextArea | null>(null);
+  useEffect(() => {
+    const measure = () => {
+      if (
+        !section.current ||
+        !text.current ||
+        !heading.current ||
+        !links.current
+      )
+        return;
+      const box = section.current.getBoundingClientRect();
+      // the text slides up when it appears: measure where it ends, not where it starts
+      const slide = new DOMMatrixReadOnly(
+        getComputedStyle(text.current).transform,
+      ).m42;
+      const range = document.createRange();
+      range.selectNodeContents(heading.current);
+      const words = range.getBoundingClientRect();
+      const bar = document
+        .querySelector(".top--overlay")
+        ?.getBoundingClientRect();
+      const next: TextArea = {
+        ceiling: bar ? bar.bottom - box.top : 0,
+        titleTop: words.top - box.top - slide,
+        titleRight: words.right - box.left,
+        linksTop: links.current.getBoundingClientRect().top - box.top - slide,
+      };
+      setArea((previous) =>
+        previous &&
+        (Object.keys(next) as (keyof TextArea)[]).every(
+          (key) => Math.abs(previous[key] - next[key]) < 2,
+        )
+          ? previous
+          : next,
+      );
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    if (section.current) observer.observe(section.current);
+    if (heading.current) observer.observe(heading.current);
+    document.fonts?.ready.then(measure);
+    return () => observer.disconnect();
+  }, []);
   const onLoaded = useCallback(() => setLoaded(true), []);
 
   // The bar follows the real loading, but takes at least MIN_MS so the sequence can be read
@@ -95,12 +145,14 @@ export default function DeskHero({
 
   return (
     <section
+      ref={section}
       className={`desk${introDone ? " desk--on" : ""}`}
       aria-labelledby="intro-title"
     >
       <div className="desk-canvas" aria-hidden="true">
         {ready ? (
           <DeskScene
+            area={area}
             skipIntro={skip}
             onIntroDone={() => setIntroDone(true)}
             onSelect={select}
@@ -111,11 +163,11 @@ export default function DeskHero({
         ) : null}
       </div>
 
-      <div className="desk-text">
-        <h1 id="intro-title">
+      <div className="desk-text" ref={text}>
+        <h1 id="intro-title" ref={heading}>
           {name}, {title}.
         </h1>
-        <ul className="desk-objects" aria-label={hero.objectsLabel}>
+        <ul className="desk-objects" ref={links} aria-label={hero.objectsLabel}>
           {hero.objects.map((object) => (
             <li key={object.id}>
               <Link href={hrefFor(object.id, projectBase, homePath)}>

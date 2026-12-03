@@ -4,12 +4,11 @@
 // A thin aluminium laptop built from code: rounded base with a recessed keyboard,
 // individual keycaps, trackpad, speaker grilles, hinge, and a thin lid with a black bezel.
 import { useTexture } from "@react-three/drei";
-import { useFrame, useThree } from "@react-three/fiber";
+import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { goTo, useHover, useLift } from "./shared";
+import { goTo, useHover, useLift, useRoomEnv } from "./shared";
 
 // Sizes in local units (the group is scaled by 0.82).
 const W = 1.7; // width
@@ -145,26 +144,20 @@ function grilleTexture() {
   return texture;
 }
 
-export default function Laptop() {
+export default function Laptop({
+  position = [0.2, 0, -0.15],
+}: {
+  position?: [number, number, number];
+}) {
   const screen = useTexture("/viktra/viktra-site.jpg");
   screen.colorSpace = THREE.SRGBColorSpace;
   screen.anisotropy = 8;
   const ref = useRef<THREE.Group>(null);
   const [hovered, hover] = useHover();
   useLift(ref, hovered, 0);
-  const gl = useThree((state) => state.gl);
 
-  // A soft studio reflection, only for this object's metal, so the aluminium reads as metal.
-  const envMap = useMemo(() => {
-    const pmrem = new THREE.PMREMGenerator(gl);
-    const room = new RoomEnvironment();
-    const texture = pmrem.fromScene(room, 0.04).texture;
-    room.traverse((object) => {
-      if (object instanceof THREE.Mesh) object.geometry.dispose();
-    });
-    pmrem.dispose();
-    return texture;
-  }, [gl]);
+  // A soft studio reflection, so the aluminium reads as metal (shared with the other objects).
+  const envMap = useRoomEnv();
 
   // The reflections follow the lamp: dim while it is off (intro), full once it is on.
   const lamp = useRef<THREE.SpotLight | null>(null);
@@ -292,9 +285,8 @@ export default function Laptop() {
     () => () => {
       Object.values(geometry).forEach((g) => g.dispose());
       grille.dispose();
-      envMap.dispose();
     },
-    [geometry, grille, envMap],
+    [geometry, grille],
   );
 
   const aluminium = (
@@ -312,7 +304,7 @@ export default function Laptop() {
   return (
     <group
       ref={ref}
-      position={[0.2, 0, -0.15]}
+      position={position}
       rotation={[0, -0.18, 0]}
       scale={0.82}
       onClick={() => goTo("viktra")}

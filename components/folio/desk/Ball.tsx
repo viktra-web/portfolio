@@ -14,7 +14,11 @@ const RADIUS = 0.3;
 const ROTATION: [number, number, number] = [-2.285, 0.075, -1.294];
 const NORMAL_SCALE = new THREE.Vector2(1, 1);
 
-export default function Ball() {
+export default function Ball({
+  position = [-1.75, 0, 0.35],
+}: {
+  position?: [number, number, number];
+}) {
   const gl = useThree((state) => state.gl);
   const maps = useMemo(() => {
     const phone = window.matchMedia(
@@ -53,7 +57,7 @@ export default function Ball() {
     <>
       <mesh
         ref={shadow}
-        position={[-1.75, 0.002, 0.35]}
+        position={[position[0], 0.002, position[2]]}
         rotation={[-Math.PI / 2, 0, 0]}
         renderOrder={1}
       >
@@ -68,7 +72,7 @@ export default function Ball() {
       </mesh>
       <group
         ref={ref}
-        position={[-1.75, 0, 0.35]}
+        position={position}
         onClick={() => goTo("fiba")}
         {...hover}
       >

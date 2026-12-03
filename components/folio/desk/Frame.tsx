@@ -7,7 +7,11 @@ import * as THREE from "three";
 import { goTo, useHover, useLift } from "./shared";
 
 /** A photo frame at the back of the desk: Adel at Lake Oeschinen, in Switzerland. */
-export default function Frame() {
+export default function Frame({
+  position = [2.45, 0, -0.55],
+}: {
+  position?: [number, number, number];
+}) {
   const photo = useTexture("/adel/oeschinen.jpg");
   photo.colorSpace = THREE.SRGBColorSpace;
   const ref = useRef<THREE.Group>(null);
@@ -16,7 +20,7 @@ export default function Frame() {
   return (
     <group
       ref={ref}
-      position={[2.45, 0, -0.55]}
+      position={position}
       rotation={[0, -0.5, 0]}
       onClick={() => goTo("profil")}
       {...hover}
@@ -24,11 +28,18 @@ export default function Frame() {
       <group position={[0, 0.36, 0]} rotation={[-0.12, 0, 0]}>
         <mesh castShadow>
           <boxGeometry args={[0.5, 0.62, 0.04]} />
-          <meshStandardMaterial color="#2a211b" roughness={0.6} />
+          <meshStandardMaterial color="#6e4d33" roughness={0.55} />
         </mesh>
         <mesh position={[0, 0, 0.021]}>
           <planeGeometry args={[0.42, 0.525]} />
-          <meshStandardMaterial map={photo} roughness={0.5} />
+          {/* a faint glow of its own, so the photo still reads when the lamp looks away */}
+          <meshStandardMaterial
+            map={photo}
+            emissiveMap={photo}
+            emissive="#ffffff"
+            emissiveIntensity={0.16}
+            roughness={0.5}
+          />
         </mesh>
       </group>
     </group>
