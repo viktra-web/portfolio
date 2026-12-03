@@ -226,6 +226,7 @@ const fr: Folio = {
       "Je cherche un poste de développeur en CDI en Suisse romande, et je suis disponible tout de suite.",
     ],
     facts: [
+      { label: "Poste recherché", value: "Développeur fullstack, cantons de Genève et de Vaud" },
       { label: "Permis", value: "Permis G" },
       { label: "Disponibilité", value: "De suite" },
       { label: "Langues", value: "Français (langue maternelle), anglais B2, espagnol A2" },
@@ -528,6 +529,7 @@ const en: Folio = {
       "I'm looking for a permanent developer position in French-speaking Switzerland, and I can start right away.",
     ],
     facts: [
+      { label: "Looking for", value: "Fullstack developer role, cantons of Geneva and Vaud" },
       { label: "Work permit", value: "G permit" },
       { label: "Availability", value: "Immediately" },
       { label: "Languages", value: "French (native), English B2, Spanish A2" },
