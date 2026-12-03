@@ -107,18 +107,36 @@ export default function DeskHero({
   }, []);
   const onLoaded = useCallback(() => setLoaded(true), []);
 
-  // The bar follows the real loading, but takes at least MIN_MS so the sequence can be read
-  // even when everything is cached. Then "Connecté", then the loader fades and the lamp starts.
+  // The number follows the real loading but never goes back, never freezes and takes at
+  // least MIN_MS, so the sequence reads even when everything is cached. While the real
+  // progress is unknown it creeps slowly toward 95. Then "Connecté", the loader fades, the
+  // lamp starts.
+  const shownRef = useRef(0);
   useEffect(() => {
     const MIN_MS = 1300;
     if (began.current === null) began.current = performance.now();
     const start = began.current;
     let frame = 0;
-    const tick = () => {
-      const byTime = Math.min(1, (performance.now() - start) / MIN_MS) * 100;
-      const real = loaded ? 100 : percent;
-      setShown(Math.min(byTime, real === 0 ? 92 : real));
-      if (loaded && byTime >= 100) {
+    let last = performance.now();
+    const tick = (now: number) => {
+      const elapsed = now - start;
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      const byTime = Math.min(1, elapsed / MIN_MS) * 100;
+      const creep = 95 * (1 - Math.exp(-elapsed / 2500));
+      const target = loaded
+        ? 100
+        : Math.min(95, Math.max(creep, percent * 0.95));
+      const goal = Math.min(byTime, target);
+      const current = shownRef.current;
+      const next = Math.max(
+        current,
+        current + (goal - current) * Math.min(1, dt * 8),
+      );
+      shownRef.current = goal - next < 0.5 && loaded ? goal : next;
+      setShown(shownRef.current);
+      if (loaded && byTime >= 100 && shownRef.current >= 99.5) {
+        shownRef.current = 100;
         setShown(100);
         setConnected(true);
         return;
@@ -207,6 +225,9 @@ export default function DeskHero({
         </svg>
         <span className="desk-loader-text">
           {connected ? hero.connected : hero.connecting}
+          {connected ? null : (
+            <span className="desk-loader-dots" aria-hidden="true" />
+          )}
         </span>
         <span className="desk-loader-percent" aria-hidden="true">
           {Math.round(shown)} %
