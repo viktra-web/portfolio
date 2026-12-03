@@ -78,8 +78,8 @@ export const offerPages: Record<OfferSlug, OfferPage> = {
     offerName: "Suivi et maintenance",
     metaTitle: "Suivi et maintenance de site internet | Viktra",
     metaDescription:
-      "Hébergement, mises à jour et petites modifications de votre site (horaires, tarifs, photos, carte). Dès 50 €/mois, sans engagement.",
-    h1: "Suivi et maintenance de votre site, dès 50 € par mois.",
+      "Hébergement, mises à jour et petites modifications de votre site (horaires, tarifs, photos, carte). Dès 100 €/mois, sans engagement.",
+    h1: "Suivi et maintenance de votre site, dès 100 € par mois.",
     lead: "Hébergement, mises à jour et petites modifications (horaires, carte, tarifs, photos). Vous m'envoyez un message, je m'en occupe.",
     forWhomTitle: "Pour qui",
     forWhom: [
@@ -122,7 +122,7 @@ export const pageTexts = {
   tarifs: {
     metaTitle: "Tarifs : site vitrine, application, fiche Google et suivi | Viktra",
     metaDescription:
-      "Site vitrine dès 690 €, fiche Google dès 150 €, suivi dès 50 €/mois sans engagement, application sur devis. Devis à prix fixe après un premier rendez-vous gratuit.",
+      "Site vitrine dès 690 €, fiche Google dès 150 €, suivi dès 100 €/mois sans engagement, application sur devis. Devis à prix fixe après un premier rendez-vous gratuit.",
     h1: "Tarifs",
     lead: "Ce sont des prix de départ. Le prix exact est écrit dans votre devis, après notre rendez-vous.",
   },

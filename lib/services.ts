@@ -117,7 +117,7 @@ export const serviceOffers: ServiceOffer[] = [
   },
   {
     name: "Suivi et maintenance",
-    price: "à partir de 50 € / mois",
+    price: "à partir de 100 € / mois",
     description:
       "Hébergement, mises à jour et petites modifications (horaires, carte, tarifs, photos). Vous m'envoyez un message, je m'en occupe.",
     items: ["Hébergement inclus", "Petites modifications", "Sans engagement"],
@@ -186,7 +186,7 @@ export const serviceFaq: ServiceFaqItem[] = [
   {
     question: "Et ensuite, qu'est-ce que je paie chaque mois ou chaque année ?",
     answer:
-      "Le suivi, à partir de 50 € par mois, comprend l'hébergement du site, les mises à jour et les petites modifications (horaires, tarifs, photos, carte). Il est sans engagement. Le nom de domaine (votre adresse, par exemple votre-nom.fr) est payé à part, une fois par an : son prix exact figure dans le devis.",
+      "Le suivi, à partir de 100 € par mois, comprend l'hébergement du site, les mises à jour et les petites modifications (horaires, tarifs, photos, carte). Il est sans engagement. Le nom de domaine (votre adresse, par exemple votre-nom.fr) est payé à part, une fois par an : son prix exact figure dans le devis.",
   },
   {
     question: "En combien de temps mon site est-il en ligne ?",

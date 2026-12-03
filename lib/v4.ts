@@ -2,7 +2,7 @@
 // Offers, steps, FAQ and the Kunagi quote stay in lib/services.ts and lib/product.ts:
 // this file only holds what is new, plus the choice of what the home shows.
 // Rule (Adel, 19/11/2026): the visitors are not developers, no technical jargon.
-import { BONEE_SHOTS, type ProductImage } from "@/lib/product";
+import { BONEE_SHOTS, KUNAGI_SHOTS, type ProductImage } from "@/lib/product";
 import { serviceFaq, serviceSteps } from "@/lib/services";
 
 export const v4Hero = {
@@ -37,9 +37,17 @@ export const ORNELAY_SHOT: ProductImage = {
   alt: "Accueil du site de démonstration de l'office notarial d'Ornelay : « Trois notaires à Ornelay, au pied du Jura », bouton Prendre rendez-vous et photo d'un champ enneigé.",
 };
 
+export const PORTFOLIO_SHOT: ProductImage = {
+  src: "/viktra/portfolio-site.jpg",
+  webp: "/viktra/portfolio-site.webp",
+  width: 1200,
+  height: 750,
+  alt: "Accueil du portfolio adeldjahnit.com : un bureau en 3D dans la pénombre, éclairé par une lampe, avec un ordinateur, deux téléphones, un ballon et un cadre photo.",
+};
+
 export const ORNELAY_URL = "https://notaires-demo.vercel.app";
 
-export { BONEE_SHOTS };
+export { BONEE_SHOTS, KUNAGI_SHOTS };
 
 export const BONEE_APP_STORE =
   "https://apps.apple.com/fr/app/bonee-budget-%C3%A9pargne/id6762883127";
@@ -75,14 +83,13 @@ export const v4Work = {
     type: "Application iPhone et Android.",
     text: "Deux ans d'alternance comme développeur : une application iPhone et Android, de l'écran jusqu'au serveur.",
   },
+  portfolio: {
+    name: "Mon portfolio",
+    text: "Mon site de développeur, conçu et développé par moi : un bureau en 3D où chaque objet ouvre un projet.",
+    link: "Voir adeldjahnit.com",
+  },
   othersTitle: "Autres travaux",
   others: [
-    {
-      name: "Mon portfolio",
-      text: "Mon site de développeur, conçu et développé par moi.",
-      href: PORTFOLIO_URL,
-      link: "Voir adeldjahnit.com",
-    },
     {
       name: "Globalpronet",
       text: "Visibilité Google : réécriture des textes du site pour être mieux trouvé.",
