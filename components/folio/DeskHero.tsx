@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Folio } from "@/lib/folio";
+import type { TextArea } from "./DeskScene";
 
 const DeskScene = dynamic(() => import("./DeskScene"), { ssr: false });
 
@@ -55,20 +56,87 @@ export default function DeskHero({
   const [connected, setConnected] = useState(false);
   const [loaderGone, setLoaderGone] = useState(false);
   const onProgress = useCallback((value: number) => setPercent(value), []);
+
+  // Where the title and the links sit, so the 3D objects are framed above them.
+  const section = useRef<HTMLElement>(null);
+  const text = useRef<HTMLDivElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const links = useRef<HTMLUListElement>(null);
+  const [area, setArea] = useState<TextArea | null>(null);
+  useEffect(() => {
+    const measure = () => {
+      if (
+        !section.current ||
+        !text.current ||
+        !heading.current ||
+        !links.current
+      )
+        return;
+      const box = section.current.getBoundingClientRect();
+      // the text slides up when it appears: measure where it ends, not where it starts
+      const slide = new DOMMatrixReadOnly(
+        getComputedStyle(text.current).transform,
+      ).m42;
+      const range = document.createRange();
+      range.selectNodeContents(heading.current);
+      const words = range.getBoundingClientRect();
+      const bar = document
+        .querySelector(".top--overlay")
+        ?.getBoundingClientRect();
+      const next: TextArea = {
+        ceiling: bar ? bar.bottom - box.top : 0,
+        titleTop: words.top - box.top - slide,
+        titleRight: words.right - box.left,
+        linksTop: links.current.getBoundingClientRect().top - box.top - slide,
+      };
+      setArea((previous) =>
+        previous &&
+        (Object.keys(next) as (keyof TextArea)[]).every(
+          (key) => Math.abs(previous[key] - next[key]) < 2,
+        )
+          ? previous
+          : next,
+      );
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    if (section.current) observer.observe(section.current);
+    if (heading.current) observer.observe(heading.current);
+    document.fonts?.ready.then(measure);
+    return () => observer.disconnect();
+  }, []);
   const onLoaded = useCallback(() => setLoaded(true), []);
 
-  // The bar follows the real loading, but takes at least MIN_MS so the sequence can be read
-  // even when everything is cached. Then "Connecté", then the loader fades and the lamp starts.
+  // The number follows the real loading but never goes back, never freezes and takes at
+  // least MIN_MS, so the sequence reads even when everything is cached. While the real
+  // progress is unknown it creeps slowly toward 95. Then "Connecté", the loader fades, the
+  // lamp starts.
+  const shownRef = useRef(0);
   useEffect(() => {
     const MIN_MS = 1300;
     if (began.current === null) began.current = performance.now();
     const start = began.current;
     let frame = 0;
-    const tick = () => {
-      const byTime = Math.min(1, (performance.now() - start) / MIN_MS) * 100;
-      const real = loaded ? 100 : percent;
-      setShown(Math.min(byTime, real === 0 ? 92 : real));
-      if (loaded && byTime >= 100) {
+    let last = performance.now();
+    const tick = (now: number) => {
+      const elapsed = now - start;
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      const byTime = Math.min(1, elapsed / MIN_MS) * 100;
+      const creep = 95 * (1 - Math.exp(-elapsed / 2500));
+      const target = loaded
+        ? 100
+        : Math.min(95, Math.max(creep, percent * 0.95));
+      const goal = Math.min(byTime, target);
+      const current = shownRef.current;
+      const next = Math.max(
+        current,
+        current + (goal - current) * Math.min(1, dt * 8),
+      );
+      shownRef.current = goal - next < 0.5 && loaded ? goal : next;
+      setShown(shownRef.current);
+      if (loaded && byTime >= 100 && shownRef.current >= 99.5) {
+        shownRef.current = 100;
         setShown(100);
         setConnected(true);
         return;
@@ -95,12 +163,14 @@ export default function DeskHero({
 
   return (
     <section
+      ref={section}
       className={`desk${introDone ? " desk--on" : ""}`}
       aria-labelledby="intro-title"
     >
       <div className="desk-canvas" aria-hidden="true">
         {ready ? (
           <DeskScene
+            area={area}
             skipIntro={skip}
             onIntroDone={() => setIntroDone(true)}
             onSelect={select}
@@ -111,11 +181,11 @@ export default function DeskHero({
         ) : null}
       </div>
 
-      <div className="desk-text">
-        <h1 id="intro-title">
+      <div className="desk-text" ref={text}>
+        <h1 id="intro-title" ref={heading}>
           {name}, {title}.
         </h1>
-        <ul className="desk-objects" aria-label={hero.objectsLabel}>
+        <ul className="desk-objects" ref={links} aria-label={hero.objectsLabel}>
           {hero.objects.map((object) => (
             <li key={object.id}>
               <Link href={hrefFor(object.id, projectBase, homePath)}>
@@ -155,6 +225,9 @@ export default function DeskHero({
         </svg>
         <span className="desk-loader-text">
           {connected ? hero.connected : hero.connecting}
+          {connected ? null : (
+            <span className="desk-loader-dots" aria-hidden="true" />
+          )}
         </span>
         <span className="desk-loader-percent" aria-hidden="true">
           {Math.round(shown)} %
