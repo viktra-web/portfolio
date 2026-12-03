@@ -203,17 +203,17 @@ export default function DeskHero({
         aria-live="polite"
       >
         {/* Wi-Fi symbol: the dot, then three waves that light up with the loading */}
-        <svg className="desk-wifi" viewBox="0 0 64 52" aria-hidden="true">
+        <svg className="desk-wifi" viewBox="4 10 56 42" aria-hidden="true">
           <circle
             className={`desk-wifi-dot${shown > 0 ? " is-on" : ""}`}
             cx="32"
-            cy="44"
-            r="4.5"
+            cy="47"
+            r="4"
           />
           {[
-            { d: "M21 33.5a15 15 0 0 1 22 0", at: 34 },
-            { d: "M13 25a26 26 0 0 1 38 0", at: 67 },
-            { d: "M5 16.5a37 37 0 0 1 54 0", at: 100 },
+            { d: "M23.51 38.51A12 12 0 0 1 40.49 38.51", at: 34 },
+            { d: "M16.44 31.44A22 22 0 0 1 47.56 31.44", at: 67 },
+            { d: "M9.37 24.37A32 32 0 0 1 54.63 24.37", at: 100 },
           ].map((wave, index) => (
             <path
               key={wave.d}
