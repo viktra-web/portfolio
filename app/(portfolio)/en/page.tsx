@@ -1,7 +1,7 @@
-import FolioPage, { folioMetadata } from "@/components/folio/FolioPage";
+import { HomePage, pageMetadata } from "@/components/folio/pages";
 
-export const metadata = folioMetadata("en");
+export const metadata = pageMetadata("en", { fr: "/", en: "/en" });
 
 export default function Page() {
-  return <FolioPage locale="en" />;
+  return <HomePage locale="en" />;
 }
