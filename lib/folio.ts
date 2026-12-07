@@ -32,6 +32,8 @@ const EN_ALT: Record<string, string> = {
     "Kunagi on the App Store: \u201cBook services\u201d, booking a room in the residence.",
   "/viktra/viktra-site.jpg":
     "Home page of the Viktra site: \u201cBonjour, je suis Adel, développeur web et mobile.\u201d and a laptop with the Viktra logo.",
+  "/viktra/globalpronet-site.jpg":
+    "Home page of the new Globalpronet site, in progress: “Spécialiste du nettoyage de fin de bail à Genève”, with booking and call buttons.",
   "/viktra/ornelay-site.jpg":
     "Home page of the Ornelay notary demo site: \u201cTrois notaires à Ornelay, au pied du Jura\u201d and a photo of a snowy field.",
 };
@@ -41,6 +43,15 @@ const inEnglish = (images: ProductImage[]) =>
 const BONEE_APP_STORE =
   "https://apps.apple.com/fr/app/bonee-budget-%C3%A9pargne/id6762883127";
 const KUNAGI_LETTER = "/recommendation-letter.pdf";
+
+/** The Globalpronet site in progress (globalpronet-site.vercel.app, noindex), 07/12/2026. */
+const GLOBALPRONET_SHOT: ProductImage = {
+  src: "/viktra/globalpronet-site.jpg",
+  webp: "/viktra/globalpronet-site.webp",
+  width: 1200,
+  height: 750,
+  alt: "Accueil du nouveau site de Globalpronet, en cours de création : « Spécialiste du nettoyage de fin de bail à Genève », boutons Réserver ma fin de bail et Appeler.",
+};
 
 export type Project = {
   id: string;
@@ -150,6 +161,7 @@ const fr: Folio = {
         { id: "viktra", thing: "L'ordinateur", project: "Viktra" },
         { id: "bonee", thing: "Le téléphone bleu", project: "Bonee" },
         { id: "kunagi", thing: "Le téléphone blanc", project: "Kunagi" },
+        { id: "globalpronet", thing: "La tablette", project: "Globalpronet" },
         { id: "fiba", thing: "Le ballon", project: "FIBA" },
         { id: "profil", thing: "Le cadre", project: "moi, au lac d'Oeschinen" },
       ],
@@ -287,6 +299,24 @@ const fr: Folio = {
       stack: ["Next.js", "React", "TypeScript", "Vercel", "Resend", "GSAP"],
       links: [{ href: "https://www.viktra.fr", label: "www.viktra.fr" }],
       images: [VIKTRA_SHOT],
+    },
+    {
+      id: "globalpronet",
+      summary:
+        "Le nouveau site d'une entreprise de nettoyage de fin de bail à Genève.",
+      name: "Globalpronet",
+      when: "Depuis novembre 2026",
+      role: "Conception et développement",
+      problem:
+        "Globalpronet nettoie les logements en fin de bail à Genève et dans le canton de Vaud, avec une garantie de remise des clés. Je refais son site, qui remplacera l'actuel.",
+      built:
+        "Un site en PHP, pour un hébergement chez Infomaniak : les pages du site, une demande de devis guidée, l'envoi des demandes par e-mail et les avis Google. Les textes reprennent ceux de l'entreprise.",
+      result:
+        "En cours de création : le site est en test et n'est pas encore indexé. Mise en ligne prévue fin décembre 2026.",
+      stack: ["PHP", "HTML", "CSS", "JavaScript", "Infomaniak"],
+      links: [],
+      note: "En cours de création.",
+      images: [GLOBALPRONET_SHOT],
     },
     {
       id: "ornelay",
@@ -453,6 +483,7 @@ const en: Folio = {
         { id: "viktra", thing: "The laptop", project: "Viktra" },
         { id: "bonee", thing: "The blue phone", project: "Bonee" },
         { id: "kunagi", thing: "The white phone", project: "Kunagi" },
+        { id: "globalpronet", thing: "The tablet", project: "Globalpronet" },
         { id: "fiba", thing: "The ball", project: "FIBA" },
         { id: "profil", thing: "The frame", project: "me, at Lake Oeschinen" },
       ],
@@ -592,6 +623,24 @@ const en: Folio = {
         { href: "https://www.viktra.fr", label: "www.viktra.fr (French)" },
       ],
       images: inEnglish([VIKTRA_SHOT]),
+    },
+    {
+      id: "globalpronet",
+      summary:
+        "The new website of an end-of-lease cleaning company in Geneva.",
+      name: "Globalpronet",
+      when: "Since November 2026",
+      role: "Design and development",
+      problem:
+        "Globalpronet cleans homes at the end of a lease in Geneva and the canton of Vaud, with a guarantee on the handover of the keys. I am rebuilding its website, which will replace the current one.",
+      built:
+        "A PHP website, to be hosted at Infomaniak: the site's pages, a guided quote request, requests sent by email and the Google reviews. The texts come from the company.",
+      result:
+        "In progress: the site is in testing and not indexed yet. Launch planned for the end of December 2026.",
+      stack: ["PHP", "HTML", "CSS", "JavaScript", "Infomaniak"],
+      links: [],
+      note: "In progress.",
+      images: inEnglish([GLOBALPRONET_SHOT]),
     },
     {
       id: "ornelay",

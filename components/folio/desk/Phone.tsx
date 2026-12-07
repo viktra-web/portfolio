@@ -31,7 +31,7 @@ const FRONT = D / 2;
 const BACK = -D / 2;
 
 /** Rounded rectangle with soft, continuous-looking corners, centred on 0. */
-function roundedRect(w: number, h: number, r: number, steps = 10) {
+export function roundedRect(w: number, h: number, r: number, steps = 10) {
   const points: THREE.Vector2[] = [];
   const corners: [number, number, number][] = [
     [w / 2 - r, h / 2 - r, 0],
@@ -57,7 +57,7 @@ function roundedRect(w: number, h: number, r: number, steps = 10) {
 }
 
 /** Flat rounded rectangle whose UVs run 0..1 across it, so an image fills it exactly. */
-function flatRounded(w: number, h: number, r: number) {
+export function flatRounded(w: number, h: number, r: number) {
   const geometry = new THREE.ShapeGeometry(roundedRect(w, h, r), 1);
   const position = geometry.attributes.position;
   const uv = geometry.attributes.uv;
@@ -68,7 +68,7 @@ function flatRounded(w: number, h: number, r: number) {
 }
 
 /** A rounded slab from z = 0 to z = depth, with soft edges. */
-function slab(w: number, h: number, r: number, depth: number, edge: number) {
+export function slab(w: number, h: number, r: number, depth: number, edge: number) {
   const geometry = new THREE.ExtrudeGeometry(
     roundedRect(w - 2 * edge, h - 2 * edge, Math.max(r - edge, 0.001)),
     {
@@ -88,22 +88,35 @@ function slab(w: number, h: number, r: number, depth: number, edge: number) {
  * strut rising to a cradle that rests against the phone's back. Rounded bends, thickened,
  * then extruded across its width.
  */
-function standGeometry(width: number, thickness: number) {
-  const cos = Math.cos(TILT);
-  const sin = Math.sin(TILT);
-  // a point of the phone (local y, z), in profile space (z, y)
+export function standGeometry(
+  width: number,
+  thickness: number,
+  // the device it holds: height, tilt, centre height, front and back faces, and where
+  // the cradle touches its back (local y, bottom then top)
+  device = {
+    height: H,
+    tilt: TILT,
+    y: PHONE_Y,
+    front: FRONT,
+    back: BACK,
+    cradle: [-0.13, 0.06] as [number, number],
+  },
+) {
+  const cos = Math.cos(device.tilt);
+  const sin = Math.sin(device.tilt);
+  // a point of the device (local y, z), in profile space (z, y)
   const onPhone = (y: number, z: number) =>
-    new THREE.Vector2(y * sin + z * cos, PHONE_Y + y * cos - z * sin);
+    new THREE.Vector2(y * sin + z * cos, device.y + y * cos - z * sin);
   const backNormal = new THREE.Vector2(-cos, sin);
   const lift = thickness / 2 + 0.001;
-  const frontFoot = onPhone(-H / 2, FRONT);
+  const frontFoot = onPhone(-device.height / 2, device.front);
   const lipZ = frontFoot.x + 0.006 + thickness / 2;
   const centre = [
     new THREE.Vector2(lipZ, 0.046),
     new THREE.Vector2(lipZ, thickness / 2),
     new THREE.Vector2(-0.2, thickness / 2),
-    onPhone(-0.13, BACK).addScaledVector(backNormal, lift),
-    onPhone(0.06, BACK).addScaledVector(backNormal, lift),
+    onPhone(device.cradle[0], device.back).addScaledVector(backNormal, lift),
+    onPhone(device.cradle[1], device.back).addScaledVector(backNormal, lift),
   ];
 
   // round each bend with a short curve
@@ -148,7 +161,7 @@ function standGeometry(width: number, thickness: number) {
 
 /** A soft diagonal light band, drawn once, for the glass over the screen. */
 let sheen: THREE.CanvasTexture | null = null;
-function sheenTexture() {
+export function sheenTexture() {
   if (sheen) return sheen;
   const canvas = document.createElement("canvas");
   canvas.width = 64;

@@ -1,7 +1,7 @@
 "use client";
 
 // "Le bureau": a dark room, a lamp switches on, and each object on the desk is a project.
-// Laptop = Viktra, phone = Bonee, basketball = FIBA. Click an object to jump to its project.
+// Laptop = Viktra, phones = Bonee and Kunagi, tablet = Globalpronet, basketball = FIBA. Click an object to jump to its project.
 // Each object lives in components/folio/desk/. The screens show the real captures.
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useProgress } from "@react-three/drei";
@@ -19,6 +19,7 @@ import Frame from "./desk/Frame";
 import Lamp from "./desk/Lamp";
 import Laptop from "./desk/Laptop";
 import Phone from "./desk/Phone";
+import Tablet from "./desk/Tablet";
 import { setSelectObject } from "./desk/shared";
 
 /** Where the HTML text sits over the canvas, in CSS pixels from the canvas' top left. */
@@ -280,26 +281,29 @@ const LAYOUTS: Record<
     laptop: Spot;
     bonee: Spot;
     kunagi: Spot;
+    tablet: Spot;
     ball: Spot;
     frame: Spot;
-    turn: [number, number];
+    turn: [number, number, number];
   }
 > = {
   wide: {
     laptop: [0.2, 0, -0.15],
     bonee: [1.65, 0, 0.3],
     kunagi: [-0.75, 0, 0.8],
-    ball: [-1.75, 0, 0.35],
+    tablet: [-1.65, 0, 0.1],
+    ball: [-2.6, 0, 0.55],
     frame: [2.45, 0, -0.55],
-    turn: [-0.5, 0.35],
+    turn: [-0.5, 0.35, 0.45],
   },
   narrow: {
     laptop: [0.25, 0, -0.2],
     bonee: [0.8, 0, 1.45],
     kunagi: [-0.1, 0, 1.6],
-    ball: [-0.95, 0, 1.3],
+    tablet: [-1.05, 0, 0.05],
+    ball: [-1.15, 0, 1.45],
     frame: [1.35, 0, -0.85],
-    turn: [-0.35, 0.2],
+    turn: [-0.35, 0.2, 0.4],
   },
 };
 
@@ -322,6 +326,12 @@ function Objects() {
         body="#d9dcdf"
         position={at.kunagi}
         rotation={at.turn[1]}
+      />
+      <Tablet
+        id="globalpronet"
+        screen="/viktra/globalpronet-tablette.jpg"
+        position={at.tablet}
+        rotation={at.turn[2]}
       />
       <Ball position={at.ball} />
       <Frame position={at.frame} />
