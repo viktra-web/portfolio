@@ -289,6 +289,8 @@ export function HomePage({ locale }: { locale: Locale }) {
           </ul>
         </section>
 
+        <Documents locale={locale} id="recommandation" />
+
         <section
           className="block"
           id="competences"
@@ -447,39 +449,47 @@ export function PathPage({ locale }: { locale: Locale }) {
           <SkillList locale={locale} />
         </section>
 
-        <section className="block" aria-labelledby="documents-title">
-          <h2 id="documents-title">{ui.documents}</h2>
-          <div className="documents">
-            {[
-              {
-                ...ui.letter,
-                image: "/recommendation-letter.jpg",
-                pdf: "/recommendation-letter.pdf",
-              },
-              { ...ui.diploma, image: "/diploma.jpg", pdf: "/diploma.pdf" },
-            ].map((doc) => (
-              <figure key={doc.pdf}>
-                <a href={doc.pdf} target="_blank" rel="noopener noreferrer">
-                  <Image
-                    src={doc.image}
-                    alt={doc.alt}
-                    width={1488}
-                    height={2104}
-                    sizes="(max-width: 760px) 92vw, 340px"
-                  />
-                </a>
-                <figcaption>
-                  <span>{doc.title}</span>
-                  <a href={doc.pdf} target="_blank" rel="noopener noreferrer">
-                    {doc.download}
-                  </a>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
+        <Documents locale={locale} />
       </main>
     </Shell>
+  );
+}
+
+/* Recommendation letter and diploma, shown on the home page and on the path page. */
+function Documents({ locale, id }: { locale: Locale; id?: string }) {
+  const { ui } = FOLIO[locale];
+  return (
+    <section className="block" id={id} aria-labelledby={`${id ?? "documents"}-title`}>
+      <h2 id={`${id ?? "documents"}-title`}>{ui.documents}</h2>
+      <div className="documents">
+        {[
+          {
+            ...ui.letter,
+            image: "/recommendation-letter.jpg",
+            pdf: "/recommendation-letter.pdf",
+          },
+          { ...ui.diploma, image: "/diploma.jpg", pdf: "/diploma.pdf" },
+        ].map((doc) => (
+          <figure key={doc.pdf}>
+            <a href={doc.pdf} target="_blank" rel="noopener noreferrer">
+              <Image
+                src={doc.image}
+                alt={doc.alt}
+                width={1488}
+                height={2104}
+                sizes="(max-width: 760px) 92vw, 340px"
+              />
+            </a>
+            <figcaption>
+              <span>{doc.title}</span>
+              <a href={doc.pdf} target="_blank" rel="noopener noreferrer">
+                {doc.download}
+              </a>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
   );
 }
 
