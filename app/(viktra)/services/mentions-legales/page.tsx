@@ -4,7 +4,7 @@ import Shell from "@/components/viktra/Shell";
 import { SERVICES_EMAIL, SERVICES_PHONE_DISPLAY } from "@/lib/services";
 import { viktraMetadata } from "@/components/viktra/seo/metadata";
 
-// Draft: completed when the micro-enterprise exists (SIRET, early December 2026).
+// Micro-enterprise registered on 09/12/2026 (formalité INPI J00308939362), activity from 01/01/2027.
 export const metadata: Metadata = viktraMetadata({
   pagePath: "/mentions-legales",
   title: "Mentions légales | Viktra",
@@ -12,15 +12,14 @@ export const metadata: Metadata = viktraMetadata({
   noindex: true,
 });
 
-// Missing before going live (not shown on the page): SIRET, full street address, TVA mention
-// (art. 293 B du CGI or the CIBS wording, to confirm), Vercel's postal address.
 const rows: [string, string][] = [
   ["Éditeur", "Adel Djahnit, entrepreneur individuel (micro-entreprise), nom commercial Viktra"],
-  ["SIRET", "Communiqué à la création de la micro-entreprise, en décembre 2026"],
-  ["Adresse", "01220 Divonne-les-Bains, France"],
+  ["SIREN", "133 967 299"],
+  ["Adresse", "2 rue des Pins, 40110 Morcenx-la-Nouvelle, France"],
+  ["TVA", "TVA non applicable, art. L. 223 et s. du CIBS"],
   ["Contact", `${SERVICES_EMAIL}, ${SERVICES_PHONE_DISPLAY}`],
   ["Directeur de la publication", "Adel Djahnit"],
-  ["Hébergeur", "Vercel Inc., États-Unis"],
+  ["Hébergeur", "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis"],
 ];
 
 export default function MentionsPage() {
