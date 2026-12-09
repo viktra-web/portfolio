@@ -35,7 +35,7 @@ export const mainNav = [
 ];
 
 /**
- * false until the legal notice is complete (SIRET, early December 2026): every Viktra page
- * is noindex and left out of the sitemap. Switch to true on the day of the move to viktra.fr.
+ * true since 09/12/2026, once the legal notice was complete (SIREN). Set to false to make
+ * every Viktra page noindex again and empty the viktra.fr sitemap.
  */
-export const INDEXABLE = false;
+export const INDEXABLE = true;
