@@ -100,6 +100,7 @@ export type Folio = {
     sideProjects: string;
     path: string;
     education: string;
+    certifications: string;
     skills: string;
     skillsTech: string;
     skillsWhere: string;
@@ -140,6 +141,7 @@ export type Folio = {
   sideProjects: { name: string; text: string; href: string }[];
   timeline: Dated[];
   education: Dated[];
+  certifications: Dated[];
   skills: { tech: string; where: string; plain: string }[];
 };
 
@@ -180,6 +182,7 @@ const fr: Folio = {
     sideProjects: "Projets d'études",
     path: "Parcours",
     education: "Formation",
+    certifications: "Certifications",
     skills: "Technologies",
     skillsTech: "Technologies",
     skillsWhere: "Projets",
@@ -242,6 +245,7 @@ const fr: Folio = {
       { label: "Permis", value: "Permis G" },
       { label: "Disponibilité", value: "De suite" },
       { label: "Langues", value: "Français (langue maternelle), anglais B2, espagnol A2" },
+      { label: "Certification", value: "Azure Administrator (AZ-104), examen en janvier 2027" },
     ],
   },
   projects: [
@@ -414,6 +418,14 @@ const fr: Folio = {
       doc: null,
     },
   ],
+  certifications: [
+    {
+      when: "Janvier 2027",
+      what: "Microsoft Certified : Azure Administrator Associate (AZ-104)",
+      where: "En cours de préparation, examen prévu en janvier 2027",
+      doc: null,
+    },
+  ],
   skills: [
     {
       tech: "React, Next.js",
@@ -502,6 +514,7 @@ const en: Folio = {
     sideProjects: "Student projects",
     path: "Experience",
     education: "Education",
+    certifications: "Certifications",
     skills: "Technologies",
     skillsTech: "Technologies",
     skillsWhere: "Projects",
@@ -564,6 +577,7 @@ const en: Folio = {
       { label: "Work permit", value: "G permit" },
       { label: "Availability", value: "Immediately" },
       { label: "Languages", value: "French (native), English B2, Spanish A2" },
+      { label: "Certification", value: "Azure Administrator (AZ-104), exam in January 2027" },
     ],
   },
   projects: [
@@ -736,6 +750,14 @@ const en: Folio = {
       when: "2021 to 2022",
       what: "Licence Métiers du Numérique (bachelor's level)",
       where: "UT de Bayonne et du Pays Basque, Anglet",
+      doc: null,
+    },
+  ],
+  certifications: [
+    {
+      when: "January 2027",
+      what: "Microsoft Certified: Azure Administrator Associate (AZ-104)",
+      where: "In progress, exam scheduled for January 2027",
       doc: null,
     },
   ],
