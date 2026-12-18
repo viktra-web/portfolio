@@ -1205,3 +1205,8 @@ img {
     width: 50%;
   }
 }
+
+/* Certifications, under Formation in the same column. */
+.block--split > div > .dated + h2 {
+  margin-top: 1.5rem;
+}

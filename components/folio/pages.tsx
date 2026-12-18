@@ -441,6 +441,16 @@ export function PathPage({ locale }: { locale: Locale }) {
                 </li>
               ))}
             </ol>
+            <h2 id="certifications-title">{ui.certifications}</h2>
+            <ol className="dated">
+              {folio.certifications.map((item) => (
+                <li key={item.what}>
+                  <span className="dated-when">{item.when}</span>
+                  <span className="dated-what">{item.what}</span>
+                  <span className="dated-where">{item.where}</span>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
