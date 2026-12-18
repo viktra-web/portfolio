@@ -245,6 +245,7 @@ const fr: Folio = {
       { label: "Permis", value: "Permis G" },
       { label: "Disponibilité", value: "De suite" },
       { label: "Langues", value: "Français (langue maternelle), anglais B2, espagnol A2" },
+      { label: "Certification", value: "Azure Administrator (AZ-104), examen en janvier 2027" },
     ],
   },
   projects: [
@@ -576,6 +577,7 @@ const en: Folio = {
       { label: "Work permit", value: "G permit" },
       { label: "Availability", value: "Immediately" },
       { label: "Languages", value: "French (native), English B2, Spanish A2" },
+      { label: "Certification", value: "Azure Administrator (AZ-104), exam in January 2027" },
     ],
   },
   projects: [
